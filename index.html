@@ -18,7 +18,7 @@ main{max-width:860px;margin:auto;padding:20px max(16px,env(safe-area-inset-right
 .hero p{margin:6px 0 0;max-width:56ch}
 .top{background:var(--sky);padding:calc(18px + env(safe-area-inset-top)) 16px 18px}.top>*{max-width:828px;margin-inline:auto}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;max-width:150px;background:none;color:var(--mute);border:0;border-top:4px solid transparent;border-radius:0;padding:10px 2px;font-size:14px;min-height:60px;text-align:center}
+nav button{flex:1 0 auto;max-width:170px;background:none;color:var(--mute);border:0;border-top:4px solid transparent;border-radius:0;padding:10px 2px;font-size:14px;min-height:60px;text-align:center}
 nav button[aria-current=page]{color:var(--ink);font-weight:700;border-color:var(--acc)}
 button,.btn{font:inherit;min-height:46px;padding:10px 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
 button.p{background:var(--acc);border-color:var(--acc);color:#1d0d00;font-weight:700;text-align:center}
@@ -41,7 +41,8 @@ table{border-collapse:collapse;margin:12px 0;width:100%;font-size:16px}td{paddin
 <div id="app"></div>
 <nav id="nav" aria-label="Bereiche"></nav>
 <script>
-// Format: Niederländisch|Deutsch. Eine Zeile pro Wort. Mehrere richtige Lösungen mit / trennen.
+// Format: Niederländisch|Deutsch. Eine Zeile pro Wort. Reihenfolge der Themen = Reihenfolge der neuen Wörter.
+// Das niederländische Wort ist der Schlüssel zum Lernstand: bestehende nicht umbenennen.
 const WOORDEN = {
 "Kennenlernen": `hallo|hallo
 goedemorgen|guten Morgen
@@ -214,53 +215,6 @@ kwart over vier|Viertel nach vier
 kwart voor vijf|Viertel vor fünf
 op tijd|pünktlich
 straks|gleich, nachher`,
-"Fliegen: Crew": `de piloot|der Pilot
-de gezagvoerder|der Kapitän (Flugzeug)
-de copiloot|der Copilot
-de stuurman|der Copilot (Alltagswort in der Luftfahrt)
-de bemanning|die Besatzung
-het cabinepersoneel|das Kabinenpersonal
-de passagier|der Passagier
-de luchtvaartmaatschappij|die Fluggesellschaft
-het rooster|der Dienstplan
-de dienst|der Dienst
-de vergadering|die Besprechung
-de opleiding|die Ausbildung
-de leidinggevende|die Führungskraft
-de veiligheid|die Sicherheit
-de afspraak|der Termin, die Verabredung
-vrij hebben|frei haben
-ziek melden|krankmelden
-de verlofdag|der Urlaubstag
-het salaris|das Gehalt
-het pasje|der Ausweis (Firma)`,
-"Fliegen: Flugzeug & Flug": `het vliegtuig|das Flugzeug
-de vlucht|der Flug
-vliegen|fliegen
-opstijgen|abheben, starten
-landen|landen
-de landingsbaan|die Landebahn
-de luchthaven|der Flughafen
-de vleugel|der Flügel
-de motor|der Motor
-de staart|das Heck, der Schwanz
-het landingsgestel|das Fahrwerk
-de brandstof|der Treibstoff
-de hoogte|die Höhe
-de snelheid|die Geschwindigkeit
-de vertraging|die Verspätung
-de bestemming|das Ziel
-het vertrek|der Abflug, die Abfahrt
-de aankomst|die Ankunft
-de nooduitgang|der Notausgang
-de veiligheidsgordel|der Sicherheitsgurt
-de stoel|der Stuhl, der Sitz
-het raam|das Fenster
-het gangpad|der Gang
-de bagage|das Gepäck
-de verkeerstoren|der Kontrollturm
-de storing|die Störung
-de verbinding|die Verbindung`,
 "Wetter": `het weer|das Wetter
 de zon|die Sonne
 de regen|der Regen
@@ -656,7 +610,676 @@ het bos|der Wald
 de zomer|der Sommer
 de herfst|der Herbst
 de winter|der Winter
-de lente|der Frühling`
+de lente|der Frühling`,
+"A2: Tagesablauf & Haushalt": `wakker worden|aufwachen
+zich wassen|sich waschen
+douchen|duschen
+zich aankleden|sich anziehen
+uitdoen|ausziehen, ausschalten
+aandoen|anziehen, anschalten
+ontbijten|frühstücken
+opruimen|aufräumen
+afwassen|abwaschen
+de afwas|der Abwasch
+de was|die Wäsche
+stofzuigen|staubsaugen
+strijken|bügeln
+de vuilnis|der Müll
+weggooien|wegwerfen
+opendoen|öffnen
+dichtdoen|schließen
+uitrusten|sich ausruhen
+in slaap vallen|einschlafen
+naar bed gaan|ins Bett gehen
+de wekker|der Wecker
+de handdoek|das Handtuch
+de zeep|die Seife
+de tandenborstel|die Zahnbürste
+de spiegel|der Spiegel
+de koelkast|der Kühlschrank
+de oven|der Backofen
+de wasmachine|die Waschmaschine
+de vaatwasser|die Spülmaschine
+het bord|der Teller, das Schild
+het mes|das Messer
+de vork|die Gabel
+de lepel|der Löffel
+het glas|das Glas
+het kopje|die Tasse
+de pan|der Topf
+de fles|die Flasche
+het kussen|das Kissen
+de deken|die Bettdecke
+de bank|das Sofa, die Bank
+het licht|das Licht
+de doos|die Schachtel, der Karton`,
+"A2: Einkaufen & Kochen": `de slager|der Metzger
+de bakker|der Bäcker
+de klant|der Kunde
+de verkoper|der Verkäufer
+het winkelwagentje|der Einkaufswagen
+de prijs|der Preis
+kosten|kosten
+pinnen|mit Karte bezahlen
+contant|bar
+het wisselgeld|das Wechselgeld
+de portemonnee|der Geldbeutel
+het pak|die Packung, der Anzug
+het blik|die Dose
+het stuk|das Stück
+de plak|die Scheibe
+de rij|die Schlange, die Reihe
+de ui|die Zwiebel
+de wortel|die Möhre, die Wurzel
+de tomaat|die Tomate
+de komkommer|die Gurke
+de paprika|die Paprika
+de sla|der Salat
+de kool|der Kohl
+de champignon|der Champignon
+de boon|die Bohne
+de rijst|der Reis
+de pasta|die Nudeln
+de soep|die Suppe
+de saus|die Soße
+het zout|das Salz
+de peper|der Pfeffer
+de olie|das Öl
+het meel|das Mehl
+de banaan|die Banane
+de peer|die Birne
+de aardbei|die Erdbeere
+de sinaasappel|die Orange
+de druif|die Traube
+de citroen|die Zitrone
+de ham|der Schinken
+de worst|die Wurst
+snijden|schneiden
+bakken|backen, braten
+proeven|probieren, schmecken
+vers|frisch
+zoet|süß
+zuur|sauer`,
+"A2: Im Restaurant & Café": `het restaurant|das Restaurant
+het café|die Kneipe, das Café
+de ober|der Kellner
+de menukaart|die Speisekarte
+het voorgerecht|die Vorspeise
+het hoofdgerecht|das Hauptgericht
+het nagerecht|der Nachtisch
+het gerecht|das Gericht
+de wijn|der Wein
+het sap|der Saft
+de frisdrank|der Softdrink
+de friet|die Pommes
+het ijsje|das Eis (zum Essen)
+de taart|die Torte
+het koekje|der Keks
+de fooi|das Trinkgeld
+reserveren|reservieren
+smaken|schmecken
+eet smakelijk|guten Appetit
+proost|prost
+vegetarisch|vegetarisch
+de allergie|die Allergie
+het terras|die Terrasse (Café)
+trakteren|einladen, ausgeben
+de borrel|der Umtrunk, das Feierabendgetränk
+nog een keer|noch einmal
+allebei|beide
+heet|heiß`,
+"A2: Wege & Verkehr": `de kruising|die Kreuzung
+het verkeerslicht|die Ampel
+het stoplicht|die Ampel (Alltag)
+de rotonde|der Kreisverkehr
+de hoek|die Ecke
+oversteken|überqueren
+afslaan|abbiegen
+omkeren|umkehren
+parkeren|parken
+de parkeerplaats|der Parkplatz
+de snelweg|die Autobahn
+de file|der Stau
+het verkeer|der Verkehr
+het ongeluk|der Unfall, das Pech
+het openbaar vervoer|die öffentlichen Verkehrsmittel
+de metro|die U-Bahn
+de tram|die Straßenbahn
+de boot|das Boot
+de taxi|das Taxi
+het spoor|das Gleis
+de reis|die Reise
+de reiziger|der Reisende
+de conducteur|der Schaffner
+inchecken|einchecken
+uitchecken|auschecken
+instappen|einsteigen
+uitstappen|aussteigen
+de band|der Reifen, das Band
+het slot|das Schloss
+de helm|der Helm
+de bestuurder|der Fahrer
+de voetganger|der Fußgänger
+de kaart|die Karte
+de richting|die Richtung
+het noorden|der Norden
+het zuiden|der Süden
+het oosten|der Osten
+het westen|der Westen
+tegenover|gegenüber
+langs|entlang, vorbei
+doorheen|hindurch
+verdwalen|sich verlaufen
+tanken|tanken
+stilstaan|stillstehen`,
+"A2: Orte in der Stadt": `het gebouw|das Gebäude
+het stadhuis|das Rathaus
+de bibliotheek|die Bibliothek
+het museum|das Museum
+de kerk|die Kirche
+het politiebureau|die Polizeiwache
+de politie|die Polizei
+de brandweer|die Feuerwehr
+de school|die Schule
+de universiteit|die Universität
+het zwembad|das Schwimmbad
+het park|der Park
+de bioscoop|das Kino
+de markt|der Markt
+het postkantoor|das Postamt
+de kapper|der Friseur
+de boekhandel|die Buchhandlung
+de lift|der Aufzug
+de ingang|der Eingang
+de uitgang|der Ausgang
+de begane grond|das Erdgeschoss
+de wc|die Toilette
+de haven|der Hafen
+het centrum|das Zentrum
+de rivier|der Fluss
+het eiland|die Insel
+de provincie|die Provinz
+de hoofdstad|die Hauptstadt
+de grens|die Grenze
+de inwoner|der Einwohner
+de toerist|der Tourist`,
+"A2: Beim Arzt & Körper": `het lijf|der Leib, der Körper (Alltag)
+het gezicht|das Gesicht
+het haar|das Haar
+de keel|der Hals (innen)
+de nek|der Nacken
+de schouder|die Schulter
+de elleboog|der Ellbogen
+de vinger|der Finger
+de knie|das Knie
+de teen|der Zeh
+het hart|das Herz
+de maag|der Magen
+het bloed|das Blut
+de huid|die Haut
+de koorts|das Fieber
+de griep|die Grippe
+verkouden|erkältet
+hoesten|husten
+niezen|niesen
+het medicijn|das Medikament
+de pil|die Tablette
+het recept|das Rezept
+de zalf|die Salbe
+de pleister|das Pflaster
+de wond|die Wunde
+gebroken|gebrochen
+pijn doen|wehtun
+overgeven|sich übergeben
+zich voelen|sich fühlen
+beter worden|gesund werden
+de afspraak maken|den Termin machen
+de wachtkamer|das Wartezimmer
+de verpleegkundige|der Krankenpfleger, die Krankenpflegerin
+de spoedeisende hulp|die Notaufnahme
+de ambulance|der Krankenwagen
+roken|rauchen
+zwanger|schwanger
+duizelig|schwindelig
+het onderzoek|die Untersuchung`,
+"A2: Menschen beschreiben": `de baby|das Baby
+de volwassene|der Erwachsene
+de persoon|die Person
+de familie|die Familie (Verwandtschaft)
+het familielid|das Familienmitglied
+de neef|der Neffe, der Cousin
+de nicht|die Nichte, die Cousine
+de oom|der Onkel
+de tante|die Tante
+het kleinkind|das Enkelkind
+de partner|der Partner
+de echtgenoot|der Ehemann
+de echtgenote|die Ehefrau
+de kennis|der Bekannte, das Wissen
+trouwen|heiraten
+scheiden|sich scheiden lassen, trennen
+gescheiden|geschieden
+geboren|geboren
+overleden|verstorben
+de leeftijd|das Alter
+lang|lang, groß (Person)
+kort|kurz
+dik|dick
+dun|dünn
+sterk|stark
+zwak|schwach
+blond|blond
+kaal|kahl
+de baard|der Bart
+aardig vinden|nett finden
+beleefd|höflich
+streng|streng
+lui|faul
+ijverig|fleißig
+verlegen|schüchtern
+gezellig|gemütlich, gesellig
+rijk|reich
+arm|arm
+beroemd|berühmt
+alleen|allein, nur
+eenzaam|einsam
+lijken op|ähnlich sehen
+houden van|lieben, mögen
+de hulp|die Hilfe`,
+"A2: Schule & Lernen": `de les|der Unterricht, die Stunde
+de cursus|der Kurs
+de cursist|der Kursteilnehmer
+de leerling|der Schüler
+de student|der Student
+de oefening|die Übung
+oefenen|üben
+het huiswerk|die Hausaufgaben
+het examen|die Prüfung
+de toets|der Test
+slagen|bestehen (Prüfung)
+zakken|durchfallen, sinken
+het niveau|das Niveau
+de grammatica|die Grammatik
+de uitspraak|die Aussprache
+uitspreken|aussprechen
+de betekenis|die Bedeutung
+betekenen|bedeuten
+het woordenboek|das Wörterbuch
+de letter|der Buchstabe
+de klinker|der Vokal
+de lettergreep|die Silbe
+de bladzijde|die Seite (Buch)
+de tekst|der Text
+het voorbeeld|das Beispiel
+spellen|buchstabieren
+vertalen|übersetzen
+herhalen|wiederholen
+onthouden|sich merken
+opschrijven|aufschreiben
+verbeteren|verbessern
+de pen|der Stift, der Kugelschreiber
+het papier|das Papier
+het schrift|das Heft
+opletten|aufpassen
+nadenken|nachdenken
+de pauze|die Pause
+de klas|die Klasse
+het onderwijs|das Bildungswesen
+vloeiend|fließend`,
+"A2: Beruf & Büro": `de werkgever|der Arbeitgeber
+de werknemer|der Arbeitnehmer
+het bedrijf|die Firma
+de baas|der Chef
+het beroep|der Beruf
+solliciteren|sich bewerben
+de sollicitatie|die Bewerbung
+het sollicitatiegesprek|das Bewerbungsgespräch
+de ervaring|die Erfahrung
+het uitzendbureau|die Zeitarbeitsfirma
+de ondernemer|der Unternehmer
+de verpleger|der Pfleger
+de kok|der Koch
+de ambtenaar|der Beamte
+de schoonmaker|die Reinigungskraft
+de chauffeur|der Fahrer (Beruf)
+fulltime|Vollzeit
+parttime|Teilzeit
+ontslag nemen|kündigen
+met pensioen|in Rente
+werkloos|arbeitslos
+het overleg|die Absprache, die Besprechung
+overleggen|sich absprechen
+de taak|die Aufgabe
+de opdracht|der Auftrag, die Aufgabe
+verantwoordelijk|verantwortlich
+de computer|der Computer
+printen|ausdrucken
+het document|das Dokument
+de bijlage|der Anhang
+opslaan|speichern
+versturen|verschicken
+de e-mail|die E-Mail
+afzeggen|absagen
+bevestigen|bestätigen
+uitstellen|verschieben
+beschikbaar|verfügbar
+bezig|beschäftigt
+de lunchpauze|die Mittagspause
+het weekend|das Wochenende`,
+"A2: Telefon, Post & Internet": `het telefoonnummer|die Telefonnummer
+het mobieltje|das Handy
+opnemen|abheben, aufnehmen
+ophangen|auflegen, aufhängen
+terugbellen|zurückrufen
+met wie spreek ik|mit wem spreche ich
+een bericht achterlaten|eine Nachricht hinterlassen
+verkeerd verbonden|falsch verbunden
+de oplader|das Ladegerät
+opladen|aufladen
+de website|die Website
+de link|der Link
+klikken|klicken
+downloaden|herunterladen
+inloggen|sich einloggen
+de gebruikersnaam|der Benutzername
+het scherm|der Bildschirm
+de foto|das Foto
+delen|teilen
+zoeken naar|suchen nach
+het pakket|das Paket
+de postzegel|die Briefmarke
+de envelop|der Umschlag
+de brievenbus|der Briefkasten
+de afzender|der Absender
+bezorgen|liefern
+de post|die Post
+geachte|sehr geehrte (Brief)
+beste|liebe, lieber (Brief)
+met vriendelijke groet|mit freundlichen Grüßen
+groetjes|liebe Grüße
+de krantenkop|die Schlagzeile`,
+"A2: Natur, Tiere & Jahreszeit": `het dier|das Tier
+de vogel|der Vogel
+de koe|die Kuh
+het paard|das Pferd
+het varken|das Schwein
+het schaap|das Schaf
+de eend|die Ente
+de muis|die Maus
+de boom|der Baum
+de bloem|die Blume
+de tulp|die Tulpe
+het gras|das Gras
+de plant|die Pflanze
+het blad|das Blatt
+het veld|das Feld
+de boerderij|der Bauernhof
+de boer|der Bauer
+de berg|der Berg
+de heuvel|der Hügel
+de dijk|der Deich
+de polder|der Polder
+de duin|die Düne
+de golf|die Welle
+de kust|die Küste
+het zand|der Sand
+de steen|der Stein
+de natuur|die Natur
+het milieu|die Umwelt
+de maan|der Mond
+de ster|der Stern
+de wereld|die Welt
+het seizoen|die Jahreszeit, die Saison
+de temperatuur|die Temperatur
+de bui|der Schauer
+waaien|wehen
+schijnen|scheinen (Licht)
+sneeuwen|schneien
+vriezen|frieren
+het weerbericht|der Wetterbericht`,
+"A2: Monate, Mengen & Reihenfolge": `januari|Januar
+februari|Februar
+maart|März
+april|April
+mei|Mai
+juni|Juni
+juli|Juli
+augustus|August
+september|September
+oktober|Oktober
+november|November
+december|Dezember
+eerste|erste
+tweede|zweite
+derde|dritte
+laatste|letzte
+volgende|nächste
+de datum|das Datum
+de eeuw|das Jahrhundert
+de seconde|die Sekunde
+het kwartier|die Viertelstunde
+het moment|der Augenblick
+veel|viel
+weinig|wenig
+meer|mehr
+minder|weniger
+alles|alles
+iedereen|jeder, alle
+elke|jede, jeder (vor de-Wort)
+sommige|einige, manche
+een paar|ein paar
+beide|beide (vor Nomen)
+de kilo|das Kilo
+het ons|100 Gramm
+de liter|der Liter
+de meter|der Meter
+het nummer|die Nummer
+het getal|die Zahl
+het aantal|die Anzahl
+ruim|geräumig, gut (mehr als)
+anderhalf|anderthalb
+dubbel|doppelt
+per dag|pro Tag
+'s ochtends|morgens
+'s avonds|abends
+'s middags|nachmittags`,
+"A2: Wichtige Verben 2": `aanbieden|anbieten
+accepteren|annehmen
+bekijken|ansehen
+bewaren|aufbewahren
+bewegen|bewegen
+breken|brechen
+dromen|träumen
+gooien|werfen
+groeien|wachsen
+herinneren|erinnern
+herkennen|erkennen
+hangen|hängen
+houden|halten, behalten
+kloppen|klopfen, stimmen
+laten|lassen
+laten zien|zeigen
+leven|leben
+meenemen|mitnehmen
+meedoen|mitmachen
+moeten|müssen
+kunnen|können
+willen|wollen
+zullen|werden, sollen
+worden|werden
+noemen|nennen
+ontdekken|entdecken
+pakken|nehmen, greifen
+plannen|planen
+raden|raten
+rennen|rennen
+roepen|rufen
+schrikken|erschrecken
+sluiten|schließen (Laden)
+spelen|spielen
+staan op|stehen auf
+stelen|stehlen
+stellen|stellen (Frage)
+storen|stören
+sterven|sterben
+trekken|ziehen
+duwen|drücken, schieben
+vallen|fallen
+vechten|kämpfen
+verbieden|verbieten
+vergelijken|vergleichen
+verschijnen|erscheinen
+vieren|feiern
+volgen|folgen
+vullen|füllen
+waarschuwen|warnen
+wegen|wiegen
+wensen|wünschen
+wijzen|zeigen, weisen
+winnen|gewinnen
+zetten|setzen, stellen
+zorgen|sorgen
+klagen|sich beschweren
+huilen|weinen
+glimlachen|lächeln
+schreeuwen|schreien
+gebruikmaken van|nutzen
+rekening houden met|berücksichtigen`,
+"A2: Kleine Wörter 2": `aan|an
+achter|hinter
+bij|bei
+binnen|drinnen, innerhalb
+buiten|draußen
+boven|oben, über
+beneden|unten
+door|durch
+in|in
+na|nach (zeitlich)
+naar|nach, zu
+naast|neben
+onder|unter
+op|auf
+over|über
+rond|um ... herum
+sinds|seit
+tegen|gegen
+tijdens|während (+ Nomen)
+tussen|zwischen
+uit|aus
+van|von
+voor|vor, für
+vanaf|ab
+volgens|laut, gemäß
+dat|das, dass
+die|der dort, die dort
+deze|dieser, diese
+dit|dieses
+zo|so, gleich
+zelf|selbst
+elkaar|einander
+eigen|eigen
+ander|anderer
+zelfs|sogar
+slechts|nur (formell)
+alleen maar|nur
+nog steeds|immer noch
+niet meer|nicht mehr
+nog niet|noch nicht
+al eens|schon einmal
+weer|wieder
+opnieuw|erneut
+ooit|jemals
+precies|genau
+helemaal|ganz, völlig
+best|ziemlich, durchaus
+nogal|ziemlich
+erg|sehr, schlimm
+te|zu
+bovendien|außerdem
+echter|jedoch
+tenzij|es sei denn
+indien|falls (formell)`,
+"A2: Sätze für den Alltag": `Mag ik afrekenen?|Kann ich bezahlen?
+Kan ik pinnen?|Kann ich mit Karte zahlen?
+Hoeveel kost dit?|Wie viel kostet das?
+Heeft u deze ook in een andere maat?|Haben Sie das auch in einer anderen Größe?
+Ik zoek de uitgang.|Ich suche den Ausgang.
+Waar is het toilet?|Wo ist die Toilette?
+Ik wil graag een afspraak maken.|Ich möchte gern einen Termin machen.
+Ik heb last van mijn rug.|Ich habe Rückenbeschwerden.
+Sinds wanneer heeft u klachten?|Seit wann haben Sie Beschwerden?
+Kunt u mij helpen?|Können Sie mir helfen?
+Ik ben de weg kwijt.|Ich habe mich verlaufen.
+Hoe laat is het?|Wie spät ist es?
+Hoe laat vertrekt de trein?|Um wie viel Uhr fährt der Zug ab?
+Wat ga je dit weekend doen?|Was machst du dieses Wochenende?
+Heb je zin om mee te gaan?|Hast du Lust mitzukommen?
+Sorry, ik kan dan niet.|Tut mir leid, da kann ich nicht.
+Zullen we iets afspreken?|Wollen wir uns verabreden?
+Hoe was je weekend?|Wie war dein Wochenende?
+Ik ben het met je eens.|Ich bin deiner Meinung.
+Daar ben ik het niet mee eens.|Damit bin ich nicht einverstanden.
+Dat weet ik niet zeker.|Da bin ich nicht sicher.
+Wat vind jij ervan?|Was hältst du davon?
+Dat valt mee.|Das ist halb so schlimm.
+Dat valt tegen.|Das ist enttäuschend.
+Het spijt me.|Es tut mir leid.
+Gefeliciteerd!|Herzlichen Glückwunsch!
+Fijn weekend!|Schönes Wochenende!
+Tot de volgende keer!|Bis zum nächsten Mal!
+Ik bel je later terug.|Ich rufe dich später zurück.
+Mag ik u iets vragen?|Darf ich Sie etwas fragen?
+Wat is er aan de hand?|Was ist los?
+Doe de groeten aan je vrouw.|Grüß deine Frau.
+Neem gerust de tijd.|Lass dir ruhig Zeit.
+Ik ben zo terug.|Ich bin gleich zurück.`,
+"Fliegen: Crew": `de piloot|der Pilot
+de gezagvoerder|der Kapitän (Flugzeug)
+de copiloot|der Copilot
+de stuurman|der Copilot (Alltagswort in der Luftfahrt)
+de bemanning|die Besatzung
+het cabinepersoneel|das Kabinenpersonal
+de passagier|der Passagier
+de luchtvaartmaatschappij|die Fluggesellschaft
+het rooster|der Dienstplan
+de dienst|der Dienst
+de vergadering|die Besprechung
+de opleiding|die Ausbildung
+de leidinggevende|die Führungskraft
+de veiligheid|die Sicherheit
+de afspraak|der Termin, die Verabredung
+vrij hebben|frei haben
+ziek melden|krankmelden
+de verlofdag|der Urlaubstag
+het salaris|das Gehalt
+het pasje|der Ausweis (Firma)`,
+"Fliegen: Flugzeug & Flug": `het vliegtuig|das Flugzeug
+de vlucht|der Flug
+vliegen|fliegen
+opstijgen|abheben, starten
+landen|landen
+de landingsbaan|die Landebahn
+de luchthaven|der Flughafen
+de vleugel|der Flügel
+de motor|der Motor
+de staart|das Heck, der Schwanz
+het landingsgestel|das Fahrwerk
+de brandstof|der Treibstoff
+de hoogte|die Höhe
+de snelheid|die Geschwindigkeit
+de vertraging|die Verspätung
+de bestemming|das Ziel
+het vertrek|der Abflug, die Abfahrt
+de aankomst|die Ankunft
+de nooduitgang|der Notausgang
+de veiligheidsgordel|der Sicherheitsgurt
+de stoel|der Stuhl, der Sitz
+het raam|das Fenster
+het gangpad|der Gang
+de bagage|das Gepäck
+de verkeerstoren|der Kontrollturm
+de storing|die Störung
+de verbinding|die Verbindung`
 };
 
 // Übungen: [Frage, richtige Antwort, falsche Antwort(en)..., Erklärung am Ende]. Nur 1 richtige + Erklärung = Antwort eintippen.
@@ -844,7 +1467,7 @@ const DAGBOEK = [
 ];
 const TIPPS = [
 ["Lesen",[["Nijntje von Dick Bruna","Winzige Reime, ideal für die allerersten Wochen. Laut lesen."],["Jip en Janneke von Annie M.G. Schmidt","Kurze Alltagsgeschichten für Kinder, zwei bis drei Seiten, sehr natürliche Sprache. Ab etwa A1+."],["Tot ziens von Johan van Caeneghem","Lesebuch für Erwachsene, Niveau 0 bis A1, 40 Seiten. Kostet neu etwa 12 Euro, frag erst in der Bibliothek."],["Donald Duck Weekblad","Comics helfen, weil die Bilder mitübersetzen. Ab A2."]]],
-["Hören und Sehen",[["Nachrichten in leichter Sprache","Dienstag, Donnerstag, Freitag und Samstag stehen sie im Tagesplan. Alle Links findest du unter „Lesen“."],["2BDutch","Kurze Videos mit Untertiteln. Die TU Delft stuft sie als A1/A2 ein."]]],
+["Hören und Sehen",[["Nachrichten in leichter Sprache","Dienstag, Donnerstag, Freitag und Samstag stehen sie im Tagesplan. Alle Links findest du unter „Praxis“."],["2BDutch","Kurze Videos mit Untertiteln. Die TU Delft stuft sie als A1/A2 ein."]]],
 ["Kostenlose Kurse",[["Introduction to Dutch, Universität Groningen","Onlinekurs über drei Wochen, etwa drei Stunden pro Woche. Auf FutureLearn. Der Grundkurs ist kostenlos."],["Naar Nederland","Kostenloser A1-Kurs mit Wortliste unter naarnederland.nl."],["NT2 Taalmenu","Übungen bis etwa A2/B1, geführt von der TU Delft in ihrer Selbstlernliste."]]],
 ["Sprechen",[["Zwei Sätze laut pro Tag","Lies den Beispieltext im Tagebuch laut und ändere zwei Sätze auf dich ab."],["Mit deiner Lehrerin","Zeig ihr dein schwächstes Thema aus dem Test und deinen letzten Tagebuchtext. Das spart Unterrichtszeit."],["Taalcafé","Offene Treffen in Bibliotheken und Cafés in den Niederlanden. Gut für die ersten Wochen vor Ort."]]]
 ];
@@ -856,6 +1479,119 @@ const NIEUWS = [
 ];
 const NIEUWS_DAG = {2:"makkelijk",4:"makkelijk",5:"jeugd",6:"lezen"};
 
+// Hörsätze: [Niederländisch, richtig, falsch, falsch]. Sätze ohne Zahlen (siehe DICTEE im Code) werden auch diktiert.
+const HOREN = [
+["De trein vertrekt om kwart voor negen.","Der Zug fährt um Viertel vor neun ab.","Der Zug fährt um Viertel nach neun ab.","Der Zug kommt um Viertel vor neun an."],
+["Het is tien over half vier.","Es ist 15:40 Uhr.","Es ist 16:40 Uhr.","Es ist 15:20 Uhr."],
+["Het is vijf voor half acht.","Es ist 7:25 Uhr.","Es ist 8:25 Uhr.","Es ist 7:35 Uhr."],
+["Dat is dan zeventien euro vijftig.","Das macht 17,50 Euro.","Das macht 70,50 Euro.","Das macht 17,15 Euro."],
+["Mijn huisnummer is vierentachtig.","Meine Hausnummer ist 84.","Meine Hausnummer ist 48.","Meine Hausnummer ist 94."],
+["De bus komt over twintig minuten.","Der Bus kommt in 20 Minuten.","Der Bus kam vor 20 Minuten.","Der Bus hat 20 Minuten Verspätung."],
+["Ik ben op drie maart geboren.","Ich bin am 3. März geboren.","Ich bin am 13. März geboren.","Ich bin am 3. Mai geboren."],
+["De winkel is op zondag gesloten.","Der Laden ist sonntags geschlossen.","Der Laden ist samstags geschlossen.","Der Laden ist sonntags geöffnet."],
+["Ik kan morgen helaas niet komen.","Ich kann morgen leider nicht kommen.","Ich komme morgen etwas später.","Ich konnte gestern leider nicht kommen."],
+["Kun je me straks even bellen?","Kannst du mich nachher kurz anrufen?","Kannst du kurz bei mir klingeln?","Hast du mich gerade angerufen?"],
+["Mijn buurvrouw is erg aardig.","Meine Nachbarin ist sehr nett.","Mein Nachbar ist sehr nett.","Meine Nachbarin ist ziemlich seltsam."],
+["Ik heb mijn sleutels verloren.","Ich habe meine Schlüssel verloren.","Ich habe meine Schlüssel gefunden.","Ich habe meine Schlüssel vergessen."],
+["Neem de tweede straat links.","Nimm die zweite Straße links.","Nimm die zweite Straße rechts.","Nimm die dritte Straße links."],
+["Het station is vlak bij de kerk.","Der Bahnhof ist ganz nah bei der Kirche.","Der Bahnhof ist weit weg von der Kirche.","Der Bahnhof ist hinter der Kirche."],
+["Mag ik de rekening, alstublieft?","Kann ich bitte die Rechnung haben?","Kann ich bitte die Speisekarte haben?","Darf ich hier bitte sitzen?"],
+["Ik wil graag een tafel reserveren.","Ich möchte gern einen Tisch reservieren.","Ich möchte gern einen Tisch kaufen.","Ich habe einen Tisch reserviert."],
+["Heeft u ook iets zonder vlees?","Haben Sie auch etwas ohne Fleisch?","Haben Sie auch etwas mit Fisch?","Möchten Sie es ohne Fleisch?"],
+["Ik heb al drie dagen koorts.","Ich habe schon seit drei Tagen Fieber.","Ich hatte vor drei Tagen Fieber.","Ich habe seit drei Tagen Husten."],
+["U moet dit medicijn twee keer per dag nemen.","Sie müssen das Medikament zweimal am Tag nehmen.","Sie müssen das Medikament jeden zweiten Tag nehmen.","Sie dürfen das Medikament nicht nehmen."],
+["Hij is ziek en blijft vandaag thuis.","Er ist krank und bleibt heute zu Hause.","Er ist müde und geht heute nach Hause.","Er war krank, kommt heute aber wieder."],
+["De vergadering begint een uur later.","Die Besprechung beginnt eine Stunde später.","Die Besprechung beginnt um ein Uhr.","Die Besprechung dauert eine Stunde länger."],
+["Het gaat vanmiddag hard regenen.","Heute Nachmittag wird es stark regnen.","Heute Nachmittag wird es trocken.","Heute Morgen hat es stark geregnet."],
+["Zij werkt niet meer bij dat bedrijf.","Sie arbeitet nicht mehr in der Firma.","Sie arbeitet noch nicht in der Firma.","Sie arbeitet gern in der Firma."],
+["Ik heb nog geen huis gevonden.","Ich habe noch kein Haus gefunden.","Ich habe kein Haus mehr.","Ich habe schon ein Haus gefunden."],
+["We zijn vorige week verhuisd.","Wir sind letzte Woche umgezogen.","Wir ziehen nächste Woche um.","Wir waren letzte Woche verreist."],
+["Als het mooi weer is, gaan we naar het strand.","Wenn das Wetter schön ist, gehen wir an den Strand.","Weil das Wetter schön war, waren wir am Strand.","Auch bei schlechtem Wetter gehen wir an den Strand."],
+["Ik vond de film eigenlijk een beetje saai.","Ich fand den Film eigentlich etwas langweilig.","Ich fand den Film eigentlich ziemlich lustig.","Ich fand den Film ein bisschen zu lang."],
+["Kunt u wat langzamer praten?","Können Sie etwas langsamer sprechen?","Können Sie etwas lauter sprechen?","Können Sie das noch einmal sagen?"],
+["Vergeet je paspoort niet!","Vergiss deinen Pass nicht!","Du hast deinen Pass vergessen!","Zeig bitte deinen Pass!"],
+["De lift is kapot, neem de trap maar.","Der Aufzug ist kaputt, nimm die Treppe.","Die Treppe ist gesperrt, nimm den Aufzug.","Der Aufzug ist neben der Treppe."],
+["Ze heeft twee broers en een zus.","Sie hat zwei Brüder und eine Schwester.","Sie hat zwei Schwestern und einen Bruder.","Sie hat einen Bruder und eine Schwester."],
+["Ik drink liever thee dan koffie.","Ich trinke lieber Tee als Kaffee.","Ich trinke lieber Kaffee als Tee.","Ich trinke Tee und Kaffee."],
+["Waarom heb je niets gezegd?","Warum hast du nichts gesagt?","Warum hast du das gesagt?","Warum hast du nichts gefragt?"],
+["Je mag hier niet parkeren.","Du darfst hier nicht parken.","Du musst hier nicht parken.","Du kannst hier kostenlos parken."],
+["Ik heb zin in een kopje koffie.","Ich habe Lust auf eine Tasse Kaffee.","Ich habe eine Tasse Kaffee getrunken.","Ich mache dir eine Tasse Kaffee."],
+["Toen ik klein was, woonden we op een boerderij.","Als ich klein war, wohnten wir auf einem Bauernhof.","Als ich klein war, wollten wir einen Bauernhof.","Wir wohnen auf einem kleinen Bauernhof."]
+];
+// Dialoge: Zeilen [App spricht, Übersetzung, deine Aufgabe, Musterantwort]
+const DIALOGEN = [
+{id:"arts",t:"Beim Arzt",r:"Die App ist die Hausärztin, du bist der Patient.",z:[
+["Goedemorgen, komt u binnen. Wat kan ik voor u doen?","Guten Morgen, kommen Sie herein. Was kann ich für Sie tun?","Grüße. Sag, dass du Rückenschmerzen hast.","Goedemorgen, dokter. Ik heb pijn in mijn rug."],
+["Vervelend. Hoe lang heeft u daar al last van?","Wie unangenehm. Wie lange haben Sie das schon?","Sag: seit einer Woche. Nachts ist es schlimmer.","Sinds een week. 's Nachts is het erger."],
+["Heeft u iets zwaars getild?","Haben Sie etwas Schweres gehoben?","Sag ja, du bist letzte Woche umgezogen.","Ja, ik ben vorige week verhuisd."],
+["Ik geef u een recept voor een zalf. Gebruikt u andere medicijnen?","Ich gebe Ihnen ein Rezept für eine Salbe. Nehmen Sie andere Medikamente?","Sag nein. Frag, wie oft du die Salbe benutzen musst.","Nee, ik gebruik geen andere medicijnen. Hoe vaak moet ik de zalf gebruiken?"],
+["Twee keer per dag. Is het over een week niet beter, belt u dan even.","Zweimal am Tag. Ist es in einer Woche nicht besser, rufen Sie bitte an.","Bedanke und verabschiede dich.","Dat zal ik doen. Dank u wel en tot ziens."]]},
+{id:"winkel",t:"Einkaufen",r:"Die App ist die Verkäuferin, du suchst eine Jacke.",z:[
+["Goedemiddag, kan ik u helpen?","Guten Tag, kann ich Ihnen helfen?","Sag, dass du eine blaue Jacke suchst.","Ja, graag. Ik zoek een blauwe jas."],
+["Welke maat heeft u?","Welche Größe haben Sie?","Sag Größe L. Frag, ob du sie anprobieren darfst.","Ik heb maat L. Mag ik hem passen?"],
+["Natuurlijk, de paskamer is achterin. En, zit hij goed?","Natürlich, die Umkleide ist hinten. Und, passt sie?","Sag, sie ist etwas zu klein. Frag nach einer größeren Größe.","Hij is een beetje te klein. Heeft u een grotere maat?"],
+["Ja, deze is een maat groter. Hij kost negentig euro.","Ja, diese ist eine Nummer größer. Sie kostet 90 Euro.","Sag, die passt gut und du nimmst sie. Frag, ob du mit Karte zahlen kannst.","Deze zit goed, ik neem hem. Kan ik pinnen?"],
+["Zeker. Wilt u de bon erbij?","Sicher. Möchten Sie den Kassenbon?","Sag ja bitte und wünsche einen schönen Tag.","Ja, graag. Fijne dag nog!"]]},
+{id:"woning",t:"Eine Wohnung besichtigen",r:"Die App ist der Vermieter.",z:[
+["Welkom! Heeft u het makkelijk kunnen vinden?","Willkommen! Haben Sie es gut gefunden?","Sag ja, du bist mit dem Fahrrad gekommen.","Ja hoor, ik ben met de fiets gekomen."],
+["Dit is de woonkamer. Wat vindt u ervan?","Das ist das Wohnzimmer. Wie finden Sie es?","Sag, es ist schön und hell. Frag, wie viele Schlafzimmer es gibt.","Mooi en licht. Hoeveel slaapkamers zijn er?"],
+["Er zijn twee slaapkamers en er is een balkon.","Es gibt zwei Schlafzimmer und einen Balkon.","Frag nach der Höhe der Miete und ob Gas und Wasser drin sind.","Hoe hoog is de huur? Is dat inclusief gas en water?"],
+["De huur is veertienhonderd euro, exclusief. De borg is twee maanden huur.","Die Miete ist 1400 Euro, ohne Nebenkosten. Die Kaution sind zwei Monatsmieten.","Frag, ab wann die Wohnung frei ist.","Vanaf wanneer is de woning vrij?"],
+["Vanaf één april. Heeft u interesse?","Ab dem 1. April. Haben Sie Interesse?","Sag ja, aber du möchtest kurz nachdenken. Du rufst morgen an.","Ja, maar ik wil er even over nadenken. Ik bel u morgen."]]},
+{id:"telefoon",t:"Am Telefon",r:"Die App ist eine Praxis, du willst einen Termin verschieben.",z:[
+["Tandartspraktijk De Linde, met Eva. Waarmee kan ik u helpen?","Zahnarztpraxis De Linde, Eva am Apparat. Womit kann ich helfen?","Nenne deinen Namen. Sag, dass du deinen Termin verschieben willst.","Goedemorgen, u spreekt met ... Ik wil graag mijn afspraak verzetten."],
+["Dat kan. Wanneer is uw afspraak?","Das geht. Wann ist Ihr Termin?","Sag: am Donnerstag um halb zehn. Dann musst du arbeiten.","Donderdag om half tien. Dan moet ik werken."],
+["Even kijken. Kunt u volgende week dinsdag om twee uur?","Moment. Können Sie nächste Woche Dienstag um zwei Uhr?","Sag, nachmittags geht nicht. Frag nach dem Morgen.","'s Middags kan ik helaas niet. Heeft u 's ochtends ook plek?"],
+["Ja, om kwart over negen is er nog plek.","Ja, um Viertel nach neun ist noch Platz.","Sag, das passt. Wiederhole Tag und Uhrzeit.","Dat is prima. Dus dinsdag om kwart over negen."],
+["Klopt, ik heb het genoteerd. Tot dinsdag!","Stimmt, ich habe es notiert. Bis Dienstag!","Bedanke und verabschiede dich.","Dank u wel. Tot dinsdag, dag!"]]},
+{id:"praatje",t:"Smalltalk mit Kollegen",r:"Die App ist eine Kollegin in der Kaffeepause.",z:[
+["Hé, goedemorgen! Hoe was je weekend?","Hey, guten Morgen! Wie war dein Wochenende?","Sag: schön. Du bist am Strand gewesen. Frag zurück.","Leuk! Ik ben naar het strand geweest. En jouw weekend?"],
+["Lekker rustig. Ik heb veel gelezen. Woon je hier al lang?","Schön ruhig. Ich habe viel gelesen. Wohnst du schon lange hier?","Sag: nein, erst seit zwei Monaten. Du kommst aus Deutschland.","Nee, pas twee maanden. Ik kom uit Duitsland."],
+["Je spreekt al goed Nederlands! Hoe heb je dat geleerd?","Du sprichst schon gut Niederländisch! Wie hast du das gelernt?","Bedanke dich. Sag, du übst jeden Tag und hast eine Lehrerin.","Dank je! Ik oefen elke dag en ik heb een lerares."],
+["Knap hoor. Wat doe je graag in je vrije tijd?","Toll. Was machst du gern in deiner Freizeit?","Nenne zwei Dinge, die du gern machst.","Ik fiets graag en ik kook vaak met vrienden."],
+["Gezellig! Vrijdag is er een borrel. Ga je mee?","Wie nett! Freitag gibt es einen Umtrunk. Kommst du mit?","Sag: gern. Frag, um wie viel Uhr es anfängt.","Ja, leuk! Hoe laat begint het?"]]},
+{id:"gemeente",t:"Anmelden bei der Gemeinde",r:"Die App ist eine Mitarbeiterin der Gemeinde.",z:[
+["Goedemiddag. Waarvoor komt u?","Guten Tag. Weshalb kommen Sie?","Sag, dass du dich anmelden möchtest.","Goedemiddag. Ik wil me graag inschrijven."],
+["Heeft u een geldig paspoort of een identiteitskaart bij u?","Haben Sie einen gültigen Pass oder Personalausweis dabei?","Sag ja und überreiche ihn.","Ja, alstublieft. Hier is mijn paspoort."],
+["Dank u. Wat is uw nieuwe adres?","Danke. Wie ist Ihre neue Adresse?","Sag, du wohnst in der Kerkstraat 12 in Haarlem.","Ik woon op de Kerkstraat twaalf in Haarlem."],
+["Heeft u ook een huurcontract meegenomen?","Haben Sie auch einen Mietvertrag mitgebracht?","Sag, den hast du leider vergessen. Frag, ob du ihn mailen kannst.","Dat ben ik helaas vergeten. Kan ik het mailen?"],
+["Dat mag. U krijgt binnen een paar weken een brief.","Das geht. Sie bekommen in ein paar Wochen einen Brief.","Du hast es nicht ganz verstanden. Bitte um Wiederholung.","Sorry, ik begrijp het niet helemaal. Kunt u dat herhalen?"]]},
+{id:"horeca",t:"Im Restaurant",r:"Die App ist der Kellner.",z:[
+["Goedenavond. Heeft u gereserveerd?","Guten Abend. Haben Sie reserviert?","Sag nein. Frag nach einem Tisch für zwei.","Nee. Heeft u nog een tafel voor twee personen?"],
+["Jazeker, bij het raam. Wilt u alvast iets drinken?","Ja sicher, am Fenster. Möchten Sie schon etwas trinken?","Bestelle ein Wasser und ein Bier.","Ja, een water en een biertje, graag."],
+["Komt eraan. Heeft u al een keuze gemaakt?","Kommt sofort. Haben Sie schon gewählt?","Du nimmst den Fisch. Frag, ob ein Gericht ohne Fleisch dabei ist.","Ik neem de vis. Heeft u ook een gerecht zonder vlees?"],
+["Ja, de pasta met groente. Heeft het gesmaakt?","Ja, die Nudeln mit Gemüse. Hat es geschmeckt?","Sag, es war sehr lecker. Bitte um die Rechnung.","Het was erg lekker. Mag ik de rekening?"],
+["Natuurlijk. Wilt u samen of apart betalen?","Natürlich. Möchten Sie zusammen oder getrennt zahlen?","Sag: zusammen, mit Karte.","Samen, graag. Met pin."]]}
+];
+// Probetests. l = Lesen [Titel, Text, Fragen], h = Hören [Text, Frage, richtig, falsch, falsch], s = Schreiben
+const EXAMENS = [
+{l:[["E-mail van de huisbaas","Beste bewoners,\n\nOp dinsdag 12 januari komt er een monteur voor de verwarming. Hij begint om negen uur op de begane grond en werkt daarna naar boven. Tussen negen en één uur is er geen warm water.\n\nBent u niet thuis? Geef uw sleutel dan voor maandag aan mevrouw De Boer op nummer 3. Heeft u een huisdier, zet het dan in een aparte kamer.\n\nMet vriendelijke groet,\nKees Smit",[["Waarom komt de monteur?","Voor de verwarming","Voor de lift","Voor de sleutels"],["Wat moet je doen als je niet thuis bent?","De sleutel aan de buurvrouw geven","De monteur bellen","Thuisblijven"],["Wat is er 's ochtends niet?","Warm water","Licht","Internet"]]],
+["Sportvereniging zoekt leden","Wil je meer bewegen, maar vind je alleen sporten saai? Kom dan bij onze wandelclub! Elke zondag lopen we ongeveer tien kilometer in de duinen. We vertrekken om tien uur bij het station en zijn rond twee uur terug.\n\nDe eerste twee keer zijn gratis. Daarna betaal je vijf euro per maand. Neem zelf brood en water mee. Honden zijn welkom, als ze aan de lijn blijven.",[["Voor wie is deze tekst?","Voor mensen die samen willen wandelen","Voor mensen die een hond zoeken","Voor mensen die alleen willen sporten"],["Wat kost de derde keer?","Je betaalt dan vijf euro per maand","Niets","Tien euro"],["Wat moet je meenemen?","Eten en drinken","Een kaart","Een hond"]]]],
+h:[["Dames en heren, de trein naar Utrecht van tien uur twaalf vertrekt vandaag niet van spoor vier, maar van spoor zeven.","Wat is er veranderd?","Het spoor","De tijd","De bestemming"],
+["Hoi, met Sanne. Ik kan vanavond niet naar de film, want mijn dochter is ziek. Zullen we zaterdag gaan? Bel me even terug.","Waarom kan Sanne niet?","Haar dochter is ziek","Ze is zelf ziek","Ze moet werken"],
+["Hoi, met Sanne. Ik kan vanavond niet naar de film, want mijn dochter is ziek. Zullen we zaterdag gaan? Bel me even terug.","Wat wil Sanne?","Op zaterdag naar de film","Vanavond bellen met haar dochter","De film thuis kijken"],
+["Beste klanten, onze winkel sluit over een kwartier. Wij vragen u om naar de kassa te gaan. Morgen zijn wij open vanaf negen uur.","Wanneer sluit de winkel?","Over vijftien minuten","Over een uur","Om negen uur"],
+["Morgen begint de dag met mist. In de middag komt de zon erbij en wordt het twaalf graden. 's Avonds kans op regen.","Wanneer schijnt de zon?","'s Middags","'s Ochtends","'s Avonds"]],
+s:["Du kannst am Donnerstag nicht zum Niederländischkurs kommen. Schreib deiner Lehrerin eine E-Mail: Sag, dass du nicht kommst. Erkläre warum. Frag nach den Hausaufgaben.","Beste Marieke,\n\nHelaas kan ik donderdag niet naar de les komen, omdat ik moet werken. Kun je me het huiswerk mailen? Volgende week ben ik er weer.\n\nMet vriendelijke groet,\nTom"]},
+{l:[["Te koop: fiets","Ik verkoop mijn blauwe stadsfiets. De fiets is vier jaar oud, maar ik heb er weinig op gereden. Vorige maand heb ik nieuwe banden gekocht. Alleen het achterlicht doet het niet.\n\nIk vraag 120 euro. Je kunt de fiets elke avond na zes uur bekijken in Leiden. Stuur een berichtje, want overdag kan ik niet bellen.",[["Wat is er mis met de fiets?","Het achterlicht is kapot","De banden zijn oud","Hij is te groot"],["Wanneer kun je de fiets bekijken?","'s Avonds","'s Ochtends","Alleen in het weekend"],["Hoe neem je contact op?","Met een bericht","Met een brief","Overdag bellen"]]],
+["Nieuwe tijden bibliotheek","Vanaf 1 maart verandert de bibliotheek haar openingstijden. Op maandag blijven we dicht. Van dinsdag tot en met vrijdag kunt u van tien tot acht uur bij ons terecht, dus twee uur langer dan nu. Op zaterdag sluiten we al om vijf uur.\n\nElke woensdagavond is er een taalcafé. U kunt dan gratis Nederlands oefenen met vrijwilligers. U hoeft zich niet aan te melden.",[["Op welke dag is de bibliotheek dicht?","Op maandag","Op woensdag","Op zaterdag"],["Wat verandert er op dinsdag?","De bibliotheek is langer open","De bibliotheek gaat dicht","Er is een taalcafé"],["Wat klopt over het taalcafé?","Je kunt gewoon komen","Je moet betalen","Je moet je aanmelden"]]]],
+h:[["Goedemiddag, u spreekt met garage Van Dam. Uw auto is klaar. U kunt hem vandaag tot zes uur ophalen. Het kost honderdtachtig euro.","Waarom belt de garage?","De auto is klaar","De auto is nog kapot","De garage is dicht"],
+["Goedemiddag, u spreekt met garage Van Dam. Uw auto is klaar. U kunt hem vandaag tot zes uur ophalen. Het kost honderdtachtig euro.","Hoeveel moet je betalen?","180 euro","118 euro","108 euro"],
+["Ga hier rechtdoor tot de brug. Na de brug neem je de eerste straat rechts. Het museum is aan de linkerkant.","Waar ga je naar rechts?","Na de brug","Voor de brug","Bij het museum"],
+["Zullen we met de auto gaan? Nee, er is veel file. Laten we de trein nemen. Oké, dan zie ik je op het station.","Hoe gaan ze?","Met de trein","Met de auto","Met de fiets"],
+["Ik werk vier dagen per week. Op woensdag ben ik vrij, want dan zijn de kinderen vroeg thuis.","Waarom werkt ze niet op woensdag?","Voor de kinderen","Ze is dan moe","Ze heeft dan les"]],
+s:["Du wohnst in einer neuen Straße. Schreib deinen Nachbarn eine Karte: Stell dich vor. Lade sie am Samstag zum Kaffee ein. Nenne die Uhrzeit.","Beste buren,\n\nIk ben Tom en ik woon sinds vorige week op nummer 8. Ik wil jullie graag leren kennen. Komen jullie zaterdag koffie drinken? Jullie zijn welkom vanaf drie uur.\n\nGroetjes,\nTom"]},
+{l:[["Bericht van de tandarts","Geachte heer Bakker,\n\nU heeft op donderdag 18 maart om 8.40 uur een afspraak voor controle. Kunt u niet komen? Bel ons dan minstens 24 uur van tevoren. Anders moet u de afspraak toch betalen.\n\nOnze praktijk is verhuisd. U vindt ons nu op het Marktplein, boven de apotheek. Parkeren kan achter het gebouw.",[["Wanneer moet hij bellen als hij niet kan?","Uiterlijk een dag van tevoren","Een week van tevoren","Op donderdag om half negen"],["Wat is er nieuw?","Het adres","De tandarts","De prijs"],["Waar is de praktijk?","Boven de apotheek","Achter de apotheek","Naast het station"]]],
+["Eva's eerste jaar in Nederland","Toen Eva naar Nederland kwam, kende ze niemand. In het begin sprak ze op haar werk alleen Engels, omdat dat makkelijker was. Na een half jaar besloot ze om dat te veranderen. Ze vroeg haar collega's om alleen nog Nederlands met haar te praten.\n\nDat was eerst vermoeiend en ze maakte veel fouten. Maar haar collega's hadden geduld. Nu durft ze zelfs te telefoneren. Alleen als iemand heel snel praat, begrijpt ze het nog niet goed.",[["Waarom sprak Eva eerst Engels?","Het was makkelijker","Haar baas wilde dat","Ze vond Nederlands lelijk"],["Wat vroeg ze aan haar collega's?","Alleen Nederlands te praten","Langzamer Engels te praten","Haar fouten op te schrijven"],["Wat is nog moeilijk?","Mensen die snel praten","Telefoneren","Haar collega's vinden"]]]],
+h:[["Met de huisartsenpraktijk. Voor een recept kiest u één. Voor een afspraak kiest u twee. Is het dringend, dan kiest u drie.","Je wilt een afspraak. Wat kies je?","Twee","Eén","Drie"],
+["Vanavond eten we pasta. Kun jij nog tomaten en kaas kopen? Wijn hebben we nog genoeg.","Wat moet je kopen?","Tomaten en kaas","Pasta en wijn","Kaas en wijn"],
+["Het feest begint om acht uur, maar kom liever iets eerder, dan kun je me helpen met de tafels.","Wat vraagt deze persoon?","Om eerder te komen","Om eten mee te nemen","Om later te komen"],
+["Ik vond het hotel mooi en het ontbijt was lekker. Alleen de kamer was erg klein en lag aan een drukke straat.","Wat was niet goed?","De kamer","Het ontbijt","De prijs"],
+["Mijn zoon wilde eerst dokter worden, maar nu studeert hij voor leraar. Hij is heel tevreden.","Wat studeert de zoon?","Voor leraar","Voor dokter","Hij studeert niet meer"]],
+s:["Du hast online eine Jacke gekauft, aber sie ist zu klein. Schreib dem Laden: Was hast du wann gekauft? Was ist das Problem? Was möchtest du?","Geachte heer of mevrouw,\n\nVorige week heb ik bij u een zwarte jas gekocht. Helaas is de jas te klein. Ik wil hem graag ruilen voor een grotere maat. Kunt u mij vertellen hoe dat werkt?\n\nMet vriendelijke groet,\nTom"]}
+];
+const CHECK = ["Ich habe alle drei Punkte der Aufgabe beantwortet.","Anrede und Gruß passen.","In jedem Hauptsatz steht das Verb auf Platz 2.","Bei „omdat“, „dat“ oder „als“ steht das Verb am Ende (oder ich habe keinen Nebensatz).","Ich habe de und het geprüft."];
+
 </script>
 <script>
 {
@@ -864,7 +1600,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>iso(new Date()),add=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return iso(x)},diff=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const blank=()=>({v:1,start:today(),w:{},s:{},g:{},tests:[],j:[],own:[],days:{},rd:{}});
+const blank=()=>({v:1,start:today(),w:{},s:{},g:{},tests:[],j:[],own:[],days:{},rd:{},dg:{},ex:[],tm:{}});
 let S=blank(),stored=true,V={tab:"heute"};
 try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){stored=false}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false}};
@@ -876,23 +1612,26 @@ function build(){W=[];byT={};for(const t in WOORDEN)for(const l of WOORDEN[t].sp
  const seen=new Set(W.map(w=>w.nl));for(const o of S.own)if(!o.del&&!seen.has(o.nl)){seen.add(o.nl);W.push({nl:o.nl,de:o.de,t:"Eigene Wörter"})}
  for(const w of W)(byT[w.t]??=[]).push(w)}
 build();
-const st=w=>S.w[w.nl],due=()=>W.filter(w=>st(w)&&st(w).d<=today()),fresh=()=>W.filter(w=>!st(w));
+const st=w=>S.w[w.nl],due=()=>W.filter(w=>st(w)&&st(w).d<=today()),isOwn=w=>w.t==="Eigene Wörter",core=()=>W.filter(w=>!w.t.startsWith("Fliegen")),fresh=()=>{const f=W.filter(w=>!st(w));return[...f.filter(isOwn),...f.filter(w=>!isOwn(w))]};
 const left=()=>Math.max(0,diff(today(),GOAL));
-const perDay=()=>Math.min(20,Math.max(5,Math.ceil(fresh().length/Math.max(1,left()-14))));
-const newLeft=()=>Math.max(0,perDay()-W.filter(w=>st(w)?.n===today()).length);
+// 15 neue pro Tag, rund 100 pro Woche. Pause bei Stau, an Flugtagen und in den letzten zwei Wochen vor dem Ziel.
+const NEU=15,STAU=90,pause=()=>day().short?"heute nur wiederholen":left()>0&&left()<=14?"Endspurt, nur noch wiederholen":due().length>STAU?"erst den Stau abbauen, dann neue":"";
+const newLeft=()=>pause()?0:Math.max(0,NEU-W.filter(w=>st(w)?.n===today()).length);
 function grade(w,ok,known){const o=st(w)||{b:0,n:today()};o.b=known?4:ok?Math.min(5,o.b+1):0;o.d=add(today(),ok?IV[o.b]:0);o.t=Date.now();S.w[w.nl]=o;save()}
-function rec(k,ok){const o=S.s[k]??={r:[]};o.r.push(ok?1:0);o.r=o.r.slice(-20);o.t=Date.now();save()}
-const areas=()=>[...Object.keys(byT).map(t=>["w:"+t,t]),["a:dehet","de oder het bei Vokabeln"],...GRAMMATICA.map(g=>["g:"+g.id,g.t])];
+function rec(k,ok){if(!k)return;const o=S.s[k]??={r:[]};o.r.push(ok?1:0);o.r=o.r.slice(-20);o.t=Date.now();save()}
+const areas=()=>[...Object.keys(byT).map(t=>["w:"+t,t]),["a:dehet","de oder het bei Vokabeln"],["h:luister","Hören: Sätze verstehen"],["h:dictee","Hören: Diktat"],...GRAMMATICA.map(g=>["g:"+g.id,g.t])];
 const pct=k=>{const r=S.s[k]?.r;return r?.length?r.reduce((a,b)=>a+b,0)/r.length:null};
 const weak=()=>areas().filter(([k])=>(S.s[k]?.r.length||0)>=3&&pct(k)<.8).sort((a,b)=>pct(a[0])-pct(b[0]));
-const learned=()=>W.filter(w=>st(w)?.b>=3).length,gdone=()=>GRAMMATICA.filter(g=>S.g[g.id]?.best>=.7).length;
-const progress=()=>.6*learned()/W.length+.4*gdone()/GRAMMATICA.length;
+const learned=()=>core().filter(w=>st(w)?.b>=3).length,gdone=()=>GRAMMATICA.filter(g=>S.g[g.id]?.best>=.7).length;
+const progress=()=>.6*learned()/core().length+.4*gdone()/GRAMMATICA.length;
 const expected=()=>Math.min(1,Math.max(0,diff(S.start,today())/Math.max(1,diff(S.start,GOAL))));
 
 // Sprache
 let voice=null;const findV=()=>{try{const v=speechSynthesis.getVoices().filter(v=>/^nl/i.test(v.lang));voice=v.find(x=>/nl.NL/i.test(x.lang)&&x.localService)||v.find(x=>/nl.NL/i.test(x.lang))||v[0]||null}catch(e){}};
-findV();try{speechSynthesis.addEventListener("voiceschanged",findV)}catch(e){}
-const say=(t,r=.9)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="nl-NL";if(voice)u.voice=voice;u.rate=r;speechSynthesis.speak(u)}catch(e){}};
+findV();try{speechSynthesis.addEventListener("voiceschanged",()=>{findV();if(voice)$("#nv")?.remove()})}catch(e){}
+let utt=[];const hush=()=>{try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}};
+const noVoice=()=>{findV();return voice?"":`<div class="box" id="nv"><b>Keine niederländische Stimme gefunden</b><p>Prüfe, ob du etwas hörst. Falls nicht oder falls es deutsch klingt: Lade in den Einstellungen deines Geräts unter „Bedienungshilfen“ bei der Sprachausgabe eine niederländische Stimme und starte die App neu.</p></div>`};
+const say=(t,r=.9)=>{try{hush();findV();utt=(t.match(/[^.!?]+[.!?]*\s*/g)||[t]).map(x=>{const u=new SpeechSynthesisUtterance(x.trim());u.lang="nl-NL";if(voice)u.voice=voice;u.rate=r;return u});utt.forEach(u=>speechSynthesis.speak(u))}catch(e){}};
 
 // Fragen bauen
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘`´]/g,"'").replace(/\([^)]*\)/g,"").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim();
@@ -903,20 +1642,27 @@ function qWord(w,mode){const pool=shuf(W.filter(x=>x.de!==w.de&&x.nl!==w.nl&&x.t
  return Math.random()<.5?{k:"w:"+w.t,w,q:w.nl,sub:"Was bedeutet das?",a:w.de,o:shuf([w.de,...new Set(pool.map(x=>x.de))]),e:w.nl+" = "+w.de,say:w.nl}
  :{k:"w:"+w.t,w,q:w.de,sub:"Wie heißt das auf Niederländisch?",a:w.nl,o:shuf([w.nl,...pool.map(x=>x.nl)]),e:w.nl+" = "+w.de,say:w.nl}}
 const qGram=(g,x)=>({k:"g:"+g.id,q:x[0],sub:g.t,a:x[1],o:x.length>3?shuf(x.slice(1,-1)):null,e:x[x.length-1]});
-function qArea(k,n){if(k==="a:dehet")return shuf(W.filter(art)).slice(0,n).map(w=>qWord(w,"art"));
+const DICTEE=HOREN.filter(x=>!/\d/.test(x[1])&&!/twintig|twee|drie|één/.test(x[0])&&x[0].length<48);
+const qHear=x=>({k:"h:luister",hear:x[0],q:"Was hast du gehört?",a:x[1],o:shuf(x.slice(1)),e:x[0],say:x[0]}),qDict=x=>({k:"h:dictee",hear:x[0],q:"Schreib auf, was du hörst.",sub:"Satzzeichen sind egal",a:x[0],e:x[1],say:x[0]});
+function qArea(k,n){if(k==="h:luister")return shuf(HOREN).slice(0,n).map(qHear);if(k==="h:dictee")return shuf(DICTEE).slice(0,n).map(qDict);if(k==="a:dehet")return shuf(W.filter(art)).slice(0,n).map(w=>qWord(w,"art"));
  if(k[0]==="g"){const g=GRAMMATICA.find(g=>"g:"+g.id===k);return shuf(g.x).slice(0,n).map(x=>qGram(g,x))}
  return shuf(byT[k.slice(2)]||[]).slice(0,n).map(w=>qWord(w))}
 
 // Tagesplan
-const PLAN={lang:[["w","Wörter wiederholen und neue lernen",20,"cards"],["g","Grammatik: nächstes Thema",15,"nextg"],["l","Einen Text lesen, dann laut vorlesen",10,"nextt"],["s","Drei Sätze ins Tagebuch schreiben",10,"diary"],["t","Schwächen üben",5,"weak"]],kurz:[["w","Wörter wiederholen",10,"cards"],["l","Einen Text laut lesen",5,"nextt"]]};
-const day=(d=today())=>S.days[d]||{k:[],short:false},news=()=>NIEUWS.find(n=>n.id===NIEUWS_DAG[new Date().getDay()]),plan=o=>o.short?PLAN.kurz:PLAN.lang.map(p=>p[0]==="l"&&news()?["l",news().kort,10,"news"]:p),full=o=>plan(o).every(p=>o.k.includes(p[0]));
+const PLAN={lang:[["w","Wörter wiederholen und neue lernen",20,"cards"],["g","Grammatik: nächstes Thema",10,"nextg"],["l","Einen Text lesen, dann laut vorlesen",10,"nextt"],["h","Hörtraining",5,"hear"],["s","Drei Sätze ins Tagebuch schreiben",10,"diary"],["t","Schwächen üben",5,"weak"]],kurz:[["w","Wörter wiederholen",10,"cards"],["l","Einen Text laut lesen",5,"nextt"]]};
+const day=(d=today())=>S.days[d]||{k:[],short:false},news=()=>NIEUWS.find(n=>n.id===NIEUWS_DAG[new Date().getDay()]),plan=o=>o.short?PLAN.kurz:PLAN.lang.map(p=>p[0]==="l"&&news()?["l",news().kort,10,"news"]:p[0]==="s"&&[2,4,6].includes(new Date().getDay())?["s","Einen Alltagsdialog laut sprechen",10,"nextd"]:p),full=(o,d=today())=>plan(o).every(p=>o.k.includes(p[0])||p[0]==="h"&&d<="2026-12-28");
 function done(k){const o=day();if(!o.k.includes(k))o.k.push(k);o.t=Date.now();S.days[today()]=o;save()}
-function streak(){let n=0,d=today();if(!full(day()))d=add(d,-1);while(S.days[d]&&full(S.days[d])){n++;d=add(d,-1)}return n}
+function streak(){let n=0,d=today();if(!full(day()))d=add(d,-1);while(S.days[d]&&full(S.days[d],d)){n++;d=add(d,-1)}return n}
 
-const TABS=[["heute","Heute"],["woorden","Wörter"],["gram","Grammatik"],["lezen","Lesen"],["test","Test"]];
+const EXTRA=[["10 Minuten",[["Diktat: hören und aufschreiben","area","h:dictee"],["Deine Schwächen üben","weak",""],["15 weitere neue Wörter","morenew",""]]],
+["20 Minuten",[["Zwei Dialoge laut sprechen, danach ohne Hilfe","nextd",""],["NOS Journaal zweimal ansehen: erst mit Untertiteln, dann ohne","news","makkelijk"],["Einen Text laut lesen und frei nacherzählen","nextt",""]]],
+["30 Minuten und mehr",[["Eine Serie, die du schon kennst, auf Niederländisch mit niederländischen Untertiteln",null],["Jemanden anrufen oder mit deiner Lehrerin sprechen, nur auf Niederländisch",null]]]];
+const extraV=()=>`<h2>Noch Zeit? Lern weiter</h2><p>Das ist freiwillig. Hören und Sprechen bringen dir jetzt am meisten.</p>${EXTRA.map(([t,x])=>`<h3>${t}</h3>${x.map(([n,a,v])=>`<div class="li"><span>${n}</span>${a?`<button data-a="${a}" data-v="${v}">Los</button>`:""}</div>`).join("")}`).join("")}`;
+const TABS=[["heute","Heute"],["woorden","Wörter"],["gram","Grammatik"],["lezen","Praxis"],["test","Fortschritt"]];
 const go=(tab,x={})=>{V={tab,...x};draw();scrollTo(0,0)};
 const top_=(t,s="")=>`<div class="top"><h1>${t}</h1>${s?`<p>${s}</p>`:""}</div>`;
 const bar=(p,l="")=>`<div class="bar ${l}"><i style="width:${Math.round(p*100)}%"></i></div>`;
+const examDue=()=>diff(S.ex.length?S.ex[S.ex.length-1].d:S.start,today())>=28;
 function scene(p){const x=70+p*600,y=112-Math.sin(p*Math.PI)*62,r=p<.12?-14:p>.88?12:0;
  return `<svg viewBox="0 0 800 210" role="img" aria-label="Fortschritt zu A2: ${Math.round(p*100)} Prozent"><path d="M70 112Q370 -12 670 112" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 8" opacity=".55"/><g fill="var(--bg)" opacity=".8"><ellipse cx="190" cy="42" rx="46" ry="11"/><ellipse cx="222" cy="32" rx="28" ry="11"/><ellipse cx="560" cy="28" rx="52" ry="11"/></g>
  <path d="M0 150H800V210H0z" fill="var(--field)"/><path d="M0 176H800V186H0z" fill="var(--sky)"/><path d="M0 186H800V210H0z" fill="var(--field2)"/><g fill="var(--acc)">${Array.from({length:40},(_,i)=>`<circle cx="${i*20+10}" cy="${166+i%2*4}" r="3.5"/>`).join("")}</g>
@@ -929,29 +1675,37 @@ heute(){const o=day(),pl=plan(o),p=progress(),e=expected(),l=left(),s=streak(),w
  const mins=pl.filter(x=>!o.k.includes(x[0])).reduce((a,x)=>a+x[2],0);
  return `<div class="hero"><div><h1>${l?`Noch ${l} Tage bis A2`:"Ziel erreicht? Mach den Test"}</h1><p>${diff(S.start,today())<7?`Heute noch ${mins} Minuten. Nach einer Woche siehst du hier, ob du im Plan bist.`:behind?`Du liegst hinter dem Plan: ${Math.round(p*100)} statt ${Math.round(e*100)} Prozent. Heute zählt.`:`Du bist im Plan: ${Math.round(p*100)} Prozent geschafft.`}</p>${scene(p)}</div></div><main>
  <div class="row sp"><h2 style="margin:0">Heute${mins?`: noch ${mins} Minuten`:" geschafft"}</h2><div class="row seg" style="margin:0"><button data-a="len" data-v="0" aria-pressed="${!o.short}">60 Min</button><button data-a="len" data-v="1" aria-pressed="${!!o.short}">Flugtag 15</button></div></div>
- ${pl.map(x=>`<div class="li"><button class="tk" data-a="tick" data-v="${x[0]}" aria-label="${x[1]} abhaken" aria-pressed="${o.k.includes(x[0])}"><span class="tick" style="display:block" aria-pressed="${o.k.includes(x[0])}">${o.k.includes(x[0])?"✓":""}</span></button><span>${x[1]}<small>${x[2]} Minuten${x[0]==="w"?`, ${due().length} fällig, ${newLeft()} neu`:""}</small></span><button data-a="${x[3]}">Los</button></div>`).join("")}
- <p class="m">${s?`${s} ${s===1?"Tag":"Tage"} in Folge.`:"Noch keine Serie."} Auch ein Flugtag mit 15 Minuten hält die Serie.</p>
+ ${pl.map(x=>`<div class="li"><button class="tk" data-a="tick" data-v="${x[0]}" aria-label="${x[1]} abhaken" aria-pressed="${o.k.includes(x[0])}"><span class="tick" style="display:block" aria-pressed="${o.k.includes(x[0])}">${o.k.includes(x[0])?"✓":""}</span></button><span>${x[1]}<small>${x[2]} Minuten${x[0]==="w"?`, ${due().length} fällig, ${pause()||newLeft()+" neu"}`:""}</small></span><button data-a="${x[3]}">Los</button></div>`).join("")}
+ <p class="m">${s?`${s} ${s===1?"Tag":"Tage"} in Folge.`:"Noch keine Serie."} Auch ein Flugtag mit 15 Minuten hält die Serie.</p>${full(o)?extraV():""}
  ${wk?`<div class="box"><b>Hier hakt es gerade: ${esc(wk[1])}</b><p>${Math.round(pct(wk[0])*100)} Prozent richtig bei den letzten Antworten.</p><button class="p" data-a="area" data-v="${esc(wk[0])}">Jetzt üben</button></div>`:S.tests.length?"":`<div class="box"><b>Mach zuerst den Einstufungstest</b><p>30 Fragen, etwa 8 Minuten. Danach weiß die App, wo es hakt.</p><button class="p" data-a="test">Test starten</button></div>`}
- <h2>Stand</h2><p>${learned()} von ${W.length} Wörtern sitzen</p>${bar(learned()/W.length)}<p>${gdone()} von ${GRAMMATICA.length} Grammatikthemen geschafft</p>${bar(gdone()/GRAMMATICA.length)}
+ ${examDue()?`<div class="box"><b>Zeit für den A2-Probetest</b><p>Einmal im Monat: Lesen, Hören, Wörter, Grammatik und Schreiben. Plane etwa 40 Minuten ein.</p><button class="p" data-a="exam">Probetest starten</button></div>`:""}
+ <h2>Stand</h2><p>${learned()} von ${core().length} A2-Wörtern sitzen</p>${bar(learned()/core().length)}<p>${gdone()} von ${GRAMMATICA.length} Grammatikthemen geschafft</p>${bar(gdone()/GRAMMATICA.length)}<div class="row"><button data-a="nav" data-v="test">Fortschritt im Detail</button></div>
  <h2>Tipps für mehr Praxis</h2><div class="two">${TIPPS.map(([t,x])=>`<section><h3>${t}</h3>${x.map(([a,b])=>`<p><b>${a}.</b> ${b}</p>`).join("")}</section>`).join("")}</div>
  <h2>Laptop und Handy abgleichen</h2><p>Dein Stand liegt nur auf diesem Gerät. Kopiere ihn hier und füge ihn auf dem anderen Gerät ein. Beide Stände werden zusammengeführt. Mach das auch als Sicherung, etwa einmal pro Woche.</p>
  <div class="row"><button data-a="copy">Stand kopieren</button><span id="cm" class="m" role="status"></span></div><label for="imp">Stand vom anderen Gerät</label><textarea id="imp" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button data-a="import">Zusammenführen</button><span id="im" class="m" role="status"></span></div>
  ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}</main>`},
 woorden(){if(V.cards)return cards();if(V.topic)return topic();
- return top_("Wörter",`${due().length} fällig, ${newLeft()} neue für heute`)+`<main><div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
+ return top_("Wörter",`${due().length} fällig, ${pause()||newLeft()+" neue für heute"}`)+`<main><div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
  <h2>Themen</h2>${Object.keys(byT).map(t=>{const n=byT[t].filter(w=>st(w)?.b>=3).length;return `<button class="li" data-a="topic" data-v="${esc(t)}"><span>${esc(t)}<small>${n} von ${byT[t].length} sitzen</small></span><span style="width:90px">${bar(n/byT[t].length)}</span></button>`}).join("")}
  <h2>Eigene Wörter aus deinem Lehrbuch</h2><p>Eine Zeile pro Wort: <b>de sleutel = der Schlüssel</b></p><p class="m">Am iPhone kannst du Text direkt aus einem Foto kopieren: Finger auf den Text halten, dann „Kopieren“.</p>${ownBox("Wörter")}
  ${S.own.filter(o=>!o.del).slice(-50).reverse().map(o=>`<div class="li"><span>${esc(o.nl)}<small>${esc(o.de)}</small></span><button data-a="delown" data-v="${esc(o.id)}">Löschen</button></div>`).join("")}</main>`},
 gram(){if(V.id){const g=GRAMMATICA.find(g=>g.id===V.id),r=S.g[g.id];return top_(g.t)+`<main>${g.u}<div class="row"><button class="p" data-a="gq" data-v="${g.id}">${g.x.length} Übungen starten</button><button data-a="nav" data-v="gram">Alle Themen</button></div>${r?`<p class="m">Bestes Ergebnis: ${Math.round(r.best*100)} Prozent. Ab 70 Prozent gilt das Thema als geschafft.</p>`:""}</main>`}
  return top_("Grammatik","16 Themen von A1 bis A2, am besten der Reihe nach")+`<main>${GRAMMATICA.map((g,i)=>`<button class="li" data-a="gram" data-v="${g.id}"><span>${i+1}. ${g.t}</span><span class="m">${S.g[g.id]?Math.round(S.g[g.id].best*100)+" %":"neu"}</span></button>`).join("")}</main>`},
 lezen(){if(V.id){const t=TEKSTEN.find(t=>t.id===V.id);return top_(t.t,`${t.k}, Niveau ${t.n}. Tippe auf unterstrichene Wörter.`)+`<main><div class="txt" lang="nl">${t.x.split("\n\n").map(p=>`<p>${p.replace(/\{([^|]+)\|([^}]+)\}/g,(_,a,b)=>`<span class="g" role="button" tabindex="0" data-a="gloss" data-g="${b}">${a}</span>`)}</p>`).join("")}</div><div class="row"><button data-a="saytext">Vorlesen</button><button class="p" data-a="tq" data-v="${t.id}">Fragen beantworten</button><button data-a="nav" data-v="lezen">Zurück</button></div></main>`}
- if(V.diary)return diary();if(V.news)return newsV();
+ if(V.diary)return diary();if(V.news)return newsV();if(V.dia)return diaV();
  const L=k=>TEKSTEN.filter(t=>t.k===k).map(t=>`<button class="li" data-a="text" data-v="${t.id}"><span lang="nl">${t.t}<small>Niveau ${t.n}</small></span><span class="m">${S.rd[t.id]?"gelesen":"neu"}</span></button>`).join("");
- return top_("Lesen und Schreiben","Leichte Texte mit Übersetzungshilfe")+`<main><h2>Geschichten</h2>${L("Text")}<h2>Nachrichten in leichter Sprache</h2>${NIEUWS.map(n=>`<button class="li" data-a="news" data-v="${n.id}"><span lang="nl">${n.t}<small lang="de">${n.d}</small></span><span class="m">online</span></button>`).join("")}<h2>Kurze Texte über die Niederlande</h2>${L("Journal")}<h2>Dein Tagebuch</h2><p>Mit Beispielen, die du auf dich abändern kannst.</p><button class="p" data-a="diary">Tagebuch öffnen</button></main>`},
-test(){if(V.res){const by={};for(const r of V.res){const o=by[r.k]??=[0,0];o[1]++;o[0]+=r.ok}const nm=Object.fromEntries(areas()),ok=V.res.filter(r=>r.ok).length,bad=V.res.filter(r=>!r.ok);
+ return top_("Praxis","Hören, sprechen, lesen und schreiben")+`<main><h2>Hören</h2><p>Die App spricht, du verstehst. Mit Kopfhörern geht es am besten.</p><div class="row"><button class="p" data-a="area" data-v="h:luister">Sätze verstehen</button><button data-a="area" data-v="h:dictee">Diktat</button></div><h2>Sprechen: Alltagsdialoge</h2>${DIALOGEN.map(d=>`<button class="li" data-a="dia" data-v="${d.id}"><span>${d.t}<small>${d.r}</small></span><span class="m">${S.dg[d.id]?Math.round(S.dg[d.id].best*100)+" %":"neu"}</span></button>`).join("")}<h2>Geschichten</h2>${L("Text")}<h2>Nachrichten in leichter Sprache</h2>${NIEUWS.map(n=>`<button class="li" data-a="news" data-v="${n.id}"><span lang="nl">${n.t}<small lang="de">${n.d}</small></span><span class="m">online</span></button>`).join("")}<h2>Kurze Texte über die Niederlande</h2>${L("Journal")}<h2>Dein Tagebuch</h2><p>Mit Beispielen, die du auf dich abändern kannst.</p><button class="p" data-a="diary">Tagebuch öffnen</button></main>`},
+test(){if(V.write)return writeV();if(V.xr)return examRes();if(V.res){const by={};for(const r of V.res){const o=by[r.k]??=[0,0];o[1]++;o[0]+=r.ok}const nm=Object.fromEntries(areas()),ok=V.res.filter(r=>r.ok).length,bad=V.res.filter(r=>!r.ok);
  return top_(`${ok} von ${V.res.length} richtig`,V.res.length&&ok/V.res.length>=.8?"Stark. Weiter so.":"Jetzt weißt du, was du als Nächstes übst.")+`<main>${bad.length?`<h2>Das war falsch</h2>${bad.map(r=>`<div class="li"><span><b>${esc(r.q)}</b><small>Richtig: ${esc(r.a)}. Deine Antwort: ${esc(r.g||"keine")}</small></span><button data-a="area" data-v="${esc(r.k)}" aria-label="${esc(nm[r.k]||"")} üben">Üben</button></div>`).join("")}`:"<p>Alles richtig.</p>"}<div class="row"><button class="p" data-a="nav" data-v="heute">Zum Tagesplan</button><button data-a="nav" data-v="test">Alle Bereiche</button></div></main>`}
  const a=areas().filter(([k])=>S.s[k]).sort((x,y)=>pct(x[0])-pct(y[0]));
- return top_("Test: Wo hakt es?","30 gemischte Fragen aus Wörtern und Grammatik")+`<main><div class="row"><button class="p" data-a="test">Test starten</button><button data-a="weak">Nur Schwächen üben</button></div><p class="m">Am besten einmal pro Woche. Der Test ist eine Übung, keine offizielle A2-Prüfung.</p>
+ const e=expected(),q=progress(),mon=add(today(),-((new Date().getDay()+6)%7)),wk=[...Array(8)].map((_,i)=>add(mon,-7*(7-i))).filter(d=>add(d,6)>=S.start),inw=(d,x)=>x>=d&&x<=add(d,6),lab=d=>`${d.slice(8)}.${d.slice(5,7)}.`,
+ nw=d=>W.filter(w=>st(w)&&inw(d,st(w).n)).length,mi=d=>Math.round(Object.entries(S.tm).filter(([k])=>inw(d,k)).reduce((a,[,v])=>a+Object.values(v).reduce((x,y)=>x+y,0),0)/60),hm=m=>m<60?`${m} Min`:`${m/60|0} Std ${m%60} Min`,rw=(l,b,v)=>`<div class="row" style="flex-wrap:nowrap"><span style="width:62px;flex:none">${l}</span><span style="flex:1">${b}</span><b style="width:104px;flex:none;text-align:right">${v}</b></div>`;
+ return top_("Fortschritt",diff(S.start,today())<7?"Nach einer Woche siehst du hier, ob du auf Kurs für A2 bist.":e-q>.05?`Du liegst hinter dem Plan: ${Math.round(q*100)} statt ${Math.round(e*100)} Prozent.`:`Du bist auf Kurs für A2: ${Math.round(q*100)} Prozent geschafft.`)+`<main>
+ <h2>Weg zu A2</h2>${rw("Du",bar(q),Math.round(q*100)+" %")}${rw("Plan",bar(e,"low"),Math.round(e*100)+" %")}<p class="m">Zählt Wörter, die sitzen, und geschaffte Grammatikthemen der App. Wie gut du hörst und sprichst, zeigt eher der Probetest.</p>
+ <h2>Wörter</h2><p><b>${learned()}</b> von ${core().length} A2-Wörtern sitzen, <b>${W.filter(w=>st(w)&&st(w).b<3).length}</b> sind in Arbeit.</p><p class="m">Neue Wörter pro Woche, Ziel 100:</p>${wk.map(d=>rw(lab(d),bar(Math.min(1,nw(d)/100)),nw(d))).join("")}
+ <h2>Lernzeit in der App</h2>${wk.map(d=>rw(lab(d),bar(Math.min(1,mi(d)/420)),hm(mi(d)))).join("")}<p class="m">Voller Balken: 7 Stunden pro Woche. Videos und Unterricht zählt die App nicht mit.</p>
+ <h2>Grammatik</h2>${GRAMMATICA.map(g=>`<button class="li" data-a="gram" data-v="${g.id}"><span>${g.t}</span><span style="width:80px">${bar(S.g[g.id]?.best||0,S.g[g.id]?.best>=.7?"":"low")}</span><span class="m" style="width:46px;text-align:right">${S.g[g.id]?Math.round(S.g[g.id].best*100)+" %":"offen"}</span></button>`).join("")}
+ <h2>Tests: Wo hakt es?</h2><p>Der kurze Test hat 30 gemischte Fragen aus Wörtern und Grammatik.</p><div class="row"><button class="p" data-a="test">Test starten</button><button data-a="weak">Nur Schwächen üben</button></div><div class="box"><b>A2-Probetest</b><p>Einmal im Monat: Lesen, Hören, Wörter, Grammatik und Schreiben, etwa 40 Minuten. Es gibt drei verschiedene.</p>${S.ex.slice(-6).map(x=>`<p>${x.d.slice(8)}.${x.d.slice(5,7)}.: ${Object.keys(XN).filter(k=>x[k]!=null).map(k=>`${XN[k].split(" (")[0]} ${Math.round(x[k]*100)} %`).join(", ")}</p>`).join("")}<button data-a="exam">Probetest starten</button></div><p class="m">Den kurzen Test am besten einmal pro Woche. Beide sind Übungen, keine offizielle A2-Prüfung.</p>
  ${S.tests.length?`<h2>Deine Tests</h2>${S.tests.slice(-8).map(t=>`<div class="row"><span style="width:92px">${t.d.slice(8)}.${t.d.slice(5,7)}.</span><span style="flex:1">${bar(t.s)}</span><b>${Math.round(t.s*100)} %</b></div>`).join("")}`:""}
  <h2>Deine Bereiche, schwächster zuerst</h2>${a.length?a.map(([k,n])=>`<button class="li" data-a="area" data-v="${esc(k)}"><span>${esc(n)}<small>${Math.round(pct(k)*100)} Prozent richtig, letzte ${S.s[k].r.length} Antworten</small></span><span style="width:90px">${bar(pct(k),pct(k)<.8?"low":"")}</span></button>`).join(""):"<p>Noch keine Antworten. Starte den Test.</p>"}</main>`}
 };
@@ -961,54 +1715,73 @@ function cards(){const c=V.cards,w=c.q[0];if(!w)return top_("Karten geschafft",`
 function topic(){const t=V.topic;return top_(esc(t))+`<main><div class="row"><button class="p" data-a="tcards" data-v="${esc(t)}">Karten</button><button data-a="ttype" data-v="${esc(t)}">Tippen</button><button data-a="area" data-v="w:${esc(t)}">Quiz</button><button data-a="nav" data-v="woorden">Zurück</button></div>${(byT[t]||[]).map(w=>`<div class="li"><span lang="nl"><b>${esc(w.nl)}</b><small lang="de">${esc(w.de)}</small></span><button data-a="say" data-v="${esc(w.nl)}" aria-label="${esc(w.nl)} anhören">Anhören</button></div>`).join("")}</main>`}
 const ownBox=l=>`<label for="own">${l}</label><textarea id="own" autocapitalize="off">${esc(S.ownDraft||"")}</textarea><div class="row"><button data-a="addown">Hinzufügen</button><span id="om" class="m" role="status">${esc(V.msg||"")}</span></div>`;
 function newsV(){const n=NIEUWS.find(n=>n.id===V.news);return top_(n.t,n.d)+`<main><div class="row">${n.l.map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">${a} öffnen</a>`).join("")}</div><p class="m">Dafür brauchst du Internet. Beim Öffnen verlässt du die App, der Anbieter sieht dann deinen Aufruf.</p><h2>So machst du es</h2><p><b>1.</b> Einmal ohne Pause durchgehen. Worum geht es ungefähr?</p><p><b>2.</b> Eine Meldung wiederholen und drei neue Wörter notieren.</p><p><b>3.</b> Die Meldung laut in zwei Sätzen erzählen: „Het gaat over ...“</p>${ownBox("Drei neue Wörter, zum Beispiel: de regering = die Regierung")}<div class="row"><button class="p" data-a="newsdone">Erledigt</button><button data-a="nextt">Kein Internet? Text aus der App</button><button data-a="nav" data-v="lezen">Zurück</button></div></main>`}
+function diaV(){const s=V.dia,d=DIALOGEN.find(d=>d.id===s.id),z=d.z[s.i];if(!z)return top_("Dialog geschafft",`${s.ok} von ${d.z.length} Antworten konntest du`)+`<main><div class="row"><button class="p" data-a="nav" data-v="heute">Zum Tagesplan</button><button data-a="dia" data-v="${d.id}">Noch einmal</button><button data-a="nav" data-v="lezen">Andere Dialoge</button></div><h2>Der ganze Dialog</h2>${d.z.map(z=>`<p lang="nl">${esc(z[0])}</p><p lang="nl"><b>${esc(z[3])}</b></p>`).join("")}</main>`;
+ return top_(d.t,d.r)+`<main>${s.i?"":noVoice()}<p class="m">Schritt ${s.i+1} von ${d.z.length}</p><div class="row"><button data-a="say" data-v="${esc(z[0])}">Abspielen</button><button data-a="slow" data-v="${esc(z[0])}">Langsam</button>${s.txt?"":`<button data-a="diatxt">Text zeigen</button>`}</div>${s.txt?`<div class="box"><b lang="nl">${esc(z[0])}</b><p>${esc(z[1])}</p></div>`:""}<p class="q">Antworte laut: ${esc(z[2])}</p>${s.show?`<div class="box"><small>So könnte es klingen</small><p lang="nl"><b>${esc(z[3])}</b></p><button data-a="say" data-v="${esc(z[3])}">Anhören</button></div><div class="row"><button data-a="diarate" data-v="0">Schwierig</button><button class="p" data-a="diarate" data-v="1">Konnte ich</button></div>`:`<div class="row"><button class="p" data-a="diashow">Musterantwort</button></div>`}<p><button data-a="nav" data-v="lezen">Beenden</button></p></main>`}
+function writeV(){const w=V.write,s=EXAMENS[w.set].s;return top_("Schreiben","Letzter Teil, etwa 10 Minuten")+`<main><p class="q">${esc(s[0])}</p><textarea id="xt" lang="nl" aria-label="Dein Text" ${w.done?"readonly":""}>${esc(w.x||"")}</textarea>${w.done?`<div class="box"><b>Beispiel</b><p lang="nl" style="white-space:pre-line">${esc(s[1])}</p></div><p>Vergleiche ehrlich und hake ab, was stimmt:</p>${CHECK.map((c,i)=>`<label class="row" style="font-weight:400;flex-wrap:nowrap"><input type="checkbox" class="ck" id="ck${i}" style="width:24px;min-height:24px;flex:none"><span>${c}</span></label>`).join("")}<button class="p" data-a="xend">Ergebnis zeigen</button>`:`<div class="row"><button class="p" data-a="xcheck">Fertig</button></div>`}</main>`}
+const XN={l:"Lesen",h:"Hören",g:"Wörter und Grammatik",s:"Schreiben (selbst bewertet)"};
+function examRes(){const x=V.xr,p=Object.keys(XN).filter(k=>x[k]!=null),lo=[...p].sort((a,b)=>x[a]-x[b])[0];return top_("Dein A2-Probetest",p.every(k=>x[k]>=.7)?"Alle Teile über 70 Prozent. Du bist gut unterwegs.":`Am meisten bringt dir jetzt: ${XN[lo]}`)+`<main>${p.map(k=>`<p>${XN[k]}: <b>${Math.round(x[k]*100)} Prozent</b></p>${bar(x[k],x[k]<.7?"low":"")}`).join("")}${x.h==null?"<p>Hören wurde übersprungen, weil dieses Gerät keine niederländische Stimme hat.</p>":""}${V.res.some(r=>!r.ok)?`<h2>Das war falsch</h2>${V.res.filter(r=>!r.ok).map(r=>`<div class="li"><span><b>${esc(r.q)}</b><small>Richtig: ${esc(r.a)}. Deine Antwort: ${esc(r.g||"keine")}</small></span></div>`).join("")}`:""}<p class="m">Das ist eine Übung und keine offizielle Prüfung. Zeig deinen Text am besten deiner Lehrerin.</p><button class="p" data-a="nav" data-v="heute">Zum Tagesplan</button></main>`}
 function diary(){const i=V.ex??S.j.filter(x=>!x.del).length%DAGBOEK.length,d=DAGBOEK[i];V.ex=i;return top_("Tagebuch","Drei bis fünf einfache Sätze genügen")+`<main><div class="box"><b lang="nl">Beispiel: ${d[0]}</b><p lang="nl">${d[1]}</p><div class="row"><button data-a="say" data-v="${esc(d[1])}">Anhören</button><button data-a="nextex">Anderes Beispiel</button></div></div><label for="jt">${d[2]}</label><textarea id="jt" lang="nl" placeholder="Vandaag ...">${esc(S.draft||"")}</textarea><div class="row"><button class="p" data-a="savej">Speichern</button><button data-a="nav" data-v="lezen">Zurück</button></div>
  <p class="m">Die App prüft deine Sätze nicht. Lies sie laut oder zeig sie deiner Lehrerin.</p>${S.j.filter(x=>!x.del).reverse().map(x=>`<div class="li"><span><small>${new Date(x.t).toLocaleDateString("de-DE")}</small><span lang="nl" style="white-space:pre-wrap">${esc(x.x)}</span></span><button data-a="delj" data-v="${esc(x.id)}">Löschen</button></div>`).join("")}</main>`}
-function quizV(){const z=V.quiz,q=z.qs[z.i],a=z.ans;return top_(esc(z.t),`Frage ${z.i+1} von ${z.qs.length}`)+`<main>${bar(z.i/z.qs.length)}<p class="m">${esc(z.test?"":q.sub||"")}${z.test&&q.w?esc(q.sub):""}</p><p class="q">${esc(q.q)}</p>
+function quizV(){const z=V.quiz,q=z.qs[z.i],a=z.ans;return top_(esc(z.t),`Frage ${z.i+1} von ${z.qs.length}`)+`<main>${bar(z.i/z.qs.length)}<p class="m">${esc(z.test?"":q.sub||"")}${z.test&&q.w?esc(q.sub):""}</p>${q.txt?`<div class="box" lang="nl"><b>${esc(q.tt)}</b><p style="white-space:pre-line">${esc(q.txt)}</p></div>`:""}${q.hear?`${z.i===0?noVoice():""}<div class="row">${z.test?`<button data-a="replay" ${z.plays>=2?"disabled":""}>${z.plays>=2?"Zweimal gehört":"Noch einmal hören"}</button>`:`<button data-a="say" data-v="${esc(q.hear)}">Abspielen</button><button data-a="slow" data-v="${esc(q.hear)}">Langsam</button>`}</div>`:""}<p class="q">${esc(q.q)}</p>
  ${q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-a="ans" data-v="${i}" ${a!=null?"disabled":""} class="${a!=null&&o===q.a?"good":a!=null&&o===a?"bad":""}">${esc(o)}</button>`).join("")}</div>`:`<form id="f"><input id="ti" aria-label="Antwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${a!=null?"disabled":""} value="${esc(a||"")}"><div class="row">${a==null?'<button class="p">Prüfen</button>':""}</div></form>`}
  ${a!=null?`<div class="box" role="status"><b class="${z.ok?"":"no"}">${z.ok?"Richtig":"Richtig wäre: "+esc(q.a)}</b><p>${esc(q.e||"")}</p></div><div class="row"><button class="p" id="nx" data-a="next">Weiter</button>${q.say?`<button data-a="say" data-v="${esc(q.say)}">Anhören</button>`:""}</div>`:""}<p><button data-a="quit">Abbrechen</button></p></main>`}
-function draw(){try{speechSynthesis.cancel()}catch(e){}$("#app").innerHTML=V.quiz?quizV():P[V.tab]();$("#nav").innerHTML=TABS.map(([k,n])=>`<button data-a="nav" data-v="${k}" ${k===V.tab?'aria-current="page"':""}>${n}</button>`).join("");$("#nx")?.focus({preventScroll:true});if(V.quiz&&V.quiz.ans==null)$("#ti")?.focus()}
+function draw(){hush();$("#app").innerHTML=V.quiz?quizV():P[V.tab]();$("#nav").innerHTML=TABS.map(([k,n])=>`<button data-a="nav" data-v="${k}" ${k===V.tab?'aria-current="page"':""}>${n}</button>`).join("");$("#nx")?.focus({preventScroll:true});if(V.quiz&&V.quiz.ans==null)$("#ti")?.focus();const hq=V.quiz&&V.quiz.ans==null&&V.quiz.qs[V.quiz.i];if(hq?.hear&&V.quiz.heard!==V.quiz.i){V.quiz.heard=V.quiz.i;V.quiz.plays=1;say(hq.hear,.85)}}
 function quiz(t,qs,x={}){if(!qs.length)return;V={tab:V.tab,quiz:{t,qs,i:0,ans:null,res:[],...x}};draw();scrollTo(0,0)}
 function answer(g){const z=V.quiz,q=z.qs[z.i];if(z.ans!=null)return;const ok=q.o?g===q.a:[q.a,...(q.alt||[])].some(a=>norm(a)===norm(g));
- z.res.push({k:q.k,q:q.q,a:q.a,g,ok:ok?1:0});if(!z.read)rec(q.k,ok);if(q.w&&(st(q.w)||!z.test)){const s=st(q.w);if(!ok||!s||s.d<=today())grade(q.w,ok)}
+ z.res.push({p:q.p,k:q.k,q:q.q,a:q.a,g,ok:ok?1:0});if(!z.read)rec(q.k,ok);if(q.w&&(st(q.w)||!z.test)){const s=st(q.w);if(!ok||!s||s.d<=today())grade(q.w,ok)}
  if(z.test)return next();z.ans=g;z.ok=ok;draw()}
 function next(){const z=V.quiz;if(++z.i<z.qs.length){z.ans=null;draw();return scrollTo(0,0)}
+ if(z.exam){V={tab:"test",write:{set:z.set,res:z.res}};draw();return scrollTo(0,0)}
  const s=z.res.reduce((a,r)=>a+r.ok,0)/z.res.length;if(z.gid){const o=S.g[z.gid]||{best:0};S.g[z.gid]={best:Math.max(o.best,s),t:Date.now()};done("g")}
- if(z.test)S.tests.push({id:Date.now(),d:today(),s});if(z.test||z.weak)done("t");if(z.type)done("w");if(z.read){S.rd[z.read]=Date.now();done("l")}save();
+ if(z.test)S.tests.push({id:Date.now(),d:today(),s});if(z.test||z.weak)done("t");if(z.type)done("w");if(z.hear)done("h");if(z.read){S.rd[z.read]=Date.now();done("l")}save();
  if(z.read)return go("lezen");V={tab:"test",res:z.res};draw();scrollTo(0,0)}
-function startCards(list){const q=list||[...shuf(due()).slice(0,40),...fresh().slice(0,newLeft())];V={tab:"woorden",cards:{q:q.length?q:shuf(W.filter(w=>st(w))).slice(0,15),n:0,rev:S.rev}};draw();scrollTo(0,0)}
+function startCards(list){const q=list||[...shuf(due()).slice(0,day().short?45:STAU),...fresh().slice(0,newLeft())];V={tab:"woorden",cards:{q:q.length?q:shuf(W.filter(w=>st(w))).slice(0,15),n:0,rev:S.rev}};draw();scrollTo(0,0)}
 const merge=(A,B)=>{const nt=(a,b)=>{const o={...a};for(const k in b)if(!Object.hasOwn(o,k)||(b[k].t||0)>(o[k].t||0))o[k]=b[k];return o},ids=(a,b)=>{const m=new Map();for(const x of[...a,...b]){const y=m.get(x.id);if(!y||x.del)m.set(x.id,x)}return[...m.values()].sort((x,y)=>(x.t||x.id)-(y.t||y.id))};
+ const best=(a,b)=>{const g=nt(a,b);for(const k in g)g[k]={...g[k],best:Math.max(a[k]?.best||0,b[k]?.best||0)};return g};
  const g=nt(A.g,B.g);for(const k in g)g[k]={...g[k],best:Math.max(A.g[k]?.best||0,B.g[k]?.best||0)};
  const days=nt(A.days,B.days);for(const k in days)days[k]={...days[k],k:[...new Set([...(A.days[k]?.k||[]),...(B.days[k]?.k||[])])]};
- return{...A,start:A.start<B.start?A.start:B.start,w:nt(A.w,B.w),s:nt(A.s,B.s),g,days,tests:ids(A.tests,B.tests),j:ids(A.j,B.j),own:ids(A.own,B.own),rd:{...A.rd,...B.rd}}};
+ return{...A,start:A.start<B.start?A.start:B.start,w:nt(A.w,B.w),s:nt(A.s,B.s),g,days,tests:ids(A.tests,B.tests),j:ids(A.j,B.j),own:ids(A.own,B.own),rd:{...A.rd,...B.rd},tm:(()=>{const t={...A.tm};for(const d in B.tm){t[d]={...t[d]};for(const k in B.tm[d])t[d][k]=Math.max(t[d][k]||0,B.tm[d][k])}return t})(),dg:best(A.dg,B.dg),ex:ids(A.ex,B.ex)}};
 // Fremde Daten nur in erwarteter Form übernehmen
 function clean(x){if(!x||x.v!==1)throw 0;const D=/^\d{4}-\d\d-\d\d$/,N=v=>Number.isFinite(+v)?+v:0,o=blank(),E=y=>Object.entries(y||{}).filter(([k])=>k!=="__proto__");if(D.test(x.start))o.start=x.start;
  for(const[k,v]of E(x.w))if(D.test(v.d))o.w[k]={b:Math.min(5,Math.max(0,N(v.b)|0)),d:v.d,n:D.test(v.n)?v.n:v.d,t:N(v.t)};
  for(const[k,v]of E(x.s))if(Array.isArray(v.r))o.s[k]={r:v.r.slice(-20).map(i=>i?1:0),t:N(v.t)};for(const[k,v]of E(x.g))o.g[k]={best:Math.min(1,N(v.best)),t:N(v.t)};
  for(const[k,v]of E(x.days))if(D.test(k)&&Array.isArray(v.k))o.days[k]={k:v.k.map(String),short:!!v.short,t:N(v.t)};for(const[k,v]of E(x.rd))o.rd[k]=N(v);
+ for(const[k,v]of E(x.tm))if(D.test(k))o.tm[k]=Object.fromEntries(E(v).map(([a,b])=>[a,Math.min(86400,Math.max(0,N(b)))]));for(const[k,v]of E(x.dg))o.dg[k]={best:Math.min(1,N(v.best)),t:N(v.t)};const F=v=>v==null?null:Math.min(1,N(v));o.ex=(x.ex||[]).filter(t=>D.test(t.d)).map(t=>({id:N(t.id),d:t.d,l:F(t.l),h:F(t.h),g:F(t.g),s:F(t.s)}));
  o.tests=(x.tests||[]).filter(t=>D.test(t.d)).map(t=>({id:N(t.id),d:t.d,s:Math.min(1,N(t.s))}));o.j=(x.j||[]).map(j=>({id:String(j.id),t:N(j.t),x:String(j.x),...(j.del?{del:1}:{})}));o.own=(x.own||[]).map(j=>({id:String(j.id),t:N(j.t),nl:String(j.nl),de:String(j.de),...(j.del?{del:1}:{})}));return o}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const A={nav:v=>go(v),len(v){const o=day();o.short=v==="1";o.t=Date.now();S.days[today()]=o;save();draw()},tick(v){const o=day();o.k=o.k.includes(v)?o.k.filter(x=>x!==v):[...o.k,v];o.t=Date.now();S.days[today()]=o;save();draw()},
  cards:()=>startCards(),tcards:t=>startCards(shuf(byT[t]).slice(0,25)),flip(){V.flip=!V.flip;draw()},rev(){S.rev=V.cards.rev=!V.cards.rev;V.flip=false;save();draw()},
  rate(v){const c=V.cards,w=c.q.shift(),ok=v!=="0";grade(w,ok,v==="2");rec("w:"+w.t,ok);if(!ok)c.q.splice(Math.min(4,c.q.length),0,w);c.n++;V.flip=false;if(!c.q.length)done("w");draw()},
  topic:t=>go("woorden",{topic:t}),type(){const d=due();quiz("Tippen",shuf(d.length>=5?d:W.filter(w=>st(w)).length>=5?W.filter(w=>st(w)):W.slice(0,60)).slice(0,15).map(w=>qWord(w,"type")),{type:1})},ttype:t=>quiz(t,shuf(byT[t]).slice(0,15).map(w=>qWord(w,"type")),{type:1}),
- area(k){const n=Object.fromEntries(areas())[k];if(!n)return go("test");k[0]==="g"?quiz(n,qArea(k,10),{gid:k.slice(2),weak:1}):quiz(n,qArea(k,12),{weak:1})},
+ area(k){const n=Object.fromEntries(areas())[k];if(!n)return go("test");k[0]==="g"?quiz(n,qArea(k,10),{gid:k.slice(2),weak:1}):quiz(n,qArea(k,k[0]==="h"?8:12),k[0]==="h"?{hear:1}:{weak:1})},
  gram:id=>go("gram",{id}),gq(id){const g=GRAMMATICA.find(g=>g.id===id);quiz(g.t,shuf(g.x).map(x=>qGram(g,x)),{gid:id})},nextg(){const g=GRAMMATICA.find(g=>!(S.g[g.id]?.best>=.7))||[...GRAMMATICA].sort((a,b)=>(S.g[a.id].t||0)-(S.g[b.id].t||0))[0];go("gram",{id:g.id})},
  text:id=>go("lezen",{id}),nextt(){const t=TEKSTEN.find(t=>!S.rd[t.id])||[...TEKSTEN].sort((a,b)=>S.rd[a.id]-S.rd[b.id])[0];go("lezen",{id:t.id})},gloss(v,b){b.classList.toggle("on")},saytext(){say(TEKSTEN.find(t=>t.id===V.id).x.replace(/\{([^|]+)\|[^}]+\}/g,"$1"),.8)},
  tq(id){const t=TEKSTEN.find(t=>t.id===id);quiz(t.t,t.q.map(q=>({k:"",q:q[0],a:q[1],o:shuf(q.slice(1)),e:""})),{read:id})},
  news:id=>go("lezen",{news:id||news()?.id||NIEUWS[0].id}),newsdone(){done("l");go("heute")},
+ morenew:()=>startCards(fresh().slice(0,15)),slow:v=>say(v,.6),replay(v,b){const z=V.quiz;if(z.plays>=2)return;z.plays++;say(z.qs[z.i].hear,.85);if(z.plays>=2){b.disabled=true;b.textContent="Zweimal gehört"}},
+ hear(){const n=S.s["h:luister"]?.r.length||0;quiz("Hörtraining",n<8?qArea("h:luister",8):[...qArea("h:luister",5),...qArea("h:dictee",3)],{hear:1})},
+ dia(id){go("lezen",{dia:{id,i:0,ok:0}});say(DIALOGEN.find(d=>d.id===id).z[0][0],.85)},nextd(){const d=DIALOGEN.find(d=>!S.dg[d.id])||[...DIALOGEN].sort((a,b)=>S.dg[a.id].t-S.dg[b.id].t)[0];A.dia(d.id)},
+ diatxt(){V.dia.txt=1;draw()},diashow(){V.dia.show=1;V.dia.txt=1;draw();say(DIALOGEN.find(d=>d.id===V.dia.id).z[V.dia.i][3],.85)},
+ diarate(v){const s=V.dia,d=DIALOGEN.find(d=>d.id===s.id);s.ok+=+v;s.i++;s.show=s.txt=0;if(s.i>=d.z.length){S.dg[d.id]={best:Math.max(S.dg[d.id]?.best||0,s.ok/d.z.length),t:Date.now()};done("s")}draw();scrollTo(0,0);if(d.z[s.i])say(d.z[s.i][0],.85)},
+ exam(){findV();const set=S.ex.length%EXAMENS.length,x=EXAMENS[set];quiz("A2-Probetest",[...x.l.flatMap(([tt,txt,qs])=>qs.map(q=>({k:"",p:"l",tt,txt,q:q[0],a:q[1],o:shuf(q.slice(1))}))),...(voice?x.h.map(q=>({k:"",p:"h",hear:q[0],q:q[1],a:q[2],o:shuf(q.slice(2))})):[]),...shuf(GRAMMATICA).slice(0,10).map(g=>({...qGram(g,shuf(g.x)[0]),p:"g"})),...shuf(core()).slice(0,10).map(w=>({...qWord(w),p:"g"}))],{test:1,exam:1,set})},
+ xcheck(){const x=$("#xt").value.trim();if(!x)return $("#xt").focus();V.write.x=x;V.write.done=1;draw();scrollTo(0,0)},
+ xend(){const w=V.write,sc=p=>{const a=w.res.filter(r=>r.p===p);return a.length?a.reduce((n,r)=>n+r.ok,0)/a.length:null},x={id:Date.now(),d:today(),l:sc("l"),h:sc("h"),g:sc("g"),s:document.querySelectorAll(".ck:checked").length/CHECK.length};S.ex.push(x);S.j.push({id:uid(),t:Date.now(),x:w.x});save();V={tab:"test",xr:x,res:w.res};draw();scrollTo(0,0)},
  diary:()=>go("lezen",{diary:1}),nextex(){V.ex=(V.ex+1)%DAGBOEK.length;draw()},savej(){const x=$("#jt").value.trim();if(!x)return $("#jt").focus();S.j.push({id:uid(),t:Date.now(),x});S.draft="";done("s");draw()},delj(v){const o=S.j.find(x=>x.id===v);o.del=1;o.x="";save();draw()},
- test(){const g=GRAMMATICA.map(g=>qGram(g,shuf(g.x)[0])),t=shuf(Object.keys(byT)).slice(0,12).map(t=>qWord(shuf(byT[t])[0]));quiz("Test",shuf([...g,...t,...qArea("a:dehet",2)]),{test:1})},
+ test(){const g=GRAMMATICA.map(g=>qGram(g,shuf(g.x)[0])),t=shuf(Object.keys(byT).filter(t=>!t.startsWith("Fliegen"))).slice(0,12).map(t=>qWord(shuf(byT[t])[0]));quiz("Test",shuf([...g,...t,...qArea("a:dehet",2)]),{test:1})},
  weak(){const w=weak().slice(0,3);w.length?quiz("Schwächen üben",shuf(w.flatMap(([k])=>qArea(k,5))),{weak:1}):S.tests.length?A.area("a:dehet"):A.test()},
  ans:i=>answer(V.quiz.qs[V.quiz.i].o[+i]),next,quit:()=>go(V.tab),say:v=>say(v),
  addown(){const L=$("#own").value.split("\n"),bad=[];let n=0;for(const l of L){if(!l.trim())continue;const m=l.split(/\s*(?:=|;|\||\t)\s*/);if(m.length<2||!m[0].trim()||!m[1].trim()){bad.push(l);continue}const nl=m[0].trim();if(W.some(w=>w.nl===nl)||S.own.some(o=>!o.del&&o.nl===nl))continue;S.own.push({id:uid(),t:Date.now(),nl,de:m[1].trim()});n++}S.ownDraft=bad.join("\n");build();save();V.msg=`${n} hinzugefügt.${bad.length?` ${bad.length} ohne „=“ stehen noch im Feld.`:""}`;draw()},
- delown(v){const o=S.own.find(x=>x.id===v);o.del=1;delete S.w[o.nl];build();save();draw()},
- async copy(){const t=JSON.stringify({...S,draft:undefined,ownDraft:undefined});try{await navigator.clipboard.writeText(t);$("#cm").textContent="Kopiert. Füge es auf dem anderen Gerät ein."}catch(e){const i=$("#imp");i.value=t;i.focus();i.select();$("#cm").textContent="Bitte den markierten Text unten selbst kopieren."}},
+ delown(v){const o=S.own.find(x=>x.id===v);o.del=1;build();if(!W.some(w=>w.nl===o.nl))delete S.w[o.nl];save();draw()},
+ async copy(){const t=JSON.stringify({...S,dev:undefined,draft:undefined,ownDraft:undefined});try{await navigator.clipboard.writeText(t);$("#cm").textContent="Kopiert. Füge es auf dem anderen Gerät ein."}catch(e){const i=$("#imp");i.value=t;i.focus();i.select();$("#cm").textContent="Bitte den markierten Text unten selbst kopieren."}},
  import(){try{S=merge(S,clean(JSON.parse($("#imp").value.trim())));build();save();draw();$("#im").textContent="Zusammengeführt."}catch(e){$("#im").textContent="Das ist kein gültiger Stand. Bitte alles kopieren, von { bis }."}}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener("submit",e=>{e.preventDefault();const v=$("#ti").value.trim();if(v)answer(v)});
 document.addEventListener("input",e=>{if(e.target.id==="jt"){S.draft=e.target.value;save()}if(e.target.id==="own"){S.ownDraft=e.target.value;save()}});
 document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.metaKey||e.ctrlKey)return;if(e.key==="Enter"&&e.target.matches(".g"))return e.target.click();const n=+e.key;if(V.quiz?.ans==null&&V.quiz?.qs[V.quiz.i].o?.[n-1]!=null&&n)A.ans(n-1);else if(V.cards?.q.length){if(e.key===" "){e.preventDefault();A.flip()}else if(V.flip&&(n===1||n===2))A.rate(String(n-1))}});
+// Lernzeit: nur zählen, solange die App sichtbar ist und in der letzten Minute benutzt wurde. Pro Gerät, damit der Abgleich nichts doppelt zählt.
+let act=0;for(const e of["pointerdown","keydown","scroll"])addEventListener(e,()=>{act=Date.now()},{passive:true,capture:true});
+setInterval(()=>{if(document.hidden||Date.now()-act>6e4)return;S.dev??=uid();const d=S.tm[today()]??={};d[S.dev]=(d[S.dev]||0)+10;save()},1e4);
 draw();
 if(location.protocol==="https:"&&document.querySelector("link[rel=manifest]"))navigator.serviceWorker?.register("sw.js").catch(()=>{});
 }
