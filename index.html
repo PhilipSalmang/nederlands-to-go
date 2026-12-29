@@ -67180,7 +67180,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1
 const blank=()=>({v:1,start:today(),w:{},s:{},g:{},tests:[],j:[],own:[],days:{},rd:{},dg:{},lt:{},le:{},gd:{},pr:[],ex:[],tm:{}});
 let S=blank(),stored=true,V={tab:"heute"};
 try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){stored=false}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false}syDirty()};
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 
 // Wörter
@@ -67349,9 +67349,9 @@ heute(){const o=day(),pl=plan(o),p=progress(),e=expected(),l=left(),s=streak(),w
  ${examDue()?`<div class="box"><b>Zeit für den A2-Probetest</b><p>Einmal im Monat: Lesen, Hören, Wörter, Grammatik und Schreiben. Plane etwa 40 Minuten ein.</p><button class="p" data-a="exam">Probetest starten</button></div>`:""}
  <h2>Stand</h2><p>${learned()} von ${core().length} A2-Wörtern sitzen</p>${bar(learned()/core().length)}<p>${gdone()} von ${GRAMMATICA.length} Grammatikthemen geschafft</p>${bar(gdone()/GRAMMATICA.length)}<div class="row"><button data-a="nav" data-v="test">Fortschritt im Detail</button></div>
  <h2>Tipps für mehr Praxis</h2><div class="two">${TIPPS.map(([t,x])=>`<section><h3>${t}</h3>${x.map(([a,b])=>`<p><b>${a}.</b> ${b}</p>`).join("")}</section>`).join("")}</div>
- <h2>Laptop und Handy abgleichen</h2><p>Dein Stand liegt nur auf diesem Gerät. Kopiere ihn hier und füge ihn auf dem anderen Gerät ein. Beide Stände werden zusammengeführt. Mach das auch als Sicherung, etwa einmal pro Woche.</p>
+ <h2>Laptop und Handy abgleichen</h2>${syBox()}<h3>Von Hand</h3><p>Kopiere deinen Stand hier und füge ihn auf dem anderen Gerät ein. Beide Stände werden zusammengeführt. Mach das auch als Sicherung, etwa einmal pro Woche.</p>
  <div class="row"><button data-a="copy">Stand kopieren</button><span id="cm" class="m" role="status"></span></div><label for="imp">Stand vom anderen Gerät</label><textarea id="imp" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button data-a="import">Zusammenführen</button><span id="im" class="m" role="status"></span></div>
- ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 29.12.2026, 13:34</p></main>`},
+ ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 29.12.2026, 13:36</p></main>`},
 woorden(){if(V.cards)return cards();if(V.topic)return topic();
  return top_("Wörter",`${due().length} fällig, ${pause()||newLeft()+" neue für heute"}`)+`<main><div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
  ${due().length||newLeft()?"":(z=>z.q.length?`<p>Dein Pensum für heute ist geschafft. In der nächsten Runde: ${z.mix}.</p>`:"<p>Für heute sind alle Karten geschafft.</p>")(zusatz())}
@@ -67485,6 +67485,59 @@ gap(id,at){const x=V.tab==="extra",L=LUECKEN[id],i=typeof at==="number"?at:V.gap
  async copy(){const t=JSON.stringify({...S,dev:undefined,voice:undefined,vc:undefined,gw:undefined,tp:undefined,lp:undefined,zh:undefined,mg:undefined,seen:undefined,draft:undefined,ownDraft:undefined});try{await navigator.clipboard.writeText(t);$("#cm").textContent="Kopiert. Füge es auf dem anderen Gerät ein."}catch(e){const i=$("#imp");i.value=t;i.focus();i.select();$("#cm").textContent="Bitte den markierten Text unten selbst kopieren."}},
  import(){try{S=merge(S,clean(JSON.parse($("#imp").value.trim())));build();save();draw();$("#im").textContent="Zusammengeführt."}catch(e){$("#im").textContent="Das ist kein gültiger Stand. Bitte alles kopieren, von { bis }."}}
 };
+// Automatischer Abgleich über Koofr (REST-API). Jedes Gerät schreibt nur seine eigene Datei und liest die der anderen,
+// dadurch kann kein Gerät den Stand eines anderen überschreiben. Vor dem Senden: gzip, dann AES-GCM mit Schlüssel aus dem Kennwort.
+// Zugangsdaten liegen nur lokal unter SYK, nie im Lernstand S und nie im Repo.
+const SYK="nltogo1-sync",SYU="https://app.koofr.net",SYO="nederlands-to-go";
+var SY=null; // var: save() darf schon vorher laufen
+let syT=0,syRun=null,syAgain=false,syMsg="";
+try{SY=JSON.parse(localStorage.getItem(SYK))}catch(e){}
+const syCan=()=>!!(globalThis.crypto?.subtle&&location.protocol!=="file:"),sySave=()=>{try{SY?localStorage.setItem(SYK,JSON.stringify(SY)):localStorage.removeItem(SYK)}catch(e){}};
+const syB=u=>btoa(String.fromCharCode(...u)),syU=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const syOut=()=>JSON.stringify({...S,dev:undefined,voice:undefined,vc:undefined,gw:undefined,tp:undefined,lp:undefined,zh:undefined,mg:undefined,seen:undefined,rate:undefined,rev:undefined,draft:undefined,ownDraft:undefined});
+const syHash=async t=>syB(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t))));
+async function syKey(mail,pw){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw.normalize("NFC")),"PBKDF2",false,["deriveBits"]);
+ return syB(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:600000,salt:new TextEncoder().encode("nederlands-to-go|"+mail)},k,256)))}
+const syAes=c=>crypto.subtle.importKey("raw",syU(c.k),"AES-GCM",false,["encrypt","decrypt"]);
+const syPipe=async(b,s)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function syEnc(c,t){let b=new TextEncoder().encode(t),z=0;if(globalThis.CompressionStream){b=await syPipe(b,new CompressionStream("gzip"));z=1}
+ const h=new Uint8Array([78,84,71,49,z]),iv=crypto.getRandomValues(new Uint8Array(12));return new Blob([h,iv,await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:h},await syAes(c),b)])}
+async function syDec(c,u){const h=u.slice(0,5);if(h[0]!==78||h[3]!==49)throw Error("format");let b;
+ try{b=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:u.slice(5,17),additionalData:h},await syAes(c),u.slice(17)))}catch(e){throw Error("key")}
+ if(h[4])b=await syPipe(b,new DecompressionStream("gzip"));return new TextDecoder().decode(b)}
+async function syReq(c,m,p,q,body,ok=[]){const r=await fetch(SYU+p+(q?"?"+new URLSearchParams(q):""),{method:m,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout?.(20000),headers:{Authorization:c.a,...(typeof body==="string"?{"Content-Type":"application/json"}:{})},body});
+ if(!r.ok&&!ok.includes(r.status))throw Error(r.status===401||r.status===403?"auth":"http "+r.status);return r}
+const syM=c=>"/api/v2.1/mounts/"+c.m+"/files/",syC=c=>"/content/api/v2.1/mounts/"+c.m+"/files/";
+async function syList(c){const r=await syReq(c,"GET",syM(c)+"list",{path:"/"+SYO},undefined,[404]);
+ if(r.status===404){await syReq(c,"POST",syM(c)+"folder",{path:"/"},JSON.stringify({name:SYO}),[409]);return[]}
+ return((await r.json()).files||[]).filter(f=>f.type!=="dir"&&/^[a-z0-9]{1,24}\.ntg$/.test(f.name)&&f.size<5e6)}
+const syGet=async(c,n)=>syDec(c,new Uint8Array(await(await syReq(c,"GET",syC(c)+"get",{path:"/"+SYO+"/"+n})).arrayBuffer()));
+async function syOnce(){const c=SY;if(!S.dev){S.dev=uid();save()}const me=S.dev+".ntg";let neu=false;
+ for(const f of await syList(c)){const v=f.modified+"/"+f.size;if(f.name===me||c.s[f.name]===v)continue;
+  const x=clean(JSON.parse(await syGet(c,f.name)));if(SY!==c)return;S=merge(S,x);save();c.s[f.name]=v;neu=true}
+ const t=syOut(),h=await syHash(t);
+ if(h!==c.h){const d=new FormData();d.append("file",await syEnc(c,t),me);await syReq(c,"POST",syC(c)+"put",{path:"/"+SYO,filename:me,overwrite:"true",autorename:"false",info:"true"},d);c.h=h}
+ if(SY!==c)return;c.t=Date.now();sySave();if(neu)syShow()}
+// Neue Daten anzeigen, ohne Eingaben oder eine laufende Übung zu stören
+function syShow(){build();const a=document.activeElement;if(V.tab==="heute"&&!V.quiz&&!/INPUT|TEXTAREA/.test(a?.tagName)&&!$("#imp")?.value){const y=scrollY;draw();scrollTo(0,y)}}
+const syErr=e=>e.message==="auth"?"Koofr lehnt die Anmeldung ab. Prüfe E-Mail und App-Passwort.":e.message==="key"?"Das Kennwort passt nicht zu dem auf deinem anderen Gerät.":/^http/.test(e.message)?`Koofr antwortet gerade nicht richtig (${e.message.slice(5)}). Die App versucht es später noch einmal.`:!navigator.onLine||e.name==="TypeError"||e.name==="TimeoutError"?"Gerade keine Verbindung. Dein Stand ist auf diesem Gerät gespeichert und wird später abgeglichen.":"Der Abgleich hat nicht geklappt. Die App versucht es später noch einmal.";
+function syStat(m){syMsg=m;const e=$("#sy");if(e)e.textContent=syLine()}
+const syLine=()=>syMsg||(SY?.t?`Zuletzt abgeglichen: ${new Date(SY.t).toLocaleString("de-DE",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})} Uhr`:"");
+// Immer nur ein Lauf gleichzeitig; kommt währenddessen etwas dazu, folgt genau ein weiterer
+function sync(){if(!SY||!syCan())return Promise.resolve();if(syRun){syAgain=true;return syRun}clearTimeout(syT);syT=0;syStat("Gleicht ab …");
+ return syRun=syOnce().then(()=>syStat(""),e=>syStat(syErr(e))).finally(()=>{syRun=null;if(syAgain){syAgain=false;sync()}})}
+function syDirty(){if(SY&&!syT)syT=setTimeout(()=>{syT=0;sync()},12e4)}
+const syBox=()=>!syCan()?`<p>Der automatische Abgleich läuft nur in der Online-Fassung der App: <a href="https://philipsalmang.github.io/nederlands-to-go/">philipsalmang.github.io/nederlands-to-go</a>. Nimm deinen Stand einmal mit „Stand kopieren“ dorthin mit.</p>`
+ :SY?`<p><b>Automatischer Abgleich ist an.</b> Er läuft beim Öffnen, beim Lernen und beim Schließen. Offline lernst du normal weiter.</p><p class="m" id="sy" role="status">${esc(syLine())}</p><div class="row"><button data-a="synow">Jetzt abgleichen</button><button data-a="syoff">Auf diesem Gerät ausschalten</button></div>`
+ :`<p>Einmal auf jedem Gerät einrichten, danach läuft es von selbst. Dein Stand wird hier verschlüsselt und dann bei Koofr in Deutschland gespeichert.</p><label for="sm">E-Mail bei Koofr</label><input id="sm" type="email" autocomplete="off" autocapitalize="off" spellcheck="false"><label for="sp">App-Passwort von Koofr, nicht dein normales Passwort</label><input id="sp" type="password" autocomplete="off"><label for="sk">Eigenes Kennwort für die Verschlüsselung, auf beiden Geräten gleich, mindestens 12 Zeichen</label><input id="sk" type="password" autocomplete="off"><div class="row"><button class="p" data-a="syon">Abgleich einschalten</button></div><p class="m" id="sy" role="status">${esc(syMsg)}</p>`;
+const syA={synow:()=>{sync()},syoff(){SY=null;clearTimeout(syT);syT=0;syMsg="";sySave();draw()},
+ async syon(v,b){const mail=$("#sm").value.trim().toLowerCase(),pw=$("#sp").value.trim(),k=$("#sk").value;if(!mail||!pw)return syStat("Bitte E-Mail und App-Passwort eintragen.");if(k.length<12)return syStat("Das Kennwort braucht mindestens 12 Zeichen.");
+  b.disabled=true;syStat("Prüfe die Anmeldung …");try{const c={a:"Basic "+btoa(String.fromCharCode(...new TextEncoder().encode(mail+":"+pw))),s:{},h:"",t:0};
+   const ms=(await(await syReq(c,"GET","/api/v2.1/mounts")).json()).mounts||[];c.m=encodeURIComponent((ms.find(m=>m.isPrimary)||ms[0]).id);c.k=await syKey(mail,k);
+   const o=(await syList(c)).sort((x,y)=>y.modified-x.modified)[0];if(o)await syGet(c,o.name);
+   SY=c;syMsg="";sySave();if(V.tab==="heute")draw();await sync()}catch(e){syStat(syErr(e));b.disabled=false}}};
+addEventListener("online",()=>sync());addEventListener("visibilitychange",()=>sync());setTimeout(sync,1500);
+Object.assign(A,syA);
 document.addEventListener("click",e=>{if($("#tip").firstChild&&!e.target.closest("#tip,.w"))A.tipx();const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
 document.addEventListener("submit",e=>{e.preventDefault();if(V.gap)return gapCheck();const v=$("#ti").value.trim();if(v)answer(v)});
 document.addEventListener("input",e=>{if(e.target.id==="jt"){S.draft=e.target.value;save()}if(e.target.id==="dq"){V.dq=e.target.value;$("#dr").innerHTML=dRes(V.dq)}if(e.target.id==="own"){S.ownDraft=e.target.value;save()}});
