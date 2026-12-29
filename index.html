@@ -32,6 +32,7 @@ small,.m{color:var(--mute);font-size:15px}
 .bar{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;width:100%}.bar i{display:block;height:100%;background:var(--ink)}.bar.low i{background:var(--acc)}
 .box{background:var(--soft);border-radius:14px;padding:16px 18px;margin:14px 0}
 a.btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--acc);border-color:var(--acc);color:#1d0d00;font-weight:700}summary{cursor:pointer;font-weight:700;min-height:28px}details .box{background:var(--bg)}.card{background:var(--sky);border-radius:18px;min-height:220px;display:grid;place-content:center;text-align:center;padding:24px;font-size:clamp(25px,6vw,36px);font-weight:700;line-height:1.2;overflow-wrap:anywhere}.card small{font-weight:400;margin-top:12px;color:var(--ink)}
+.gap{font-size:19px;line-height:2.5;max-width:60ch}.gap input{display:inline-block;width:auto;min-height:44px;padding:6px 10px;margin:2px 0;line-height:1.3}.gap small{white-space:nowrap;margin:0 2px}.gap b{white-space:nowrap}.gap .bad{font-weight:400;margin-right:6px}
 .opts{display:grid;gap:10px;margin:16px 0}.good{border-color:var(--ok)!important;color:var(--ok);font-weight:700;border-width:2.5px}.bad{border-color:var(--no)!important;color:var(--no);text-decoration:line-through}
 .q{font-size:23px;font-weight:700;line-height:1.3}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 table{border-collapse:collapse;margin:12px 0;width:100%;font-size:16px}td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
@@ -68,28 +69,30 @@ het land|das Land
 de collega|der Kollege, die Kollegin
 de vriend|der Freund
 de vriendin|die Freundin`,
-"Sätze für Gespräche": `Hoe gaat het?|Wie geht es?
-Het gaat goed.|Es geht gut.
-En met jou?|Und dir?
-Ik kom uit Duitsland.|Ich komme aus Deutschland.
-Ik leer Nederlands.|Ich lerne Niederländisch.
-Kunt u dat herhalen?|Können Sie das wiederholen?
-Kun je langzamer praten?|Kannst du langsamer sprechen?
-Ik begrijp het niet.|Ich verstehe es nicht.
-Wat betekent dat?|Was bedeutet das?
-Hoe zeg je dat in het Nederlands?|Wie sagt man das auf Niederländisch?
-Zullen we Nederlands praten?|Wollen wir Niederländisch sprechen?
-Wat bedoel je?|Was meinst du?
-Dat klopt.|Das stimmt.
-Geen probleem.|Kein Problem.
-Mag ik iets vragen?|Darf ich etwas fragen?
-Doe maar rustig aan.|Mach ruhig langsam.
-Lekker bezig!|Gut gemacht, weiter so!
-Wat gezellig!|Wie nett, wie gemütlich!
-Fijne dag nog!|Noch einen schönen Tag!
-Succes!|Viel Erfolg!
-Ik heb er zin in.|Ich habe Lust darauf.
-Het maakt niet uit.|Es ist egal.`,
+"Zahlen": `nul|null
+een|eins
+twee|zwei
+drie|drei
+vier|vier
+vijf|fünf
+zes|sechs
+zeven|sieben
+acht|acht
+negen|neun
+tien|zehn
+elf|elf
+twaalf|zwölf
+dertien|dreizehn
+veertien|vierzehn
+twintig|zwanzig
+eenentwintig|einundzwanzig
+tweeëntwintig|zweiundzwanzig
+dertig|dreißig
+veertig|vierzig
+tachtig|achtzig
+honderd|hundert
+duizend|tausend
+de helft|die Hälfte`,
 "Häufige Verben": `zijn|sein
 hebben|haben
 gaan|gehen, fahren
@@ -164,30 +167,48 @@ iemand|jemand
 niemand|niemand
 zonder|ohne
 met|mit`,
-"Zahlen": `nul|null
-een|eins
-twee|zwei
-drie|drei
-vier|vier
-vijf|fünf
-zes|sechs
-zeven|sieben
-acht|acht
-negen|neun
-tien|zehn
-elf|elf
-twaalf|zwölf
-dertien|dreizehn
-veertien|vierzehn
-twintig|zwanzig
-eenentwintig|einundzwanzig
-tweeëntwintig|zweiundzwanzig
-dertig|dreißig
-veertig|vierzig
-tachtig|achtzig
-honderd|hundert
-duizend|tausend
-de helft|die Hälfte`,
+"Sätze für Gespräche": `Hoe gaat het?|Wie geht es?
+Het gaat goed.|Es geht gut.
+En met jou?|Und dir?
+Ik kom uit Duitsland.|Ich komme aus Deutschland.
+Ik leer Nederlands.|Ich lerne Niederländisch.
+Kunt u dat herhalen?|Können Sie das wiederholen?
+Kun je langzamer praten?|Kannst du langsamer sprechen?
+Ik begrijp het niet.|Ich verstehe es nicht.
+Wat betekent dat?|Was bedeutet das?
+Hoe zeg je dat in het Nederlands?|Wie sagt man das auf Niederländisch?
+Zullen we Nederlands praten?|Wollen wir Niederländisch sprechen?
+Wat bedoel je?|Was meinst du?
+Dat klopt.|Das stimmt.
+Geen probleem.|Kein Problem.
+Mag ik iets vragen?|Darf ich etwas fragen?
+Doe maar rustig aan.|Mach ruhig langsam.
+Lekker bezig!|Gut gemacht, weiter so!
+Wat gezellig!|Wie nett, wie gemütlich!
+Fijne dag nog!|Noch einen schönen Tag!
+Succes!|Viel Erfolg!
+Ik heb er zin in.|Ich habe Lust darauf.
+Het maakt niet uit.|Es ist egal.`,
+"Menschen & Familie": `de man|der Mann
+de vrouw|die Frau
+het kind|das Kind
+de jongen|der Junge
+het meisje|das Mädchen
+de ouders|die Eltern
+de vader|der Vater
+de moeder|die Mutter
+de broer|der Bruder
+de zus|die Schwester
+de zoon|der Sohn
+de dochter|die Tochter
+de opa|der Opa
+de oma|die Oma
+het gezin|die (engere) Familie
+de verjaardag|der Geburtstag
+getrouwd|verheiratet
+de mensen|die Leute
+de leraar|der Lehrer
+de lerares|die Lehrerin`,
 "Zeit": `de dag|der Tag
 de week|die Woche
 de maand|der Monat
@@ -216,26 +237,6 @@ kwart over vier|Viertel nach vier
 kwart voor vijf|Viertel vor fünf
 op tijd|pünktlich
 straks|gleich, nachher`,
-"Wetter": `het weer|das Wetter
-de zon|die Sonne
-de regen|der Regen
-regenen|regnen
-de wind|der Wind
-de wolk|die Wolke
-de mist|der Nebel
-de sneeuw|der Schnee
-het ijs|das Eis
-het onweer|das Gewitter
-de bliksem|der Blitz
-de storm|der Sturm
-warm|warm
-koud|kalt
-droog|trocken
-nat|nass
-bewolkt|bewölkt
-het zicht|die Sicht
-de graad|der Grad
-de lucht|die Luft, der Himmel`,
 "Essen & Trinken": `het ontbijt|das Frühstück
 de lunch|das Mittagessen
 het avondeten|das Abendessen
@@ -264,396 +265,80 @@ de rekening|die Rechnung
 bestellen|bestellen
 de honger|der Hunger
 de dorst|der Durst`,
-"Wohnen": `het huis|das Haus
-de woning|die Wohnung
-de kamer|das Zimmer
-de keuken|die Küche
-de badkamer|das Badezimmer
-de slaapkamer|das Schlafzimmer
-de woonkamer|das Wohnzimmer
-de tuin|der Garten
-de deur|die Tür
-de sleutel|der Schlüssel
-de trap|die Treppe
-de verdieping|das Stockwerk
-de huur|die Miete
-huren|mieten
-verhuizen|umziehen
-de tafel|der Tisch
-het bed|das Bett
-de kast|der Schrank
-de lamp|die Lampe
-de buurman|der Nachbar
-de buurvrouw|die Nachbarin
-de buurt|das Viertel, die Gegend
-schoonmaken|putzen`,
-"Stadt & Unterwegs": `de stad|die Stadt
-het dorp|das Dorf
-de straat|die Straße
-het plein|der Platz
-de brug|die Brücke
-de gracht|die Gracht
-de fiets|das Fahrrad
-het fietspad|der Radweg
-de auto|das Auto
-de trein|der Zug
-de bus|der Bus
-het station|der Bahnhof
-het perron|der Bahnsteig
-het kaartje|die Fahrkarte
-overstappen|umsteigen
-de halte|die Haltestelle
-links|links
-rechts|rechts
-rechtdoor|geradeaus
-dichtbij|in der Nähe
-ver|weit
-de winkel|der Laden
-de supermarkt|der Supermarkt
-de gemeente|die Gemeinde, das Bürgeramt
-de weg|der Weg, die Straße`,
-"Menschen & Familie": `de man|der Mann
-de vrouw|die Frau
-het kind|das Kind
-de jongen|der Junge
-het meisje|das Mädchen
-de ouders|die Eltern
-de vader|der Vater
-de moeder|die Mutter
-de broer|der Bruder
-de zus|die Schwester
-de zoon|der Sohn
-de dochter|die Tochter
-de opa|der Opa
-de oma|die Oma
-het gezin|die (engere) Familie
-de verjaardag|der Geburtstag
-getrouwd|verheiratet
-de mensen|die Leute
-de leraar|der Lehrer
-de lerares|die Lehrerin`,
-"Körper & Gesundheit": `het lichaam|der Körper
-het hoofd|der Kopf
-het oog|das Auge
-het oor|das Ohr
-de neus|die Nase
-de mond|der Mund
-de tand|der Zahn
-de hand|die Hand
-de arm|der Arm
-het been|das Bein
-de voet|der Fuß
-de rug|der Rücken
-de buik|der Bauch
-ziek|krank
-gezond|gesund
-moe|müde
-de pijn|der Schmerz
-de hoofdpijn|die Kopfschmerzen
-de dokter|der Arzt
-de huisarts|der Hausarzt
-de apotheek|die Apotheke
-het ziekenhuis|das Krankenhaus
-de tandarts|der Zahnarzt
-beterschap|gute Besserung`,
-"Eigenschaften": `groot|groß
-klein|klein
-goed|gut
-slecht|schlecht
-mooi|schön
-lelijk|hässlich
-nieuw|neu
-oud|alt
-jong|jung
-duur|teuer
-goedkoop|billig
-makkelijk|einfach
-moeilijk|schwierig
-snel|schnell
-langzaam|langsam
-druk|voll, viel los, beschäftigt
-rustig|ruhig
-leuk|nett, schön
-blij|froh
-boos|wütend
-bang|ängstlich
-vol|voll
-leeg|leer
-open|offen
-dicht|geschlossen
-belangrijk|wichtig
-hetzelfde|dasselbe
-anders|anders`,
-"Alltag & Arbeit": `het werk|die Arbeit
-de baan|der Job, die Bahn
-het kantoor|das Büro
-de brief|der Brief
-het bericht|die Nachricht
-bellen|anrufen
-het gesprek|das Gespräch
-de vraag|die Frage
-het antwoord|die Antwort
-het woord|das Wort
-de zin|der Satz, die Lust
-de taal|die Sprache
-het boek|das Buch
-de krant|die Zeitung
-het geld|das Geld
-de verzekering|die Versicherung
-de belasting|die Steuer
-het formulier|das Formular
-invullen|ausfüllen
-ondertekenen|unterschreiben
-opstaan|aufstehen
-de vakantie|der Urlaub
-de boodschappen|die Einkäufe
-de tas|die Tasche
-de hond|der Hund
-de kat|die Katze`,
-"Falsche Freunde": `de zee|das Meer
-het meer|der See
-mogen|dürfen
-aardig|nett
-slim|klug
-brutaal|frech
-knap|hübsch, klug
-verstaan|(akustisch) verstehen
-eventueel|möglicherweise
-raar|seltsam
-klaar|fertig
-oorbellen|Ohrringe
-de monteur|der Mechaniker
-het verzoek|die Bitte
-aandacht|Aufmerksamkeit
-durven|sich trauen
-zich vervelen|sich langweilen
-deftig|vornehm
-tot|bis`,
-"A2: Verben": `aankomen|ankommen
-afspreken|sich verabreden, vereinbaren
-bedoelen|meinen
-beloven|versprechen
-beslissen|entscheiden
-bestaan|bestehen, existieren
-besteden|ausgeben, verwenden
-bezoeken|besuchen
-controleren|überprüfen
-dragen|tragen
-gebeuren|geschehen
-geloven|glauben
-hopen|hoffen
-kiezen|wählen
-lachen|lachen
-leggen|legen
-liggen|liegen
-lijken|scheinen, aussehen wie
-lukken|gelingen
-merken|merken
-missen|verpassen, vermissen
-ontmoeten|treffen, kennenlernen
-ontvangen|empfangen, erhalten
-oplossen|lösen
-passen|passen, anprobieren
-regelen|regeln, organisieren
-rijden|fahren (Auto)
-staan|stehen
-sturen|schicken, steuern
-terugkomen|zurückkommen
-uitleggen|erklären
-uitnodigen|einladen
-veranderen|ändern
-verdienen|verdienen
-verkopen|verkaufen
-verliezen|verlieren
-vertellen|erzählen
-vertrekken|abfahren, abfliegen
-voelen|fühlen
-voorbereiden|vorbereiten
-zitten|sitzen
-zorgen voor|sorgen für`,
-"A2: Verbinden & Zeit": `daarom|deshalb
-dus|also
-toch|trotzdem, doch
-hoewel|obwohl
-terwijl|während
-voordat|bevor
-nadat|nachdem
-zodat|sodass
-totdat|bis (Nebensatz)
-eerst|zuerst
-daarna|danach
-eindelijk|endlich
-meestal|meistens
-meteen|sofort
-net|gerade eben
-opeens|plötzlich
-al lang|schon lange
-af en toe|ab und zu
-binnenkort|demnächst
-tegenwoordig|heutzutage
-vroeger|früher
-volgende week|nächste Woche
-vorige week|letzte Woche
-intussen|inzwischen
-bijna|fast
-ongeveer|ungefähr
-vooral|vor allem
-eigenlijk|eigentlich
-natuurlijk|natürlich
-waarschijnlijk|wahrscheinlich
-bijvoorbeeld|zum Beispiel
-helaas|leider
-tenminste|wenigstens
-genoeg|genug
-ergens|irgendwo
-nergens|nirgends
-overal|überall`,
-"A2: Meinung & Gefühl": `volgens mij|meiner Meinung nach
-ik vind dat|ich finde, dass
-het eens zijn|einverstanden sein
-gelijk hebben|recht haben
-de mening|die Meinung
-het gevoel|das Gefühl
-tevreden|zufrieden
-teleurgesteld|enttäuscht
-verdrietig|traurig
-trots|stolz
-zenuwachtig|nervös
-verbaasd|erstaunt
-bezorgd|besorgt
-verliefd|verliebt
-vriendelijk|freundlich
-eerlijk|ehrlich
-grappig|lustig
-saai|langweilig
-gevaarlijk|gefährlich
-veilig|sicher
-handig|praktisch
-mogelijk|möglich
-onmogelijk|unmöglich
-jammer|schade
-geweldig|großartig
-verschrikkelijk|schrecklich
-het voordeel|der Vorteil
-het nadeel|der Nachteil
-het verschil|der Unterschied
-de reden|der Grund`,
-"A2: Ämter, Geld, Wohnen": `de inschrijving|die Anmeldung
-zich inschrijven|sich anmelden
-het adres|die Adresse
-de postcode|die Postleitzahl
-de geboortedatum|das Geburtsdatum
-de handtekening|die Unterschrift
-de bankrekening|das Bankkonto
-de zorgverzekering|die Krankenversicherung
-het rijbewijs|der Führerschein
-het paspoort|der Reisepass
-het contract|der Vertrag
-de verhuurder|der Vermieter
-de borg|die Kaution
-de makelaar|der Makler
-de energierekening|die Energierechnung
-de verwarming|die Heizung
-de verhuizing|der Umzug
-de buitenkant|die Außenseite
-het plafond|die Decke (Zimmer)
-de muur|die Wand
-de vloer|der Fußboden
-de afvalbak|der Mülleimer
-de aanbieding|das Angebot
-de korting|der Rabatt
-de kassa|die Kasse
-de bon|der Kassenbon
-ruilen|umtauschen
-gratis|kostenlos
-sparen|sparen
-lenen|leihen
-de fout|der Fehler
-de klacht|die Beschwerde`,
-"A2: Freizeit, Kleidung, Medien": `de vrije tijd|die Freizeit
-sporten|Sport treiben
-zwemmen|schwimmen
-wandelen|spazieren gehen, wandern
-koken|kochen
-dansen|tanzen
-zingen|singen
-reizen|reisen
-het feest|das Fest
-het cadeau|das Geschenk
-de wedstrijd|das Spiel, der Wettkampf
-de vereniging|der Verein
-de film|der Film
-de voorstelling|die Vorstellung
-het nieuws|die Nachrichten
-het programma|das Programm
-de telefoon|das Telefon
-het wachtwoord|das Passwort
-de afbeelding|die Abbildung
-de kleren|die Kleidung
-de jas|die Jacke
-de broek|die Hose
-het overhemd|das Hemd
-de trui|der Pullover
-de jurk|das Kleid
-de schoen|der Schuh
-de bril|die Brille
-de paraplu|der Regenschirm
-de maat|die Größe
-de kleur|die Farbe
-rood|rot
-blauw|blau
-groen|grün
-geel|gelb
-zwart|schwarz
-wit|weiß
-het strand|der Strand
-het bos|der Wald
-de zomer|der Sommer
-de herfst|der Herbst
-de winter|der Winter
-de lente|der Frühling`,
-"A2: Tagesablauf & Haushalt": `wakker worden|aufwachen
-zich wassen|sich waschen
-douchen|duschen
-zich aankleden|sich anziehen
-uitdoen|ausziehen, ausschalten
-aandoen|anziehen, anschalten
-ontbijten|frühstücken
-opruimen|aufräumen
-afwassen|abwaschen
-de afwas|der Abwasch
-de was|die Wäsche
-stofzuigen|staubsaugen
-strijken|bügeln
-de vuilnis|der Müll
-weggooien|wegwerfen
-opendoen|öffnen
-dichtdoen|schließen
-uitrusten|sich ausruhen
-in slaap vallen|einschlafen
-naar bed gaan|ins Bett gehen
-de wekker|der Wecker
-de handdoek|das Handtuch
-de zeep|die Seife
-de tandenborstel|die Zahnbürste
-de spiegel|der Spiegel
-de koelkast|der Kühlschrank
-de oven|der Backofen
-de wasmachine|die Waschmaschine
-de vaatwasser|die Spülmaschine
-het bord|der Teller, das Schild
-het mes|das Messer
-de vork|die Gabel
-de lepel|der Löffel
-het glas|das Glas
-het kopje|die Tasse
-de pan|der Topf
-de fles|die Flasche
-het kussen|das Kissen
-de deken|die Bettdecke
-de bank|das Sofa, die Bank
-het licht|das Licht
-de doos|die Schachtel, der Karton`,
+"A2: Monate, Mengen & Reihenfolge": `januari|Januar
+februari|Februar
+maart|März
+april|April
+mei|Mai
+juni|Juni
+juli|Juli
+augustus|August
+september|September
+oktober|Oktober
+november|November
+december|Dezember
+eerste|erste
+tweede|zweite
+derde|dritte
+laatste|letzte
+volgende|nächste
+de datum|das Datum
+de eeuw|das Jahrhundert
+de seconde|die Sekunde
+het kwartier|die Viertelstunde
+het moment|der Augenblick
+veel|viel
+weinig|wenig
+meer|mehr
+minder|weniger
+alles|alles
+iedereen|jeder, alle
+elke|jede, jeder (vor de-Wort)
+sommige|einige, manche
+een paar|ein paar
+beide|beide (vor Nomen)
+de kilo|das Kilo
+het ons|100 Gramm
+de liter|der Liter
+de meter|der Meter
+het nummer|die Nummer
+het getal|die Zahl
+het aantal|die Anzahl
+ruim|geräumig, gut (mehr als)
+anderhalf|anderthalb
+dubbel|doppelt
+per dag|pro Tag
+'s ochtends|morgens
+'s avonds|abends
+'s middags|nachmittags`,
+"A2: Im Restaurant & Café": `het restaurant|das Restaurant
+het café|die Kneipe, das Café
+de ober|der Kellner
+de menukaart|die Speisekarte
+het voorgerecht|die Vorspeise
+het hoofdgerecht|das Hauptgericht
+het nagerecht|der Nachtisch
+het gerecht|das Gericht
+de wijn|der Wein
+het sap|der Saft
+de frisdrank|der Softdrink
+de friet|die Pommes
+het ijsje|das Eis (zum Essen)
+de taart|die Torte
+het koekje|der Keks
+de fooi|das Trinkgeld
+reserveren|reservieren
+smaken|schmecken
+eet smakelijk|guten Appetit
+proost|prost
+vegetarisch|vegetarisch
+de allergie|die Allergie
+het terras|die Terrasse (Café)
+trakteren|einladen, ausgeben
+de borrel|der Umtrunk, das Feierabendgetränk
+nog een keer|noch einmal
+allebei|beide
+heet|heiß`,
 "A2: Einkaufen & Kochen": `de slager|der Metzger
 de bakker|der Bäcker
 de klant|der Kunde
@@ -701,34 +386,337 @@ proeven|probieren, schmecken
 vers|frisch
 zoet|süß
 zuur|sauer`,
-"A2: Im Restaurant & Café": `het restaurant|das Restaurant
-het café|die Kneipe, das Café
-de ober|der Kellner
-de menukaart|die Speisekarte
-het voorgerecht|die Vorspeise
-het hoofdgerecht|das Hauptgericht
-het nagerecht|der Nachtisch
-het gerecht|das Gericht
-de wijn|der Wein
-het sap|der Saft
-de frisdrank|der Softdrink
-de friet|die Pommes
-het ijsje|das Eis (zum Essen)
-de taart|die Torte
-het koekje|der Keks
-de fooi|das Trinkgeld
-reserveren|reservieren
-smaken|schmecken
-eet smakelijk|guten Appetit
-proost|prost
-vegetarisch|vegetarisch
-de allergie|die Allergie
-het terras|die Terrasse (Café)
-trakteren|einladen, ausgeben
-de borrel|der Umtrunk, das Feierabendgetränk
-nog een keer|noch einmal
-allebei|beide
-heet|heiß`,
+"Eigenschaften": `groot|groß
+klein|klein
+goed|gut
+slecht|schlecht
+mooi|schön
+lelijk|hässlich
+nieuw|neu
+oud|alt
+jong|jung
+duur|teuer
+goedkoop|billig
+makkelijk|einfach
+moeilijk|schwierig
+snel|schnell
+langzaam|langsam
+druk|voll, viel los, beschäftigt
+rustig|ruhig
+leuk|nett, schön
+blij|froh
+boos|wütend
+bang|ängstlich
+vol|voll
+leeg|leer
+open|offen
+dicht|geschlossen
+belangrijk|wichtig
+hetzelfde|dasselbe
+anders|anders`,
+"A2: Freizeit, Kleidung, Medien": `de vrije tijd|die Freizeit
+sporten|Sport treiben
+zwemmen|schwimmen
+wandelen|spazieren gehen, wandern
+koken|kochen
+dansen|tanzen
+zingen|singen
+reizen|reisen
+het feest|das Fest
+het cadeau|das Geschenk
+de wedstrijd|das Spiel, der Wettkampf
+de vereniging|der Verein
+de film|der Film
+de voorstelling|die Vorstellung
+het nieuws|die Nachrichten
+het programma|das Programm
+de telefoon|das Telefon
+het wachtwoord|das Passwort
+de afbeelding|die Abbildung
+de kleren|die Kleidung
+de jas|die Jacke
+de broek|die Hose
+het overhemd|das Hemd
+de trui|der Pullover
+de jurk|das Kleid
+de schoen|der Schuh
+de bril|die Brille
+de paraplu|der Regenschirm
+de maat|die Größe
+de kleur|die Farbe
+rood|rot
+blauw|blau
+groen|grün
+geel|gelb
+zwart|schwarz
+wit|weiß
+het strand|der Strand
+het bos|der Wald
+de zomer|der Sommer
+de herfst|der Herbst
+de winter|der Winter
+de lente|der Frühling`,
+"Wohnen": `het huis|das Haus
+de woning|die Wohnung
+de kamer|das Zimmer
+de keuken|die Küche
+de badkamer|das Badezimmer
+de slaapkamer|das Schlafzimmer
+de woonkamer|das Wohnzimmer
+de tuin|der Garten
+de deur|die Tür
+de sleutel|der Schlüssel
+de trap|die Treppe
+de verdieping|das Stockwerk
+de huur|die Miete
+huren|mieten
+verhuizen|umziehen
+de tafel|der Tisch
+het bed|das Bett
+de kast|der Schrank
+de lamp|die Lampe
+de buurman|der Nachbar
+de buurvrouw|die Nachbarin
+de buurt|das Viertel, die Gegend
+schoonmaken|putzen`,
+"A2: Tagesablauf & Haushalt": `wakker worden|aufwachen
+zich wassen|sich waschen
+douchen|duschen
+zich aankleden|sich anziehen
+uitdoen|ausziehen, ausschalten
+aandoen|anziehen, anschalten
+ontbijten|frühstücken
+opruimen|aufräumen
+afwassen|abwaschen
+de afwas|der Abwasch
+de was|die Wäsche
+stofzuigen|staubsaugen
+strijken|bügeln
+de vuilnis|der Müll
+weggooien|wegwerfen
+opendoen|öffnen
+dichtdoen|schließen
+uitrusten|sich ausruhen
+in slaap vallen|einschlafen
+naar bed gaan|ins Bett gehen
+de wekker|der Wecker
+de handdoek|das Handtuch
+de zeep|die Seife
+de tandenborstel|die Zahnbürste
+de spiegel|der Spiegel
+de koelkast|der Kühlschrank
+de oven|der Backofen
+de wasmachine|die Waschmaschine
+de vaatwasser|die Spülmaschine
+het bord|der Teller, das Schild
+het mes|das Messer
+de vork|die Gabel
+de lepel|der Löffel
+het glas|das Glas
+het kopje|die Tasse
+de pan|der Topf
+de fles|die Flasche
+het kussen|das Kissen
+de deken|die Bettdecke
+de bank|das Sofa, die Bank
+het licht|das Licht
+de doos|die Schachtel, der Karton`,
+"Körper & Gesundheit": `het lichaam|der Körper
+het hoofd|der Kopf
+het oog|das Auge
+het oor|das Ohr
+de neus|die Nase
+de mond|der Mund
+de tand|der Zahn
+de hand|die Hand
+de arm|der Arm
+het been|das Bein
+de voet|der Fuß
+de rug|der Rücken
+de buik|der Bauch
+ziek|krank
+gezond|gesund
+moe|müde
+de pijn|der Schmerz
+de hoofdpijn|die Kopfschmerzen
+de dokter|der Arzt
+de huisarts|der Hausarzt
+de apotheek|die Apotheke
+het ziekenhuis|das Krankenhaus
+de tandarts|der Zahnarzt
+beterschap|gute Besserung`,
+"A2: Beim Arzt & Körper": `het lijf|der Leib, der Körper (Alltag)
+het gezicht|das Gesicht
+het haar|das Haar
+de keel|der Hals (innen)
+de nek|der Nacken
+de schouder|die Schulter
+de elleboog|der Ellbogen
+de vinger|der Finger
+de knie|das Knie
+de teen|der Zeh
+het hart|das Herz
+de maag|der Magen
+het bloed|das Blut
+de huid|die Haut
+de koorts|das Fieber
+de griep|die Grippe
+verkouden|erkältet
+hoesten|husten
+niezen|niesen
+het medicijn|das Medikament
+de pil|die Tablette
+het recept|das Rezept
+de zalf|die Salbe
+de pleister|das Pflaster
+de wond|die Wunde
+gebroken|gebrochen
+pijn doen|wehtun
+overgeven|sich übergeben
+zich voelen|sich fühlen
+beter worden|gesund werden
+de afspraak maken|den Termin machen
+de wachtkamer|das Wartezimmer
+de verpleegkundige|der Krankenpfleger, die Krankenpflegerin
+de spoedeisende hulp|die Notaufnahme
+de ambulance|der Krankenwagen
+roken|rauchen
+zwanger|schwanger
+duizelig|schwindelig
+het onderzoek|die Untersuchung`,
+"Alltag & Arbeit": `het werk|die Arbeit
+de baan|der Job, die Bahn
+het kantoor|das Büro
+de brief|der Brief
+het bericht|die Nachricht
+bellen|anrufen
+het gesprek|das Gespräch
+de vraag|die Frage
+het antwoord|die Antwort
+het woord|das Wort
+de zin|der Satz, die Lust
+de taal|die Sprache
+het boek|das Buch
+de krant|die Zeitung
+het geld|das Geld
+de verzekering|die Versicherung
+de belasting|die Steuer
+het formulier|das Formular
+invullen|ausfüllen
+ondertekenen|unterschreiben
+opstaan|aufstehen
+de vakantie|der Urlaub
+de boodschappen|die Einkäufe
+de tas|die Tasche
+de hond|der Hund
+de kat|die Katze`,
+"A2: Beruf & Büro": `de werkgever|der Arbeitgeber
+de werknemer|der Arbeitnehmer
+het bedrijf|die Firma
+de baas|der Chef
+het beroep|der Beruf
+solliciteren|sich bewerben
+de sollicitatie|die Bewerbung
+het sollicitatiegesprek|das Bewerbungsgespräch
+de ervaring|die Erfahrung
+het uitzendbureau|die Zeitarbeitsfirma
+de ondernemer|der Unternehmer
+de verpleger|der Pfleger
+de kok|der Koch
+de ambtenaar|der Beamte
+de schoonmaker|die Reinigungskraft
+de chauffeur|der Fahrer (Beruf)
+fulltime|Vollzeit
+parttime|Teilzeit
+ontslag nemen|kündigen
+met pensioen|in Rente
+werkloos|arbeitslos
+het overleg|die Absprache, die Besprechung
+overleggen|sich absprechen
+de taak|die Aufgabe
+de opdracht|der Auftrag, die Aufgabe
+verantwoordelijk|verantwortlich
+de computer|der Computer
+printen|ausdrucken
+het document|das Dokument
+de bijlage|der Anhang
+opslaan|speichern
+versturen|verschicken
+de e-mail|die E-Mail
+afzeggen|absagen
+bevestigen|bestätigen
+uitstellen|verschieben
+beschikbaar|verfügbar
+bezig|beschäftigt
+de lunchpauze|die Mittagspause
+het weekend|das Wochenende`,
+"A2: Verben": `aankomen|ankommen
+afspreken|sich verabreden, vereinbaren
+bedoelen|meinen
+beloven|versprechen
+beslissen|entscheiden
+bestaan|bestehen, existieren
+besteden|ausgeben, verwenden
+bezoeken|besuchen
+controleren|überprüfen
+dragen|tragen
+gebeuren|geschehen
+geloven|glauben
+hopen|hoffen
+kiezen|wählen
+lachen|lachen
+leggen|legen
+liggen|liegen
+lijken|scheinen, aussehen wie
+lukken|gelingen
+merken|merken
+missen|verpassen, vermissen
+ontmoeten|treffen, kennenlernen
+ontvangen|empfangen, erhalten
+oplossen|lösen
+passen|passen, anprobieren
+regelen|regeln, organisieren
+rijden|fahren (Auto)
+staan|stehen
+sturen|schicken, steuern
+terugkomen|zurückkommen
+uitleggen|erklären
+uitnodigen|einladen
+veranderen|ändern
+verdienen|verdienen
+verkopen|verkaufen
+verliezen|verlieren
+vertellen|erzählen
+vertrekken|abfahren, abfliegen
+voelen|fühlen
+voorbereiden|vorbereiten
+zitten|sitzen
+zorgen voor|sorgen für`,
+"Stadt & Unterwegs": `de stad|die Stadt
+het dorp|das Dorf
+de straat|die Straße
+het plein|der Platz
+de brug|die Brücke
+de gracht|die Gracht
+de fiets|das Fahrrad
+het fietspad|der Radweg
+de auto|das Auto
+de trein|der Zug
+de bus|der Bus
+het station|der Bahnhof
+het perron|der Bahnsteig
+het kaartje|die Fahrkarte
+overstappen|umsteigen
+de halte|die Haltestelle
+links|links
+rechts|rechts
+rechtdoor|geradeaus
+dichtbij|in der Nähe
+ver|weit
+de winkel|der Laden
+de supermarkt|der Supermarkt
+de gemeente|die Gemeinde, das Bürgeramt
+de weg|der Weg, die Straße`,
 "A2: Wege & Verkehr": `de kruising|die Kreuzung
 het verkeerslicht|die Ampel
 het stoplicht|die Ampel (Alltag)
@@ -804,45 +792,70 @@ de hoofdstad|die Hauptstadt
 de grens|die Grenze
 de inwoner|der Einwohner
 de toerist|der Tourist`,
-"A2: Beim Arzt & Körper": `het lijf|der Leib, der Körper (Alltag)
-het gezicht|das Gesicht
-het haar|das Haar
-de keel|der Hals (innen)
-de nek|der Nacken
-de schouder|die Schulter
-de elleboog|der Ellbogen
-de vinger|der Finger
-de knie|das Knie
-de teen|der Zeh
-het hart|das Herz
-de maag|der Magen
-het bloed|das Blut
-de huid|die Haut
-de koorts|das Fieber
-de griep|die Grippe
-verkouden|erkältet
-hoesten|husten
-niezen|niesen
-het medicijn|das Medikament
-de pil|die Tablette
-het recept|das Rezept
-de zalf|die Salbe
-de pleister|das Pflaster
-de wond|die Wunde
-gebroken|gebrochen
-pijn doen|wehtun
-overgeven|sich übergeben
-zich voelen|sich fühlen
-beter worden|gesund werden
-de afspraak maken|den Termin machen
-de wachtkamer|das Wartezimmer
-de verpleegkundige|der Krankenpfleger, die Krankenpflegerin
-de spoedeisende hulp|die Notaufnahme
-de ambulance|der Krankenwagen
-roken|rauchen
-zwanger|schwanger
-duizelig|schwindelig
-het onderzoek|die Untersuchung`,
+"A2: Sätze für den Alltag": `Mag ik afrekenen?|Kann ich bezahlen?
+Kan ik pinnen?|Kann ich mit Karte zahlen?
+Hoeveel kost dit?|Wie viel kostet das?
+Heeft u deze ook in een andere maat?|Haben Sie das auch in einer anderen Größe?
+Ik zoek de uitgang.|Ich suche den Ausgang.
+Waar is het toilet?|Wo ist die Toilette?
+Ik wil graag een afspraak maken.|Ich möchte gern einen Termin machen.
+Ik heb last van mijn rug.|Ich habe Rückenbeschwerden.
+Sinds wanneer heeft u klachten?|Seit wann haben Sie Beschwerden?
+Kunt u mij helpen?|Können Sie mir helfen?
+Ik ben de weg kwijt.|Ich habe mich verlaufen.
+Hoe laat is het?|Wie spät ist es?
+Hoe laat vertrekt de trein?|Um wie viel Uhr fährt der Zug ab?
+Wat ga je dit weekend doen?|Was machst du dieses Wochenende?
+Heb je zin om mee te gaan?|Hast du Lust mitzukommen?
+Sorry, ik kan dan niet.|Tut mir leid, da kann ich nicht.
+Zullen we iets afspreken?|Wollen wir uns verabreden?
+Hoe was je weekend?|Wie war dein Wochenende?
+Ik ben het met je eens.|Ich bin deiner Meinung.
+Daar ben ik het niet mee eens.|Damit bin ich nicht einverstanden.
+Dat weet ik niet zeker.|Da bin ich nicht sicher.
+Wat vind jij ervan?|Was hältst du davon?
+Dat valt mee.|Das ist halb so schlimm.
+Dat valt tegen.|Das ist enttäuschend.
+Het spijt me.|Es tut mir leid.
+Gefeliciteerd!|Herzlichen Glückwunsch!
+Fijn weekend!|Schönes Wochenende!
+Tot de volgende keer!|Bis zum nächsten Mal!
+Ik bel je later terug.|Ich rufe dich später zurück.
+Mag ik u iets vragen?|Darf ich Sie etwas fragen?
+Wat is er aan de hand?|Was ist los?
+Doe de groeten aan je vrouw.|Grüß deine Frau.
+Neem gerust de tijd.|Lass dir ruhig Zeit.
+Ik ben zo terug.|Ich bin gleich zurück.`,
+"A2: Meinung & Gefühl": `volgens mij|meiner Meinung nach
+ik vind dat|ich finde, dass
+het eens zijn|einverstanden sein
+gelijk hebben|recht haben
+de mening|die Meinung
+het gevoel|das Gefühl
+tevreden|zufrieden
+teleurgesteld|enttäuscht
+verdrietig|traurig
+trots|stolz
+zenuwachtig|nervös
+verbaasd|erstaunt
+bezorgd|besorgt
+verliefd|verliebt
+vriendelijk|freundlich
+eerlijk|ehrlich
+grappig|lustig
+saai|langweilig
+gevaarlijk|gefährlich
+veilig|sicher
+handig|praktisch
+mogelijk|möglich
+onmogelijk|unmöglich
+jammer|schade
+geweldig|großartig
+verschrikkelijk|schrecklich
+het voordeel|der Vorteil
+het nadeel|der Nachteil
+het verschil|der Unterschied
+de reden|der Grund`,
 "A2: Menschen beschreiben": `de baby|das Baby
 de volwassene|der Erwachsene
 de persoon|die Person
@@ -887,203 +900,6 @@ eenzaam|einsam
 lijken op|ähnlich sehen
 houden van|lieben, mögen
 de hulp|die Hilfe`,
-"A2: Schule & Lernen": `de les|der Unterricht, die Stunde
-de cursus|der Kurs
-de cursist|der Kursteilnehmer
-de leerling|der Schüler
-de student|der Student
-de oefening|die Übung
-oefenen|üben
-het huiswerk|die Hausaufgaben
-het examen|die Prüfung
-de toets|der Test
-slagen|bestehen (Prüfung)
-zakken|durchfallen, sinken
-het niveau|das Niveau
-de grammatica|die Grammatik
-de uitspraak|die Aussprache
-uitspreken|aussprechen
-de betekenis|die Bedeutung
-betekenen|bedeuten
-het woordenboek|das Wörterbuch
-de letter|der Buchstabe
-de klinker|der Vokal
-de lettergreep|die Silbe
-de bladzijde|die Seite (Buch)
-de tekst|der Text
-het voorbeeld|das Beispiel
-spellen|buchstabieren
-vertalen|übersetzen
-herhalen|wiederholen
-onthouden|sich merken
-opschrijven|aufschreiben
-verbeteren|verbessern
-de pen|der Stift, der Kugelschreiber
-het papier|das Papier
-het schrift|das Heft
-opletten|aufpassen
-nadenken|nachdenken
-de pauze|die Pause
-de klas|die Klasse
-het onderwijs|das Bildungswesen
-vloeiend|fließend`,
-"A2: Beruf & Büro": `de werkgever|der Arbeitgeber
-de werknemer|der Arbeitnehmer
-het bedrijf|die Firma
-de baas|der Chef
-het beroep|der Beruf
-solliciteren|sich bewerben
-de sollicitatie|die Bewerbung
-het sollicitatiegesprek|das Bewerbungsgespräch
-de ervaring|die Erfahrung
-het uitzendbureau|die Zeitarbeitsfirma
-de ondernemer|der Unternehmer
-de verpleger|der Pfleger
-de kok|der Koch
-de ambtenaar|der Beamte
-de schoonmaker|die Reinigungskraft
-de chauffeur|der Fahrer (Beruf)
-fulltime|Vollzeit
-parttime|Teilzeit
-ontslag nemen|kündigen
-met pensioen|in Rente
-werkloos|arbeitslos
-het overleg|die Absprache, die Besprechung
-overleggen|sich absprechen
-de taak|die Aufgabe
-de opdracht|der Auftrag, die Aufgabe
-verantwoordelijk|verantwortlich
-de computer|der Computer
-printen|ausdrucken
-het document|das Dokument
-de bijlage|der Anhang
-opslaan|speichern
-versturen|verschicken
-de e-mail|die E-Mail
-afzeggen|absagen
-bevestigen|bestätigen
-uitstellen|verschieben
-beschikbaar|verfügbar
-bezig|beschäftigt
-de lunchpauze|die Mittagspause
-het weekend|das Wochenende`,
-"A2: Telefon, Post & Internet": `het telefoonnummer|die Telefonnummer
-het mobieltje|das Handy
-opnemen|abheben, aufnehmen
-ophangen|auflegen, aufhängen
-terugbellen|zurückrufen
-met wie spreek ik|mit wem spreche ich
-een bericht achterlaten|eine Nachricht hinterlassen
-verkeerd verbonden|falsch verbunden
-de oplader|das Ladegerät
-opladen|aufladen
-de website|die Website
-de link|der Link
-klikken|klicken
-downloaden|herunterladen
-inloggen|sich einloggen
-de gebruikersnaam|der Benutzername
-het scherm|der Bildschirm
-de foto|das Foto
-delen|teilen
-zoeken naar|suchen nach
-het pakket|das Paket
-de postzegel|die Briefmarke
-de envelop|der Umschlag
-de brievenbus|der Briefkasten
-de afzender|der Absender
-bezorgen|liefern
-de post|die Post
-geachte|sehr geehrte (Brief)
-beste|liebe, lieber (Brief)
-met vriendelijke groet|mit freundlichen Grüßen
-groetjes|liebe Grüße
-de krantenkop|die Schlagzeile`,
-"A2: Natur, Tiere & Jahreszeit": `het dier|das Tier
-de vogel|der Vogel
-de koe|die Kuh
-het paard|das Pferd
-het varken|das Schwein
-het schaap|das Schaf
-de eend|die Ente
-de muis|die Maus
-de boom|der Baum
-de bloem|die Blume
-de tulp|die Tulpe
-het gras|das Gras
-de plant|die Pflanze
-het blad|das Blatt
-het veld|das Feld
-de boerderij|der Bauernhof
-de boer|der Bauer
-de berg|der Berg
-de heuvel|der Hügel
-de dijk|der Deich
-de polder|der Polder
-de duin|die Düne
-de golf|die Welle
-de kust|die Küste
-het zand|der Sand
-de steen|der Stein
-de natuur|die Natur
-het milieu|die Umwelt
-de maan|der Mond
-de ster|der Stern
-de wereld|die Welt
-het seizoen|die Jahreszeit, die Saison
-de temperatuur|die Temperatur
-de bui|der Schauer
-waaien|wehen
-schijnen|scheinen (Licht)
-sneeuwen|schneien
-vriezen|frieren
-het weerbericht|der Wetterbericht`,
-"A2: Monate, Mengen & Reihenfolge": `januari|Januar
-februari|Februar
-maart|März
-april|April
-mei|Mai
-juni|Juni
-juli|Juli
-augustus|August
-september|September
-oktober|Oktober
-november|November
-december|Dezember
-eerste|erste
-tweede|zweite
-derde|dritte
-laatste|letzte
-volgende|nächste
-de datum|das Datum
-de eeuw|das Jahrhundert
-de seconde|die Sekunde
-het kwartier|die Viertelstunde
-het moment|der Augenblick
-veel|viel
-weinig|wenig
-meer|mehr
-minder|weniger
-alles|alles
-iedereen|jeder, alle
-elke|jede, jeder (vor de-Wort)
-sommige|einige, manche
-een paar|ein paar
-beide|beide (vor Nomen)
-de kilo|das Kilo
-het ons|100 Gramm
-de liter|der Liter
-de meter|der Meter
-het nummer|die Nummer
-het getal|die Zahl
-het aantal|die Anzahl
-ruim|geräumig, gut (mehr als)
-anderhalf|anderthalb
-dubbel|doppelt
-per dag|pro Tag
-'s ochtends|morgens
-'s avonds|abends
-'s middags|nachmittags`,
 "A2: Wichtige Verben 2": `aanbieden|anbieten
 accepteren|annehmen
 bekijken|ansehen
@@ -1146,6 +962,142 @@ glimlachen|lächeln
 schreeuwen|schreien
 gebruikmaken van|nutzen
 rekening houden met|berücksichtigen`,
+"Wetter": `het weer|das Wetter
+de zon|die Sonne
+de regen|der Regen
+regenen|regnen
+de wind|der Wind
+de wolk|die Wolke
+de mist|der Nebel
+de sneeuw|der Schnee
+het ijs|das Eis
+het onweer|das Gewitter
+de bliksem|der Blitz
+de storm|der Sturm
+warm|warm
+koud|kalt
+droog|trocken
+nat|nass
+bewolkt|bewölkt
+het zicht|die Sicht
+de graad|der Grad
+de lucht|die Luft, der Himmel`,
+"A2: Natur, Tiere & Jahreszeit": `het dier|das Tier
+de vogel|der Vogel
+de koe|die Kuh
+het paard|das Pferd
+het varken|das Schwein
+het schaap|das Schaf
+de eend|die Ente
+de muis|die Maus
+de boom|der Baum
+de bloem|die Blume
+de tulp|die Tulpe
+het gras|das Gras
+de plant|die Pflanze
+het blad|das Blatt
+het veld|das Feld
+de boerderij|der Bauernhof
+de boer|der Bauer
+de berg|der Berg
+de heuvel|der Hügel
+de dijk|der Deich
+de polder|der Polder
+de duin|die Düne
+de golf|die Welle
+de kust|die Küste
+het zand|der Sand
+de steen|der Stein
+de natuur|die Natur
+het milieu|die Umwelt
+de maan|der Mond
+de ster|der Stern
+de wereld|die Welt
+het seizoen|die Jahreszeit, die Saison
+de temperatuur|die Temperatur
+de bui|der Schauer
+waaien|wehen
+schijnen|scheinen (Licht)
+sneeuwen|schneien
+vriezen|frieren
+het weerbericht|der Wetterbericht`,
+"A2: Schule & Lernen": `de les|der Unterricht, die Stunde
+de cursus|der Kurs
+de cursist|der Kursteilnehmer
+de leerling|der Schüler
+de student|der Student
+de oefening|die Übung
+oefenen|üben
+het huiswerk|die Hausaufgaben
+het examen|die Prüfung
+de toets|der Test
+slagen|bestehen (Prüfung)
+zakken|durchfallen, sinken
+het niveau|das Niveau
+de grammatica|die Grammatik
+de uitspraak|die Aussprache
+uitspreken|aussprechen
+de betekenis|die Bedeutung
+betekenen|bedeuten
+het woordenboek|das Wörterbuch
+de letter|der Buchstabe
+de klinker|der Vokal
+de lettergreep|die Silbe
+de bladzijde|die Seite (Buch)
+de tekst|der Text
+het voorbeeld|das Beispiel
+spellen|buchstabieren
+vertalen|übersetzen
+herhalen|wiederholen
+onthouden|sich merken
+opschrijven|aufschreiben
+verbeteren|verbessern
+de pen|der Stift, der Kugelschreiber
+het papier|das Papier
+het schrift|das Heft
+opletten|aufpassen
+nadenken|nachdenken
+de pauze|die Pause
+de klas|die Klasse
+het onderwijs|das Bildungswesen
+vloeiend|fließend`,
+"A2: Verbinden & Zeit": `daarom|deshalb
+dus|also
+toch|trotzdem, doch
+hoewel|obwohl
+terwijl|während
+voordat|bevor
+nadat|nachdem
+zodat|sodass
+totdat|bis (Nebensatz)
+eerst|zuerst
+daarna|danach
+eindelijk|endlich
+meestal|meistens
+meteen|sofort
+net|gerade eben
+opeens|plötzlich
+al lang|schon lange
+af en toe|ab und zu
+binnenkort|demnächst
+tegenwoordig|heutzutage
+vroeger|früher
+volgende week|nächste Woche
+vorige week|letzte Woche
+intussen|inzwischen
+bijna|fast
+ongeveer|ungefähr
+vooral|vor allem
+eigenlijk|eigentlich
+natuurlijk|natürlich
+waarschijnlijk|wahrscheinlich
+bijvoorbeeld|zum Beispiel
+helaas|leider
+tenminste|wenigstens
+genoeg|genug
+ergens|irgendwo
+nergens|nirgends
+overal|überall`,
 "A2: Kleine Wörter 2": `aan|an
 achter|hinter
 bij|bei
@@ -1200,40 +1152,89 @@ bovendien|außerdem
 echter|jedoch
 tenzij|es sei denn
 indien|falls (formell)`,
-"A2: Sätze für den Alltag": `Mag ik afrekenen?|Kann ich bezahlen?
-Kan ik pinnen?|Kann ich mit Karte zahlen?
-Hoeveel kost dit?|Wie viel kostet das?
-Heeft u deze ook in een andere maat?|Haben Sie das auch in einer anderen Größe?
-Ik zoek de uitgang.|Ich suche den Ausgang.
-Waar is het toilet?|Wo ist die Toilette?
-Ik wil graag een afspraak maken.|Ich möchte gern einen Termin machen.
-Ik heb last van mijn rug.|Ich habe Rückenbeschwerden.
-Sinds wanneer heeft u klachten?|Seit wann haben Sie Beschwerden?
-Kunt u mij helpen?|Können Sie mir helfen?
-Ik ben de weg kwijt.|Ich habe mich verlaufen.
-Hoe laat is het?|Wie spät ist es?
-Hoe laat vertrekt de trein?|Um wie viel Uhr fährt der Zug ab?
-Wat ga je dit weekend doen?|Was machst du dieses Wochenende?
-Heb je zin om mee te gaan?|Hast du Lust mitzukommen?
-Sorry, ik kan dan niet.|Tut mir leid, da kann ich nicht.
-Zullen we iets afspreken?|Wollen wir uns verabreden?
-Hoe was je weekend?|Wie war dein Wochenende?
-Ik ben het met je eens.|Ich bin deiner Meinung.
-Daar ben ik het niet mee eens.|Damit bin ich nicht einverstanden.
-Dat weet ik niet zeker.|Da bin ich nicht sicher.
-Wat vind jij ervan?|Was hältst du davon?
-Dat valt mee.|Das ist halb so schlimm.
-Dat valt tegen.|Das ist enttäuschend.
-Het spijt me.|Es tut mir leid.
-Gefeliciteerd!|Herzlichen Glückwunsch!
-Fijn weekend!|Schönes Wochenende!
-Tot de volgende keer!|Bis zum nächsten Mal!
-Ik bel je later terug.|Ich rufe dich später zurück.
-Mag ik u iets vragen?|Darf ich Sie etwas fragen?
-Wat is er aan de hand?|Was ist los?
-Doe de groeten aan je vrouw.|Grüß deine Frau.
-Neem gerust de tijd.|Lass dir ruhig Zeit.
-Ik ben zo terug.|Ich bin gleich zurück.`,
+"A2: Telefon, Post & Internet": `het telefoonnummer|die Telefonnummer
+het mobieltje|das Handy
+opnemen|abheben, aufnehmen
+ophangen|auflegen, aufhängen
+terugbellen|zurückrufen
+met wie spreek ik|mit wem spreche ich
+een bericht achterlaten|eine Nachricht hinterlassen
+verkeerd verbonden|falsch verbunden
+de oplader|das Ladegerät
+opladen|aufladen
+de website|die Website
+de link|der Link
+klikken|klicken
+downloaden|herunterladen
+inloggen|sich einloggen
+de gebruikersnaam|der Benutzername
+het scherm|der Bildschirm
+de foto|das Foto
+delen|teilen
+zoeken naar|suchen nach
+het pakket|das Paket
+de postzegel|die Briefmarke
+de envelop|der Umschlag
+de brievenbus|der Briefkasten
+de afzender|der Absender
+bezorgen|liefern
+de post|die Post
+geachte|sehr geehrte (Brief)
+beste|liebe, lieber (Brief)
+met vriendelijke groet|mit freundlichen Grüßen
+groetjes|liebe Grüße
+de krantenkop|die Schlagzeile`,
+"A2: Ämter, Geld, Wohnen": `de inschrijving|die Anmeldung
+zich inschrijven|sich anmelden
+het adres|die Adresse
+de postcode|die Postleitzahl
+de geboortedatum|das Geburtsdatum
+de handtekening|die Unterschrift
+de bankrekening|das Bankkonto
+de zorgverzekering|die Krankenversicherung
+het rijbewijs|der Führerschein
+het paspoort|der Reisepass
+het contract|der Vertrag
+de verhuurder|der Vermieter
+de borg|die Kaution
+de makelaar|der Makler
+de energierekening|die Energierechnung
+de verwarming|die Heizung
+de verhuizing|der Umzug
+de buitenkant|die Außenseite
+het plafond|die Decke (Zimmer)
+de muur|die Wand
+de vloer|der Fußboden
+de afvalbak|der Mülleimer
+de aanbieding|das Angebot
+de korting|der Rabatt
+de kassa|die Kasse
+de bon|der Kassenbon
+ruilen|umtauschen
+gratis|kostenlos
+sparen|sparen
+lenen|leihen
+de fout|der Fehler
+de klacht|die Beschwerde`,
+"Falsche Freunde": `de zee|das Meer
+het meer|der See
+mogen|dürfen
+aardig|nett
+slim|klug
+brutaal|frech
+knap|hübsch, klug
+verstaan|(akustisch) verstehen
+eventueel|möglicherweise
+raar|seltsam
+klaar|fertig
+oorbellen|Ohrringe
+de monteur|der Mechaniker
+het verzoek|die Bitte
+aandacht|Aufmerksamkeit
+durven|sich trauen
+zich vervelen|sich langweilen
+deftig|vornehm
+tot|bis`,
 "Fliegen: Crew": `de piloot|der Pilot
 de gezagvoerder|der Kapitän (Flugzeug)
 de copiloot|der Copilot
@@ -1293,7 +1294,7 @@ const GRAMMATICA = [
 ["fles (Flasche) + en, das e bleibt kurz","flessen","flesen","fleesen","Doppeltes s hält das e kurz."],
 ["Klingt das a in „maken“ lang oder kurz?","lang","kurz","Silben ma-ken: Die Silbe endet auf a, also lang."],
 ["Klingt das a in „man“ lang oder kurz?","kurz","lang","Ein einzelnes a vor n in derselben Silbe ist kurz."]]},
-{id:"dehet",t:"de oder het, deze oder dit",u:`<p><b>de</b> = der und die, <b>het</b> = das. Etwa zwei Drittel der Wörter sind de-Wörter. Meist hilft der deutsche Artikel, aber nicht immer.</p><table><tr><td></td><td>hier</td><td>dort</td></tr><tr><td>de fiets</td><td>deze fiets</td><td>die fiets</td></tr><tr><td>het huis</td><td>dit huis</td><td>dat huis</td></tr></table><p>Sicher <b>het</b>: alle Verkleinerungen, also Wörter auf -je, wie Häuschen im Deutschen (<b>het</b> huisje). Sicher <b>de</b>: mehrere Dinge, wie die Häuser im Deutschen (<b>de</b> huizen), und fast alle Berufe. Wie du Mehrzahl und Verkleinerung selbst bildest, kommt später.</p>`,x:[
+{id:"dehet",t:"de oder het, dit oder deze, ons oder onze",u:`<p><b>de</b> = der und die, <b>het</b> = das. Etwa zwei Drittel der Wörter sind de-Wörter. Meist hilft der deutsche Artikel, aber nicht immer.</p><table><tr><td></td><td>hier</td><td>dort</td></tr><tr><td>de fiets</td><td>deze fiets</td><td>die fiets</td></tr><tr><td>het huis</td><td>dit huis</td><td>dat huis</td></tr></table><p>Genauso bei unser: <b>onze</b> fiets (de-Wort), <b>ons</b> huis (het-Wort).</p><p>Sicher <b>het</b>: alle Verkleinerungen, also Wörter auf -je, wie Häuschen im Deutschen (<b>het</b> huisje). Sicher <b>de</b>: mehrere Dinge, wie die Häuser im Deutschen (<b>de</b> huizen), und fast alle Berufe. Wie du Mehrzahl und Verkleinerung selbst bildest, kommt später.</p>`,x:[
 ["___ vliegtuig","het","de","Wie im Deutschen: das Flugzeug."],
 ["___ fiets","de","het","Achtung: das Fahrrad, aber de fiets."],
 ["___ huisje (das Häuschen)","het","de","Verkleinerungen sind immer het."],
@@ -1302,13 +1303,13 @@ const GRAMMATICA = [
 ["Jenes Fahrrad dort: ___ fiets","die","dat","dit","de-Wort, dort: die."],
 ["Diese Woche: ___ week","deze","dit","dat","de week, also deze."],
 ["Jenes Kind: ___ kind","dat","die","deze","het kind, also dat."]]},
-{id:"zijn",t:"Pronomen, zijn und hebben",u:`<table><tr><td></td><td>zijn</td><td>hebben</td></tr><tr><td>ik</td><td>ben</td><td>heb</td></tr><tr><td>jij / je</td><td>bent</td><td>hebt</td></tr><tr><td>u</td><td>bent</td><td>hebt / heeft</td></tr><tr><td>hij, zij, het</td><td>is</td><td>heeft</td></tr><tr><td>wij, jullie, zij</td><td>zijn</td><td>hebben</td></tr></table><p>Besitz: mijn, jouw / je, uw, zijn, haar, <b>ons</b> (het-Wort) / <b>onze</b> (de-Wort), jullie, hun. Auf Deutsch: mein, dein, Ihr, sein, ihr (eine Frau), unser, euer, ihr (mehrere).</p><p>Bei der Frage fällt das t weg: <b>Ben</b> je piloot? <b>Heb</b> je tijd?</p>`,x:[
+{id:"zijn",t:"Pronomen, zijn und hebben",u:`<table><tr><td></td><td>zijn</td><td>hebben</td></tr><tr><td>ik</td><td>ben</td><td>heb</td></tr><tr><td>jij / je</td><td>bent</td><td>hebt</td></tr><tr><td>u</td><td>bent</td><td>hebt / heeft</td></tr><tr><td>hij, zij, het</td><td>is</td><td>heeft</td></tr><tr><td>wij, jullie, zij</td><td>zijn</td><td>hebben</td></tr></table><p>Besitz: mijn, jouw / je, uw, zijn, haar, ons / onze, jullie, hun. Auf Deutsch: mein, dein, Ihr, sein, ihr (eine Frau), unser, euer, ihr (mehrere). Wann ons und wann onze, lernst du beim Thema de und het.</p><p>Bei der Frage fällt das t weg: <b>Ben</b> je piloot? <b>Heb</b> je tijd?</p>`,x:[
 ["Ik ___ piloot.","ben","bent","is","ik ben. Berufe stehen ohne Artikel."],
 ["Hij ___ een nieuwe baan.","heeft","hebt","heb","hij heeft."],
 ["___ je tijd?","Heb","Hebt","Heeft","Steht je hinter dem Verb, fällt das t weg."],
 ["Wij ___ moe.","zijn","is","bent","wij zijn."],
-["unser Haus: ___ huis","ons","onze","het huis, also ons."],
-["unser Garten: ___ tuin","onze","ons","de tuin, also onze."],
+
+
 ["Jullie ___ gelijk. (hebben)","hebben","Mehrzahl ist immer die Grundform."]]},
 {id:"praesens",t:"Verben in der Gegenwart",u:`<p>Stamm = Grundform ohne -en.</p><table><tr><td>ik werk</td><td>Stamm</td></tr><tr><td>jij, u, hij, zij werk<b>t</b></td><td>Stamm + t</td></tr><tr><td>wij, jullie, zij werk<b>en</b></td><td>Grundform</td></tr></table><p>Frage mit jij: <b>Werk jij</b> morgen? Bei hij bleibt das t: Werk<b>t</b> hij morgen?</p><p>Unregelmäßig: ik ga, hij gaat, wij gaan. ik kom, hij komt. ik doe, hij doet. ik zie, hij ziet.</p>`,x:[
 ["Hij ___ in Amsterdam. (wonen)","woont","woon + t."],
@@ -1319,22 +1320,21 @@ const GRAMMATICA = [
 ["___ hij koffie? (drinken)","Drinkt","Drink","Drinken","Nur bei jij fällt das t weg."],
 ["Hij ___ een auto. (vinden)","vindt","vind","vint","Stamm vind + t = vindt."],
 ["Ik ___ naar huis. (gaan)","ga","gaat","gaan","ik ga."]]},
-{id:"volgorde",t:"Satzbau im Hauptsatz",u:`<p>Wie im Deutschen steht das Verb auf <b>Platz 2</b>. Beginnt der Satz mit einer Zeitangabe, rutscht das Subjekt dahinter.</p><p>Morgen <b>vlieg ik</b> naar Rome.</p><p>Zeit steht vor Ort: Ik ga <b>morgen naar Haarlem</b>.</p><p>Ein zweites Verb steht am Ende: Ik wil vandaag thuis <b>blijven</b>.</p>`,x:[
+{id:"volgorde",t:"Satzbau im Hauptsatz",u:`<p>Wie im Deutschen steht das Verb auf <b>Platz 2</b>. Beginnt der Satz mit einer Zeitangabe, rutscht das Subjekt dahinter.</p><p>Morgen <b>vlieg ik</b> naar Rome.</p><p>Zeit steht vor Ort: Ik ga <b>morgen naar Haarlem</b>.</p>`,x:[
 ["Welcher Satz stimmt?","Morgen ga ik naar huis.","Morgen ik ga naar huis.","Ik morgen ga naar huis.","Verb auf Platz 2."],
 ["Welcher Satz stimmt?","Ik ga vandaag naar Utrecht.","Ik vandaag ga naar Utrecht.","Vandaag ik ga naar Utrecht.","Das Verb bleibt auf Platz 2."],
-["Welcher Satz stimmt? (Ich will einen Kaffee bestellen.)","Ik wil een koffie bestellen.","Ik wil bestellen een koffie.","Ik bestellen wil een koffie.","Das zweite Verb steht am Ende."],
+
 ["Om acht uur ___ de vlucht.","vertrekt","de vlucht vertrekt","vertrekken","Om acht uur ist Platz 1, danach kommt das Verb."],
 ["Welcher Fragesatz stimmt?","Waar woon je?","Waar je woont?","Je woont waar?","Fragewort, Verb, Subjekt."],
 ["Welcher Satz stimmt?","Soms drinkt hij thee.","Soms hij drinkt thee.","Hij soms drinkt thee.","Soms ist Platz 1."]]},
-{id:"negatie",t:"niet und geen",u:`<p><b>geen</b> = kein: vor einem Nomen mit een oder ohne Artikel. Ik heb <b>geen</b> tijd.</p><p><b>niet</b> = nicht: alles andere. Es steht am Satzende, aber vor Eigenschaft, Präposition und zweitem Verb.</p><p>Ik ken hem <b>niet</b>. Het is <b>niet</b> duur. Ik woon <b>niet</b> in Leiden. Ik kan <b>niet</b> komen.</p>`,x:[
+{id:"negatie",t:"niet und geen",u:`<p><b>geen</b> = kein: vor einem Nomen mit een oder ohne Artikel. Ik heb <b>geen</b> tijd.</p><p><b>niet</b> = nicht: alles andere. Es steht am Satzende, aber vor Eigenschaft und Präposition.</p><p>Ik ken hem <b>niet</b>. Het is <b>niet</b> duur. Ik woon <b>niet</b> in Leiden.</p>`,x:[
 ["Ik heb ___ honger.","geen","niet","Nomen ohne Artikel: geen."],
 ["Het is ___ moeilijk.","niet","geen","Vor einer Eigenschaft: niet."],
 ["Ik begrijp het ___.","niet","geen","Ganzer Satz verneint: niet am Ende."],
 ["Wij hebben ___ auto.","geen","niet","een auto wird zu geen auto."],
 ["Hij werkt ___ in Rotterdam.","niet","geen","Vor einer Präposition: niet."],
-["Dat is ___ mijn koffer.","niet","geen","Vor mijn, jouw, de, het: niet."],
-["Welcher Satz stimmt? (Ich kann morgen nicht kommen.)","Ik kan morgen niet komen.","Ik kan niet morgen komen niet.","Ik kan morgen komen niet.","niet steht vor dem letzten Verb."]]},
-{id:"meervoud",t:"Mehrzahl und Verkleinerung",u:`<p>Meist <b>-en</b>: de boek<b>en</b>, de huizen.</p><p><b>-s</b> nach unbetontem -el, -er, -en, -em, -je: tafel<b>s</b>, meisje<b>s</b>, kamer<b>s</b>.</p><p><b>'s</b> nach a, i, o, u, y: foto<b>'s</b>, auto<b>'s</b>.</p><p>Besonders: het kind, de kind<b>eren</b>. het ei, de ei<b>eren</b>. de stad, de st<b>e</b>den.</p><p>Verkleinern mit -je, -tje, -pje: huis<b>je</b>, stoel<b>tje</b>, boom<b>pje</b>.</p>`,x:[
+["Dat is ___ mijn koffer.","niet","geen","Vor mijn, jouw, de, het: niet."]]},
+{id:"meervoud",t:"Mehrzahl und Verkleinerung",u:`<p>Meist <b>-en</b>: de boek<b>en</b>. Die Aussprache bleibt gleich, deshalb ändert sich manchmal die Schreibung: de fles, de fle<b>ss</b>en (kurz), de boom, de b<b>o</b>men (lang). s wird oft z und f wird oft v: het huis, de hui<b>z</b>en.</p><p><b>-s</b> nach unbetontem -el, -er, -en, -em, -je: tafel<b>s</b>, meisje<b>s</b>, kamer<b>s</b>.</p><p><b>'s</b> nach a, i, o, u, y: foto<b>'s</b>, auto<b>'s</b>.</p><p>Besonders: het kind, de kind<b>eren</b>. het ei, de ei<b>eren</b>. de stad, de st<b>e</b>den.</p><p>Verkleinern mit -je, -tje, -pje: huis<b>je</b>, stoel<b>tje</b>, boom<b>pje</b>.</p><p>Vorstellen und zeigen: <b>Dit is</b> mijn broer. <b>Dit zijn</b> mijn broers. dit und dat bleiben gleich, nur das Verb ändert sich.</p>`,x:[
 ["Mehrzahl von het boek: de ___","boeken","Normalfall: -en."],
 ["Mehrzahl von de tafel: de ___","tafels","Nach -el kommt -s."],
 ["Mehrzahl von de foto","foto's","fotos","fotoën","Nach o kommt 's, damit es lang bleibt."],
@@ -1342,7 +1342,7 @@ const GRAMMATICA = [
 ["Mehrzahl von het huis","huizen","huisen","huissen","s wird zwischen Vokalen zu z."],
 ["Mehrzahl von de stad","steden","stadden","staden","Unregelmäßig: steden."],
 ["kleiner Stuhl: het ___","stoeltje","stoelje","stoelpje","Nach langem Vokal + l kommt -tje."]]},
-{id:"modaal",t:"kunnen, moeten, mogen, willen, zullen",u:`<table><tr><td></td><td>ik</td><td>jij</td><td>hij</td><td>wij</td></tr><tr><td>können</td><td>kan</td><td>kunt / kan</td><td>kan</td><td>kunnen</td></tr><tr><td>müssen</td><td>moet</td><td>moet</td><td>moet</td><td>moeten</td></tr><tr><td>dürfen</td><td>mag</td><td>mag</td><td>mag</td><td>mogen</td></tr><tr><td>wollen</td><td>wil</td><td>wilt / wil</td><td>wil</td><td>willen</td></tr><tr><td>werden</td><td>zal</td><td>zult / zal</td><td>zal</td><td>zullen</td></tr></table><p>Kein t bei hij. Vorschlag: <b>Zullen we</b> gaan? Zukunft meist mit gaan: Ik <b>ga</b> morgen werken.</p>`,x:[
+{id:"modaal",t:"kunnen, moeten, mogen, willen, zullen",u:`<table><tr><td></td><td>ik</td><td>jij</td><td>hij</td><td>wij</td></tr><tr><td>können</td><td>kan</td><td>kunt / kan</td><td>kan</td><td>kunnen</td></tr><tr><td>müssen</td><td>moet</td><td>moet</td><td>moet</td><td>moeten</td></tr><tr><td>dürfen</td><td>mag</td><td>mag</td><td>mag</td><td>mogen</td></tr><tr><td>wollen</td><td>wil</td><td>wilt / wil</td><td>wil</td><td>willen</td></tr><tr><td>werden</td><td>zal</td><td>zult / zal</td><td>zal</td><td>zullen</td></tr></table><p>Das zweite Verb steht in der Grundform am Satzende: Ik wil vandaag thuis <b>blijven</b>. niet steht davor: Ik kan <b>niet</b> komen.</p><p>Kein t bei hij. Vorschlag: <b>Zullen we</b> gaan? Zukunft meist mit gaan: Ik <b>ga</b> morgen werken.</p>`,x:[
 ["Hij ___ goed vliegen. (kunnen)","kan","kant","kunt","Modalverben haben bei hij kein t."],
 ["Darf ich hier sitzen? ___ ik hier zitten?","Mag","Moet","Kan","dürfen = mogen."],
 ["Ik ___ morgen vroeg opstaan. (müssen)","moet","mag","wil","müssen = moeten."],
@@ -1357,7 +1357,7 @@ const GRAMMATICA = [
 ["___ water (koud)","koud","koude","het water ohne Artikel: kein -e."],
 ["een ___ vlucht (lang)","lange","lang","de vlucht: mit -e."],
 ["een ___ meisje (klein)","klein","kleine","het meisje: kein -e nach een."]]},
-{id:"perfectum",t:"Perfekt und 't kofschip",u:`<p>ge + Stamm + <b>t</b> oder <b>d</b>. Endet der Stamm auf einen Konsonanten aus <b>'t kofschip</b> (t, k, f, s, ch, p), kommt t, sonst d.</p><p>werken: gewerk<b>t</b>. wonen: gewoon<b>d</b>. Es zählt der Laut vor -en: reizen (z) wird gereis<b>d</b>.</p><p>Verben mit be-, ge-, ver-, her-, ont- bekommen kein ge-: betaald, vergeten.</p><p>Bewegung mit Ziel und Veränderung mit <b>zijn</b>: Ik <b>ben</b> naar Rome gevlogen. Auch: ik ben begonnen, gebleven.</p><p>Unregelmäßig: gedaan, gegaan, gekomen, gezien, gelezen, geschreven, gegeten, gehad, geweest, geslapen, genomen, gekocht (gekauft), gebracht, gedacht, geworden, gebleven.</p>`,x:[
+{id:"perfectum",t:"Perfekt und 't kofschip",u:`<p>ge + Stamm + <b>t</b> oder <b>d</b>. Endet der Stamm auf einen Konsonanten aus <b>'t kofschip</b> (t, k, f, s, ch, p), kommt t, sonst d.</p><p>werken: gewerk<b>t</b>. wonen: gewoon<b>d</b>. Es zählt der Laut vor -en: reizen (z) wird gereis<b>d</b>.</p><p>Verben mit be-, ge-, ver-, her-, ont- bekommen kein ge-: betaald, vergeten.</p><p>Bewegung mit Ziel und Veränderung mit <b>zijn</b>: Ik <b>ben</b> naar Rome gevlogen. Auch: ik ben begonnen, gebleven.</p><p>Unregelmäßig: gedaan, gegaan, gekomen, gezien, gelezen, geschreven, gegeten, gedronken, gehad, geweest, geslapen, genomen, gekocht (gekauft), gebracht, gedacht, geworden, gebleven.</p>`,x:[
 ["werken: ik heb ___","gewerkt","gewerkd","gewerken","k steht in 't kofschip."],
 ["wonen: ik heb ___","gewoond","gewoont","gewonen","n steht nicht in 't kofschip."],
 ["betalen: ik heb ___","betaald","gebetaald","betaalt","be- bekommt kein ge-."],
@@ -1382,14 +1382,14 @@ const GRAMMATICA = [
 ["Ik weet niet ___ hij komt. (ob)","of","als","dat","ob = of."],
 ["Ik denk ___ je gelijk hebt.","dat","of","wat","dass = dat."],
 ["Als ik vrij heb, ___ ik fietsen.","ga","ik ga","gaan","Nach dem Nebensatz kommt sofort das Verb."]]},
-{id:"scheidbaar",t:"Trennbare Verben",u:`<p>Wie im Deutschen: opstaan, Ik <b>sta</b> om zes uur <b>op</b>. Betont wird der erste Teil.</p><p>Perfekt: ge in die Mitte: op<b>ge</b>staan, schoon<b>ge</b>maakt.</p><p>Mit te: om vroeg op <b>te</b> staan. Mit Modalverb bleibt es zusammen: Ik moet vroeg opstaan.</p>`,x:[
+{id:"scheidbaar",t:"Trennbare Verben",u:`<p>Wie im Deutschen: opstaan, Ik <b>sta</b> om zes uur <b>op</b>. Betont wird der erste Teil.</p><p>Perfekt: ge in die Mitte: op<b>ge</b>staan, schoon<b>ge</b>maakt, op<b>ge</b>beld, uit<b>ge</b>nodigd.</p><p>Mit te: om vroeg op <b>te</b> staan. Mit Modalverb bleibt es zusammen: Ik moet vroeg opstaan.</p>`,x:[
 ["Ik sta om zes uur ___. (opstaan)","op","aan","uit","Der erste Teil steht am Ende."],
 ["Perfekt von invullen: ik heb het ___","ingevuld","geïnvuld","ingevult","ge in die Mitte, l: also d."],
 ["Ik ___ mijn moeder op. (opbellen)","bel","bellen","belt","Stamm mit einem l: ik bel."],
 ["Welcher Satz stimmt?","Ik moet vroeg opstaan.","Ik moet vroeg staan op.","Ik moet op vroeg staan.","Mit Modalverb zusammen am Ende."],
 ["Perfekt von schoonmaken: ik heb ___","schoongemaakt","geschoonmaakt","schoonmaakt","ge in die Mitte."],
 ["De trein komt om negen uur ___. (aankomen)","aan","op","in","aankomen: aan am Ende."]]},
-{id:"er",t:"Das kleine Wort er",u:`<p><b>1. es gibt / da:</b> <b>Er</b> is een probleem. <b>Er</b> staan twee vliegtuigen.</p><p><b>2. dort (unbetont):</b> Ik woon <b>er</b> al lang.</p><p><b>3. davon, bei Mengen:</b> Hoeveel koffers heb je? Ik heb <b>er</b> twee.</p><p><b>4. darauf, damit:</b> Ik wacht <b>erop</b>. Ik heb <b>er</b> zin <b>in</b>.</p><p>„Es gibt“ heißt also nie „het geeft“. Bei Wetter, Uhrzeit und Zustand bleibt es dagegen <b>het</b>: Het regent. Het is laat.</p>`,x:[
+{id:"er",t:"Das kleine Wort er",u:`<p><b>1. es gibt / da:</b> <b>Er</b> is een probleem. <b>Er</b> staan twee vliegtuigen. Oft mit liggen, staan oder zitten, wo Deutsch „es ist“ sagt: <b>Er</b> ligt een boek op tafel.</p><p><b>2. dort (unbetont):</b> Ik woon <b>er</b> al lang.</p><p><b>3. davon, bei Mengen:</b> Hoeveel koffers heb je? Ik heb <b>er</b> twee.</p><p><b>4. darauf, damit:</b> Ik wacht <b>erop</b>. Ik heb <b>er</b> zin <b>in</b>. Genauso erin (darin), erover (darüber), ermee (damit), ervan (davon).</p><p>„Es gibt“ heißt also nie „het geeft“. Bei Wetter, Uhrzeit und Zustand bleibt es dagegen <b>het</b>: Het regent. Het is laat.</p>`,x:[
 ["___ is een vertraging.","Er","Het","Daar het","es gibt = er is."],
 ["Hoeveel kinderen heb je? Ik heb ___ twee.","er","ze","het","Menge ohne Nomen: er."],
 ["Es gibt viele Fahrräder: Er ___ veel fietsen.","zijn","is","geeft","Mehrzahl: er zijn."],
@@ -1403,7 +1403,7 @@ const GRAMMATICA = [
 ["goed, ___, best","beter","Wie im Deutschen: besser."],
 ["Ich trinke lieber Tee: Ik drink ___ thee.","liever","grager","beter","graag, liever, liefst."],
 ["weinig, ___, minst","minder","weniger","weiniger","weinig, minder, minst."]]},
-{id:"voorzetsels",t:"Präpositionen, Uhrzeit und om ... te",u:`<p><b>naar</b> = nach, zu (Richtung): Ik ga naar huis, naar de dokter. <b>bij</b> = bei. <b>in, op, onder, naast</b> (neben), <b>achter</b> (hinter), <b>voor</b> (vor, für), <b>tussen</b>, <b>sinds</b> (seit), <b>van</b> (von).</p><p>Zeit: <b>om</b> acht uur, <b>op</b> maandag, <b>in</b> april, <b>over</b> een week (in einer Woche), een week <b>geleden</b> (vor einer Woche).</p><p>Uhrzeit rund um halb: 14:20 = <b>tien voor half drie</b>, 14:40 = <b>tien over half drie</b>.</p><p>um zu = <b>om ... te</b>: Ik leer <b>om</b> beter <b>te</b> praten.</p>`,x:[
+{id:"voorzetsels",t:"Präpositionen, Uhrzeit und om ... te",u:`<p><b>naar</b> = nach, zu (Richtung): Ik ga naar huis, naar de dokter. <b>bij</b> = bei. <b>in, op, onder, naast</b> (neben), <b>achter</b> (hinter), <b>voor</b> (vor, für), <b>tussen</b> (zwischen), <b>boven</b> (über), <b>aan</b> (an), <b>met</b> (mit), <b>na</b> (nach, zeitlich), <b>tot</b> (bis), <b>sinds</b> (seit), <b>van</b> (von).</p><p>Zeit: <b>om</b> acht uur, <b>op</b> maandag, <b>in</b> april, <b>over</b> een week (in einer Woche), een week <b>geleden</b> (vor einer Woche).</p><p>Uhrzeit rund um halb: 14:20 = <b>tien voor half drie</b>, 14:40 = <b>tien over half drie</b>.</p><p>um zu = <b>om ... te</b>: Ik leer <b>om</b> beter <b>te</b> praten.</p>`,x:[
 ["Ik ga ___ de dokter.","naar","tot","bij","Richtung = naar."],
 ["___ maandag begin ik.","Op","Om","In","Wochentage mit op."],
 ["De vlucht vertrekt ___ acht uur.","om","op","in","Uhrzeit mit om."],
@@ -1422,32 +1422,32 @@ m:"Lang und offen: ein Vokal. Lang und geschlossen: zwei Vokale. Kurz: doppelter
 x:[["boom (Baum) + en, das o bleibt lang","bomen","boomen","bommen","Silben bo-men: ein o genügt."],["bom (Bombe) + en, das o bleibt kurz","bommen","bomen","boomen","Doppeltes m hält das o kurz."],["kat (Katze) + en, das a bleibt kurz","katten","katen","kaaten","Doppeltes t hält das a kurz."],["straat (Straße) + en, das a bleibt lang","straten","straaten","stratten","Silben stra-ten: ein a genügt."],["pen (Stift) + en, das e bleibt kurz","pennen","penen","peenen","Doppeltes n hält das e kurz."],["Ein langes a zwischen sl und p: schlafen heißt slapen. Und ohne -en?","slaap","slap","slaapp","Eine Silbe, die auf p endet: aa."],["nemen (nehmen) ohne -en, das e bleibt lang","neem","nem","nemm","Eine Silbe, die auf m endet: ee."],["wonen (wohnen) ohne -en, das o bleibt lang","woon","won","wonn","Eine Silbe, die auf n endet: oo."],["lezen (lesen) ohne -en","lees","leez","les","Langes e wird ee, z wird am Ende zu s."],["leven (leben) ohne -en","leef","leev","lef","Langes e wird ee, v wird am Ende zu f."],["schrijven (schreiben) ohne -en","schrijf","schrijv","schrijff","v wird am Ende zu f."],["stoppen (aufhören) ohne -en, das o bleibt kurz","stop","stopp","stoop","Am Wortende steht nie ein doppelter Konsonant."],["Wie klingt „eu“ in „deur“?","ö","oi","eu wie in heute","eu klingt wie ö."],["Wie klingt „u“ in „nu“?","ü","u","ö","Die Silbe endet auf u, es klingt wie ü."],["Wie klingt „sch“ in „school“?","s und raues ch","sch wie in Schule","sk","Immer s + ch getrennt sprechen."],["Wie klingt „g“ in „goed“?","raues ch wie in Bach","g wie in gut","k","g und ch klingen rau."],["In welchem Wort hörst du ein deutsches u?","goed","nu","deur","Nur oe klingt wie u."],["Welche Schreibweisen klingen gleich?","ij und ei","ij und ie","ui und ei","ij und ei haben denselben Laut."]]},
 dehet:{v:"Das Deutsche hat drei Artikel, das Niederländische zwei. der und die fallen zu de zusammen, das wird zu het. Darum rätst du mit dem deutschen Artikel oft richtig. Die Ausnahmen musst du lernen: de fiets (das Fahrrad), de auto (das Auto), het station (der Bahnhof). Ein ist immer een, egal bei welchem Wort.",
 b:[["de tafel, deze tafel, die tafel","der Tisch, dieser Tisch, der Tisch dort"],["het boek, dit boek, dat boek","das Buch, dieses Buch, das Buch dort"],["het huis, de huizen","das Haus, die Häuser"],["het meisje, het biertje","das Mädchen, das Bierchen"]],
-m:"dit und dat enden auf t, wie het. Also: het-Wort, t am Ende.",
-x:[["___ station","het","de","Ausnahme: der Bahnhof, aber het station."],["___ auto","de","het","Ausnahme: das Auto, aber de auto."],["___ jaar","het","de","Wie im Deutschen: das Jahr."],["___ boeken (die Bücher, mehrere)","de","het","Mehrzahl ist immer de."],["___ biertje (das Bierchen)","het","de","Verkleinerung: het."],["___ kantoor","het","de","Wie im Deutschen: das Büro."],["___ hotel","het","de","Wie im Deutschen: das Hotel."],["___ probleem","het","de","Wie im Deutschen: das Problem."],["___ strand","het","de","Ausnahme: der Strand, aber het strand."],["___ kamer","de","het","Ausnahme: das Zimmer, aber de kamer."],["dieses Buch: ___ boek","dit","deze","die","het boek: dit."],["dieser Tisch: ___ tafel","deze","dit","dat","de tafel: deze."],["jener Mann dort: ___ man","die","dat","dit","de man: die."],["diese Häuser: ___ huizen","deze","dit","dat","Mehrzahl: deze."],["jenes Hotel dort: ___ hotel","dat","die","deze","het hotel: dat."],["ein Haus: ___ huis","een","het","de","een gilt für alle Wörter."],["___ lerares","de","het","Personen und Berufe sind fast immer de."],["___ kindje (das Kindchen)","het","de","Verkleinerung: het."]]},
+m:"dit und dat enden auf t, wie het. Also: het-Wort, t am Ende. Und das kurze ons gehört zu het.",
+x:[["unser Haus: ___ huis","ons","onze","het huis, also ons."],["unser Garten: ___ tuin","onze","ons","de tuin, also onze."],["unsere Tochter: ___ dochter","onze","ons","de dochter: onze."],["unser Buch: ___ boek","ons","onze","het boek: ons."],["unsere Bücher (mehrere): ___ boeken","onze","ons","Mehrzahl ist de: onze."],["___ station","het","de","Ausnahme: der Bahnhof, aber het station."],["___ auto","de","het","Ausnahme: das Auto, aber de auto."],["___ jaar","het","de","Wie im Deutschen: das Jahr."],["___ boeken (die Bücher, mehrere)","de","het","Mehrzahl ist immer de."],["___ biertje (das Bierchen)","het","de","Verkleinerung: het."],["___ kantoor","het","de","Wie im Deutschen: das Büro."],["___ hotel","het","de","Wie im Deutschen: das Hotel."],["___ probleem","het","de","Wie im Deutschen: das Problem."],["___ strand","het","de","Ausnahme: der Strand, aber het strand."],["___ kamer","de","het","Ausnahme: das Zimmer, aber de kamer."],["dieses Buch: ___ boek","dit","deze","die","het boek: dit."],["dieser Tisch: ___ tafel","deze","dit","dat","de tafel: deze."],["jener Mann dort: ___ man","die","dat","dit","de man: die."],["diese Häuser: ___ huizen","deze","dit","dat","Mehrzahl: deze."],["jenes Hotel dort: ___ hotel","dat","die","deze","het hotel: dat."],["ein Haus: ___ huis","een","het","de","een gilt für alle Wörter."],["___ lerares","de","het","Personen und Berufe sind fast immer de."],["___ kindje (das Kindchen)","het","de","Verkleinerung: het."]]},
 zijn:{v:"zijn und hebben laufen fast wie sein und haben. Anders ist: Ich, du und Sie teilen sich ben/bent, und in der Mehrzahl gibt es nur eine Form (wij zijn, jullie zijn, zij zijn). Achtung bei zij: Es heißt sie (eine Frau) und sie (mehrere). Das Verb verrät, was gemeint ist. je, ze und we sind die unbetonten Formen von jij, zij und wij.",
-b:[["Zij is ziek. Zij zijn ziek.","Sie ist krank. Sie sind krank."],["Heb je een broer?","Hast du einen Bruder?"],["ons kind, onze kinderen","unser Kind, unsere Kinder"],["Dat is haar jas.","Das ist ihre Jacke."]],
-m:"ons bei het, onze bei de. Und: Steht jij hinter dem Verb, verschwindet das t.",
-x:[["Jij ___ te laat. (zijn)","bent","ben","is","jij bent."],["Zij (Mehrzahl) ___ thuis. (zijn)","zijn","is","bent","Mehrzahl: zijn."],["Mijn zus ___ ziek. (zijn)","is","mijn zus = zij, Einzahl."],["___ jij moe? (zijn)","Ben","Bent","Is","Verb vor jij: kein t."],["U ___ gelijk. (hebben)","heeft","heb","hebben","u hebt oder u heeft."],["Ik ___ honger. (hebben)","heb","ik heb."],["Het huis ___ een tuin. (hebben)","heeft","het huis = het, also heeft."],["Jullie ___ aardig. (zijn)","zijn","jullie zijn."],["unsere Tochter: ___ dochter","onze","ons","de dochter: onze."],["unser Buch: ___ boek","ons","onze","het boek: ons."],["unsere Bücher: ___ boeken","onze","ons","Mehrzahl ist de: onze."],["ihr Bruder (von Anna): ___ broer","haar","zijn","hun","Bei einer Frau: haar."],["sein Bruder: ___ broer","zijn","haar","hun","sein = zijn."],["ihr Haus (von Tom und Eva): ___ huis","hun","haar","zijn","Mehrere Besitzer: hun."],["Ihr Name (förmlich): ___ naam","uw","jouw","u","Förmlich: uw mit w."],["dein Fahrrad: ___ fiets","jouw","jou","uw","Besitz: jouw mit w."],["Was ist die unbetonte Form von zij?","ze","zijn","je","zij wird zu ze."],["Waar ___ mijn sleutels? (meine Schlüssel, zijn)","zijn","is","bent","sleutels ist Mehrzahl."]]},
+b:[["Zij is ziek. Zij zijn ziek.","Sie ist krank. Sie sind krank."],["Heb je een broer?","Hast du einen Bruder?"],["mijn broer, jouw zus","mein Bruder, deine Schwester"],["Dat is haar jas.","Das ist ihre Jacke."]],
+m:"Steht jij hinter dem Verb, verschwindet das t.",
+x:[["Jij ___ te laat. (zijn)","bent","ben","is","jij bent."],["Zij (Mehrzahl) ___ thuis. (zijn)","zijn","is","bent","Mehrzahl: zijn."],["Mijn zus ___ ziek. (zijn)","is","mijn zus = zij, Einzahl."],["___ jij moe? (zijn)","Ben","Bent","Is","Verb vor jij: kein t."],["U ___ gelijk. (hebben)","heeft","heb","hebben","u hebt oder u heeft."],["Ik ___ honger. (hebben)","heb","ik heb."],["Het huis ___ een tuin. (hebben)","heeft","het huis = het, also heeft."],["Jullie ___ aardig. (zijn)","zijn","jullie zijn."],["ihr Bruder (von Anna): ___ broer","haar","zijn","hun","Bei einer Frau: haar."],["sein Bruder: ___ broer","zijn","haar","hun","sein = zijn."],["ihr Haus (von Tom und Eva): ___ huis","hun","haar","zijn","Mehrere Besitzer: hun."],["Ihr Name (förmlich): ___ naam","uw","jouw","u","Förmlich: uw mit w."],["dein Fahrrad: ___ fiets","jouw","jou","uw","Besitz: jouw mit w."],["Was ist die unbetonte Form von zij?","ze","zijn","je","zij wird zu ze."],["Waar ___ mijn sleutels? (meine Schlüssel, zijn)","zijn","is","bent","sleutels ist Mehrzahl."]]},
 praesens:{v:"Es gibt weniger Endungen als im Deutschen: keine Endung bei ich, t bei du, er, sie, Sie, und en bei allen in der Mehrzahl. Auch jullie bekommt en: jullie werken (ihr arbeitet). Einen Vokalwechsel wie ich fahre, du fährst gibt es nicht: ik rijd, jij rijdt. Endet der Stamm schon auf t, kommt kein zweites dazu: hij zit. Endet er auf d, schreibst du dt: hij wordt.",
 b:[["Ik neem de trein, hij neemt de bus.","Ich nehme den Zug, er nimmt den Bus."],["Jullie spreken goed Nederlands.","Ihr sprecht gut Niederländisch."],["Hij zit in de tuin.","Er sitzt im Garten."],["Vind je dat leuk?","Findest du das schön?"]],
 m:"ich: nackt. du, er, sie, Sie: plus t. Mehrzahl: ganze Form.",
 x:[["Hij ___ de bus. (nemen)","neemt","neem + t."],["Jullie ___ hard. (werken)","werken","werkt","werk","jullie bekommt en, nicht t."],["Jij ___ veel. (praten)","praat","Der Stamm endet schon auf t."],["Hij ___ in de tuin. (zitten)","zit","Stamm auf t: kein zweites t."],["Het ___ koud. (worden)","wordt","word","wort","word + t = wordt."],["Ik ___ een brief. (schrijven)","schrijf","v wird am Ende zu f."],["Zij (Einzahl) ___ een brief. (schrijven)","schrijft","schrijf + t."],["___ je dat leuk? (vinden)","Vind","Vindt","Vinden","Vor je kein t, das d bleibt."],["Wat ___ hij? (zeggen)","zegt","zeg","zeggt","Stamm zeg + t."],["Ik ___ de deur. (sluiten)","sluit","Stamm sluit."],["De trein ___ om negen uur. (vertrekken)","vertrekt","Stamm vertrek + t."],["Wij ___ naar muziek. (luisteren)","luisteren","luistert","luister","wij + Grundform."],["Zij (Mehrzahl) ___ in Utrecht. (wonen)","wonen","woont","woon","Mehrzahl: Grundform."],["Hij ___ morgen. (komen)","komt","ik kom, hij komt."],["Wat ___ jij in het weekend? (doen)","doe","doet","doen","Vor jij kein t."],["U ___ goed Nederlands. (spreken)","spreekt","u + t."],["Mijn ouders ___ in Köln. (leven)","leven","leeft","leef","Mehrzahl: Grundform."],["Ik ___ elke dag een uur. (lezen)","lees","z wird am Ende zu s."]]},
-volgorde:{v:"Gute Nachricht: Der Hauptsatz funktioniert wie im Deutschen. Verb auf Platz 2, zweites Verb ans Ende, Subjekt rückt hinter das Verb, wenn etwas anderes vorn steht. Auch die Reihenfolge Zeit vor Ort ist gleich. In den Übungen kommen ein paar Verben wie wollen (willen), müssen (moeten) und dürfen (mogen) vor. Du musst sie hier nur an die richtige Stelle setzen, die Formen lernst du später.",
-b:[["Vandaag werk ik thuis.","Heute arbeite ich zu Hause."],["Ik wil vandaag thuis blijven.","Ich will heute zu Hause bleiben."],["Kom je morgen ook?","Kommst du morgen auch?"],["Waarom leer je Nederlands?","Warum lernst du Niederländisch?"]],
+volgorde:{v:"Gute Nachricht: Der Hauptsatz funktioniert wie im Deutschen. Verb auf Platz 2, Subjekt rückt hinter das Verb, wenn etwas anderes vorn steht. Auch die Reihenfolge Zeit vor Ort ist gleich.",
+b:[["Vandaag werk ik thuis.","Heute arbeite ich zu Hause."],["Morgen gaan we naar Leiden.","Morgen fahren wir nach Leiden."],["Kom je morgen ook?","Kommst du morgen auch?"],["Waarom leer je Nederlands?","Warum lernst du Niederländisch?"]],
 m:"Bau den Satz zuerst auf Deutsch. Im Hauptsatz stimmt die Reihenfolge fast immer.",
-x:[["Welcher Satz stimmt?","Vandaag werk ik thuis.","Vandaag ik werk thuis.","Ik vandaag werk thuis.","Verb auf Platz 2."],["Welcher Satz stimmt? (morgen, Fahrrad)","Ik ga morgen met de fiets naar het werk.","Ik ga naar het werk morgen met de fiets.","Morgen ik ga met de fiets naar het werk.","Zeit, Art, Ort."],["Welche Frage stimmt? (morgen)","Kom je morgen ook?","Je kom morgen ook?","Morgen je komt ook?","Bei Ja-Nein-Fragen steht das Verb vorn."],["Welche Frage stimmt? (warum)","Waarom leer je Nederlands?","Waarom je leert Nederlands?","Waarom Nederlands je leert?","Fragewort, Verb, Subjekt."],["Volgende week ___ wij naar Parijs. (vliegen)","vliegen","Mehrzahl, Verb auf Platz 2."],["In het weekend ___ hij altijd. (koken)","kookt","Das Verb folgt direkt auf die Zeitangabe."],["Welcher Satz stimmt? (Wir müssen jetzt gehen.)","Wij moeten nu gaan.","Wij moeten gaan nu.","Wij nu moeten gaan.","Zweites Verb ans Ende."],["Welcher Satz stimmt? (Sie will ein Haus kaufen.)","Zij wil een huis kopen.","Zij wil kopen een huis.","Zij een huis wil kopen.","kopen steht am Ende."],["Welcher Satz stimmt? (Hier darfst du nicht rauchen.)","Hier mag je niet roken.","Hier je mag niet roken.","Je hier mag niet roken.","hier ist Platz 1, dann das Verb."],["Welche Frage stimmt? (wann)","Hoe laat begint de film?","Hoe laat de film begint?","De film hoe laat begint?","Nach hoe laat kommt das Verb."],["Welcher Satz stimmt? (abends)","'s Avonds kijken we tv.","'s Avonds we kijken tv.","We 's avonds kijken tv.","Verb auf Platz 2."],["Welcher Satz stimmt? (dann)","Dan eten we samen.","Dan we eten samen.","Dan samen we eten.","dan ist Platz 1."],["Welche Frage stimmt? (Können Sie mir helfen?)","Kunt u mij helpen?","U kunt mij helpen niet?","Kunt helpen u mij?","Modalverb vorn, zweites Verb am Ende."],["Misschien ___ ik morgen. (komen)","kom","komt","ik kom","Verb direkt nach misschien, ohne zweites ik."],["Welcher Satz stimmt? (nach der Arbeit)","Na het werk doe ik boodschappen.","Na het werk ik doe boodschappen.","Ik na het werk doe boodschappen.","na het werk ist Platz 1."],["Welcher Satz stimmt? (seit Mai)","Sinds mei woon ik in Haarlem.","Sinds mei ik woon in Haarlem.","Ik sinds mei woon in Haarlem.","Verb auf Platz 2."]]},
+x:[["Welcher Satz stimmt?","Vandaag werk ik thuis.","Vandaag ik werk thuis.","Ik vandaag werk thuis.","Verb auf Platz 2."],["Welcher Satz stimmt? (morgen, Fahrrad)","Ik ga morgen met de fiets naar het werk.","Ik ga naar het werk morgen met de fiets.","Morgen ik ga met de fiets naar het werk.","Zeit, Art, Ort."],["Welche Frage stimmt? (morgen)","Kom je morgen ook?","Je kom morgen ook?","Morgen je komt ook?","Bei Ja-Nein-Fragen steht das Verb vorn."],["Welche Frage stimmt? (warum)","Waarom leer je Nederlands?","Waarom je leert Nederlands?","Waarom Nederlands je leert?","Fragewort, Verb, Subjekt."],["Volgende week ___ wij naar Parijs. (vliegen)","vliegen","Mehrzahl, Verb auf Platz 2."],["In het weekend ___ hij altijd. (koken)","kookt","Das Verb folgt direkt auf die Zeitangabe."],["Welche Frage stimmt? (wann)","Hoe laat begint de film?","Hoe laat de film begint?","De film hoe laat begint?","Nach hoe laat kommt das Verb."],["Welcher Satz stimmt? (abends)","'s Avonds kijken we tv.","'s Avonds we kijken tv.","We 's avonds kijken tv.","Verb auf Platz 2."],["Welcher Satz stimmt? (dann)","Dan eten we samen.","Dan we eten samen.","Dan samen we eten.","dan ist Platz 1."],["Misschien ___ ik morgen. (komen)","kom","komt","ik kom","Verb direkt nach misschien, ohne zweites ik."],["Welcher Satz stimmt? (nach der Arbeit)","Na het werk doe ik boodschappen.","Na het werk ik doe boodschappen.","Ik na het werk doe boodschappen.","na het werk ist Platz 1."],["Welcher Satz stimmt? (seit Mai)","Sinds mei woon ik in Haarlem.","Sinds mei ik woon in Haarlem.","Ik sinds mei woon in Haarlem.","Verb auf Platz 2."]]},
 negatie:{v:"geen entspricht genau kein, aber ohne Endungen: geen man, geen vrouw, geen kinderen. niet entspricht nicht. Sagst du im Deutschen kein, sagst du geen. Sagst du nicht, sagst du niet. Das stimmt fast immer. noch nicht ist nog niet, noch kein ist nog geen, nicht mehr ist niet meer, kein ... mehr ist geen ... meer.",
 b:[["Ik heb geen auto meer.","Ich habe kein Auto mehr."],["We zijn nog niet klaar.","Wir sind noch nicht fertig."],["Ik drink geen koffie.","Ich trinke keinen Kaffee."],["Ik drink de koffie niet.","Ich trinke den Kaffee nicht."]],
 m:"kein = geen, nicht = niet. Übersetze im Kopf.",
-x:[["Ik drink ___ koffie.","geen","niet","keinen Kaffee: geen."],["Ik drink de koffie ___.","niet","geen","Mit de davor: niet."],["Hij heeft ___ kinderen.","geen","niet","keine Kinder: geen."],["Wij gaan ___ naar het feest.","niet","geen","Vor naar: niet."],["Dit is ___ goed idee.","geen","niet","keine gute Idee: geen."],["Dit idee is ___ goed.","niet","geen","nicht gut: niet."],["Ik spreek ___ Frans.","geen","niet","kein Französisch: geen."],["Zij komt vandaag ___.","niet","geen","kommt nicht: niet."],["Er is ___ melk meer.","geen","niet","keine Milch mehr: geen ... meer."],["Ik werk daar ___ meer.","niet","geen","nicht mehr: niet meer."],["Ik ben ___ moe.","niet","geen","nicht müde: niet."],["Heb je ___ paraplu?","geen","niet","keinen Regenschirm: geen."],["noch nicht: Ik weet het ___","nog niet","niet nog","nog geen","noch nicht = nog niet."],["noch kein: Ik heb ___ huis.","nog geen","nog niet","geen nog","noch kein = nog geen."],["Welcher Satz stimmt? (Auto kaufen)","Ik koop de auto niet.","Ik koop niet de auto.","Ik niet koop de auto.","niet steht hinter dem bestimmten Objekt."],["Welcher Satz stimmt? (Ich will nicht warten.)","Ik wil niet wachten.","Ik wil wachten niet.","Ik niet wil wachten.","niet steht vor dem zweiten Verb."],["Er zijn vandaag ___ vluchten.","geen","niet","keine Flüge: geen."],["Mijn broer woont ___ meer thuis.","niet","geen","nicht mehr: niet meer."]]},
+x:[["Ik drink ___ koffie.","geen","niet","keinen Kaffee: geen."],["Ik drink de koffie ___.","niet","geen","Mit de davor: niet."],["Hij heeft ___ kinderen.","geen","niet","keine Kinder: geen."],["Wij gaan ___ naar het feest.","niet","geen","Vor naar: niet."],["Dit is ___ goed idee.","geen","niet","keine gute Idee: geen."],["Dit idee is ___ goed.","niet","geen","nicht gut: niet."],["Ik spreek ___ Frans.","geen","niet","kein Französisch: geen."],["Zij komt vandaag ___.","niet","geen","kommt nicht: niet."],["Er is ___ melk meer.","geen","niet","keine Milch mehr: geen ... meer."],["Ik werk daar ___ meer.","niet","geen","nicht mehr: niet meer."],["Ik ben ___ moe.","niet","geen","nicht müde: niet."],["Heb je ___ paraplu?","geen","niet","keinen Regenschirm: geen."],["noch nicht: Ik weet het ___","nog niet","niet nog","nog geen","noch nicht = nog niet."],["noch kein: Ik heb ___ huis.","nog geen","nog niet","geen nog","noch kein = nog geen."],["Welcher Satz stimmt? (Auto kaufen)","Ik koop de auto niet.","Ik koop niet de auto.","Ik niet koop de auto.","niet steht hinter dem bestimmten Objekt."],["Er zijn vandaag ___ vluchten.","geen","niet","keine Flüge: geen."],["Mijn broer woont ___ meer thuis.","niet","geen","nicht mehr: niet meer."]]},
 meervoud:{v:"Vergiss die vielen deutschen Mehrzahlformen: Umlaute gibt es nicht, und es bleiben im Grunde -en und -s. Die meisten Wörter bekommen -en. Wörter mit unbetonter Endung (-er, -el, -en, -je) bekommen -s. Bei -en gelten die Schreibregeln aus Thema 1: maan, manen und man, mannen. Verkleinerungen sind viel häufiger als im Deutschen und klingen einfach freundlich: een kopje koffie, een biertje.",
 b:[["de trein, de treinen","der Zug, die Züge"],["de sleutel, de sleutels","der Schlüssel, die Schlüssel"],["de baby, de baby's","das Baby, die Babys"],["het brood, het broodje","das Brot, das Brötchen"]],
 m:"Betonte letzte Silbe: -en. Unbetonte letzte Silbe: -s. Nach a, i, o, u, y: 's.",
-x:[["Mehrzahl von de trein: de ___","treinen","Normalfall: -en."],["Mehrzahl von de sleutel: de ___","sleutels","Unbetontes -el: -s."],["Mehrzahl von de winkel: de ___","winkels","Unbetontes -el: -s."],["Mehrzahl von het meisje: de ___","meisjes","Nach -je immer -s."],["Mehrzahl von de auto","auto's","autos","autoën","Nach o kommt 's."],["Mehrzahl von de baby","baby's","babys","babies","Nach y kommt 's."],["Mehrzahl von de broer: de ___","broers","Einige Personenwörter haben -s."],["Mehrzahl von de vrouw: de ___","vrouwen","Normalfall: -en."],["Mehrzahl von de fiets: de ___","fietsen","Normalfall: -en."],["Mehrzahl von de tas","tassen","tasen","tassens","Kurzes a braucht ss."],["Mehrzahl von de brug","bruggen","brugen","brugs","Kurzer Vokal: gg."],["Mehrzahl von het ei: de ___","eieren","Unregelmäßig: -eren."],["Mehrzahl von de week","weken","weeken","wekken","Silben: we-ken."],["Mehrzahl von het schip","schepen","schippen","schipen","Unregelmäßig: schip, schepen."],["Mehrzahl von de computer: de ___","computers","Unbetontes -er: -s."],["kleiner Baum: het ___","boompje","boomje","boomtje","Nach langem Vokal + m kommt -pje."],["kleines Haus: het ___","huisje","huistje","huispje","Nach s einfach -je."],["kleine Blume: het ___","bloempje","bloemje","bloemtje","Nach oe + m kommt -pje."]]},
-modaal:{v:"Diese Verben kennst du alle, nur die Bedeutung verschiebt sich: mogen heißt dürfen, nicht mögen. kunnen ist können, moeten ist müssen, willen ist wollen. Wie im Deutschen (er kann, er will) hat die er-Form kein t. zullen benutzt du für Vorschläge und Versprechen: Zullen we gaan? Ik zal je bellen. moeten mit niet heißt oft soll nicht. nicht brauchen ist hoeven niet te: Je hoeft niet te komen.",
+x:[["Das ist mein Bruder: Dat ___ mijn broer.","is","zijn","bent","Eine Person: dat is."],["Das sind meine Brüder: Dat ___ mijn broers.","zijn","is","bent","Mehrere: dat zijn."],["Dies sind meine Kinder: ___ zijn mijn kinderen.","Dit","Deze","Die","Zum Vorstellen immer dit oder dat, auch bei mehreren."],["Mehrzahl von de trein: de ___","treinen","Normalfall: -en."],["Mehrzahl von de sleutel: de ___","sleutels","Unbetontes -el: -s."],["Mehrzahl von de winkel: de ___","winkels","Unbetontes -el: -s."],["Mehrzahl von het meisje: de ___","meisjes","Nach -je immer -s."],["Mehrzahl von de auto","auto's","autos","autoën","Nach o kommt 's."],["Mehrzahl von de baby","baby's","babys","babies","Nach y kommt 's."],["Mehrzahl von de broer: de ___","broers","Einige Personenwörter haben -s."],["Mehrzahl von de vrouw: de ___","vrouwen","Normalfall: -en."],["Mehrzahl von de fiets: de ___","fietsen","Normalfall: -en."],["Mehrzahl von de tas","tassen","tasen","tassens","Kurzes a braucht ss."],["Mehrzahl von de brug","bruggen","brugen","brugs","Kurzer Vokal: gg."],["Mehrzahl von het ei: de ___","eieren","Unregelmäßig: -eren."],["Mehrzahl von de week","weken","weeken","wekken","Silben: we-ken."],["Mehrzahl von het schip","schepen","schippen","schipen","Unregelmäßig: schip, schepen."],["Mehrzahl von de computer: de ___","computers","Unbetontes -er: -s."],["kleiner Baum: het ___","boompje","boomje","boomtje","Nach langem Vokal + m kommt -pje."],["kleines Haus: het ___","huisje","huistje","huispje","Nach s einfach -je."],["kleine Blume: het ___","bloempje","bloemje","bloemtje","Nach oe + m kommt -pje."]]},
+modaal:{v:"Diese Verben kennst du alle, nur die Bedeutung verschiebt sich: mogen heißt dürfen, nicht mögen. Ich mag Käse heißt Ik vind kaas lekker. kunnen ist können, moeten ist müssen, willen ist wollen. Wie im Deutschen (er kann, er will) hat die er-Form kein t. zullen benutzt du für Vorschläge und Versprechen: Zullen we gaan? Ik zal je bellen. moeten mit niet heißt oft soll nicht. nicht brauchen ist hoeven niet te: Je hoeft niet te komen.",
 b:[["Mag ik binnenkomen?","Darf ich hereinkommen?"],["Kun je me helpen?","Kannst du mir helfen?"],["Ik zal het morgen doen.","Ich werde es morgen machen."],["Je hoeft niet te betalen.","Du brauchst nicht zu bezahlen."]],
 m:"Bei Modalverben hat hij nie ein t: hij kan, mag, wil, zal. (moet hat es schon im Stamm.)",
-x:[["Hij ___ hier niet roken. (dürfen)","mag","mogt","moet","mogen, hij mag."],["___ je me helpen? (kunnen)","Kun","Kunt","Kunnen","Vor je kein t."],["Wij ___ morgen werken. (müssen)","moeten","Mehrzahl: Grundform."],["Zij ___ niet zwemmen. (sie, Einzahl, kunnen)","kan","kunt","kunnen","zij kan, ohne t."],["Ik ___ je morgen bellen. (Versprechen)","zal","zult","wil","ik zal = ich werde."],["Jullie ___ hier parkeren. (dürfen)","mogen","mag","moeten","Mehrzahl: mogen."],["Mijn zoon ___ piloot worden. (will)","wil","wilt","will","Kein t bei hij."],["Ich mag Käse: Ik ___ kaas lekker.","vind","mag","wil","mögen beim Essen: lekker vinden."],["Du brauchst nicht zu kommen: Je ___ niet te komen.","hoeft","moet","mag","nicht brauchen = niet hoeven te."],["___ we samen gaan? (Vorschlag)","Zullen","Willen","Worden","Vorschlag: Zullen we."],["Wij ___ geen vlees eten. (willen)","willen","Mehrzahl: Grundform."],["Welcher Satz stimmt? (können)","Ik kan goed koken.","Ik kan koken goed.","Ik kunt goed koken.","Zweites Verb am Ende."],["Welcher Satz stimmt? (müssen)","Hij moet vandaag werken.","Hij moett vandaag werken.","Hij moet werken vandaag te.","Kein te nach moeten."],["Ich will nach Hause: Ik ___ naar huis.","wil","will","zal","Nur ein l am Ende."],["Dürfen wir hier sitzen? ___ we hier zitten?","Mogen","Moeten","Mag","Mehrzahl von mag: mogen."]]},
+x:[["Welcher Satz stimmt? (Ich will einen Kaffee bestellen.)","Ik wil een koffie bestellen.","Ik wil bestellen een koffie.","Ik bestellen wil een koffie.","Das zweite Verb steht am Ende."],["Welcher Satz stimmt? (Wir müssen jetzt gehen.)","Wij moeten nu gaan.","Wij moeten gaan nu.","Wij nu moeten gaan.","Zweites Verb ans Ende."],["Welcher Satz stimmt? (Sie will ein Haus kaufen.)","Zij wil een huis kopen.","Zij wil kopen een huis.","Zij een huis wil kopen.","kopen steht am Ende."],["Welcher Satz stimmt? (Hier darfst du nicht rauchen.)","Hier mag je niet roken.","Hier je mag niet roken.","Je hier mag niet roken.","hier ist Platz 1, dann das Verb."],["Welcher Satz stimmt? (Ich kann morgen nicht kommen.)","Ik kan morgen niet komen.","Ik kan niet morgen komen niet.","Ik kan morgen komen niet.","niet steht vor dem letzten Verb."],["Welcher Satz stimmt? (Ich will nicht warten.)","Ik wil niet wachten.","Ik wil wachten niet.","Ik niet wil wachten.","niet steht vor dem zweiten Verb."],["Welche Frage stimmt? (Können Sie mir helfen?)","Kunt u mij helpen?","U kunt mij helpen niet?","Kunt helpen u mij?","Modalverb vorn, zweites Verb am Ende."],["Hij ___ hier niet roken. (dürfen)","mag","mogt","moet","mogen, hij mag."],["___ je me helpen? (kunnen)","Kun","Kunt","Kunnen","Vor je kein t."],["Wij ___ morgen werken. (müssen)","moeten","Mehrzahl: Grundform."],["Zij ___ niet zwemmen. (sie, Einzahl, kunnen)","kan","kunt","kunnen","zij kan, ohne t."],["Ik ___ je morgen bellen. (Versprechen)","zal","zult","wil","ik zal = ich werde."],["Jullie ___ hier parkeren. (dürfen)","mogen","mag","moeten","Mehrzahl: mogen."],["Mijn zoon ___ piloot worden. (will)","wil","wilt","will","Kein t bei hij."],["Ich mag Käse: Ik ___ kaas lekker.","vind","mag","wil","mögen beim Essen: lekker vinden."],["Du brauchst nicht zu kommen: Je ___ niet te komen.","hoeft","moet","mag","nicht brauchen = niet hoeven te."],["___ we samen gaan? (Vorschlag)","Zullen","Willen","Worden","Vorschlag: Zullen we."],["Wij ___ geen vlees eten. (willen)","willen","Mehrzahl: Grundform."],["Welcher Satz stimmt? (können)","Ik kan goed koken.","Ik kan koken goed.","Ik kunt goed koken.","Zweites Verb am Ende."],["Welcher Satz stimmt? (müssen)","Hij moet vandaag werken.","Hij moett vandaag werken.","Hij moet werken vandaag te.","Kein te nach moeten."],["Ich will nach Hause: Ik ___ naar huis.","wil","will","zal","Nur ein l am Ende."],["Dürfen wir hier sitzen? ___ we hier zitten?","Mogen","Moeten","Mag","Mehrzahl von mag: mogen."]]},
 adjectief:{v:"Im Deutschen gibt es viele Endungen (großer, große, großes, großen). Im Niederländischen gibt es nur zwei Möglichkeiten: mit -e oder ohne. Frag dich drei Dinge. 1. Steht das Wort hinter dem Nomen, also nach zijn? Dann ohne -e. 2. Ist es ein het-Wort in der Einzahl mit een, geen oder ohne Artikel? Dann ohne -e. 3. In allen anderen Fällen kommt -e. Ein kleiner Vergleich hilft: ein großes Haus hat im Deutschen auch eine andere Form als das große Haus. Genau dort fällt im Niederländischen das -e weg.",
 b:[["een klein kind, het kleine kind","ein kleines Kind, das kleine Kind"],["een oude man, de oude man","ein alter Mann, der alte Mann"],["lekker brood, lekkere koffie","leckeres Brot, leckerer Kaffee"],["mooie huizen","schöne Häuser"],["een duur huis, dure huizen","ein teures Haus, teure Häuser"]],
 m:"Endet das deutsche Wort auf -es (ein großes, kaltes, neues ...), lässt du das -e meistens weg.",
@@ -1459,15 +1459,15 @@ x:[["Welcher Satz stimmt? (gestern, Film)","Ik heb gisteren een film gezien.","I
 imperfectum:{v:"Das Präteritum gibt es wie im Deutschen: ich war, ich hatte, ich wohnte. Du brauchst nur zwei Formen: eine für die Einzahl, eine für die Mehrzahl (ik was, wij waren). Im Alltag erzählst du einzelne Ereignisse im Perfekt. Für Beschreibungen, Gewohnheiten und Umstände nimmst du das Präteritum. toen (als, damals) ist ein sicheres Zeichen dafür.",
 b:[["Vroeger woonde ik in Berlijn.","Früher wohnte ich in Berlin."],["Het was druk en er waren veel mensen.","Es war voll und es waren viele Leute da."],["Toen ik jong was, speelde ik voetbal.","Als ich jung war, spielte ich Fußball."],["We gingen elke zomer naar zee.","Wir fuhren jeden Sommer ans Meer."]],
 m:"Wo das Perfekt ein t hat, steht -te. Wo es ein d hat, steht -de: gewerkt, werkte. gewoond, woonde.",
-x:[["Gisteren ___ ik niet komen. (konnte)","kon","kan","konden","kunnen: ik kon."],["Ik ___ lang wachten. (musste)","moest","moet","moesten","moeten: ik moest."],["Zij ___ naar huis. (wollte)","wilde","wil","wilden","willen: zij wilde."],["Wij ___ gisteren thuis. (zijn)","waren","was","zijn","Mehrzahl: waren."],["Ik ___ honger. (hebben, Vergangenheit)","had","hadden","heb","Einzahl: had."],["Vroeger ___ hij voetbal. (spelen)","speelde","speelte","speelden","l: also -de."],["Zij ___ altijd met de fiets. (gaan, Mehrzahl)","gingen","ging","gaan","Mehrzahl: gingen."],["Mijn oma ___ heel goed. (koken)","kookte","kookde","kookten","k: also -te."],["Ik ___ het niet. (weten, wusste)","wist","weette","weet","Unregelmäßig: wist."],["Hij ___ een brief. (schrijven)","schreef","schrijfde","schreven","Unregelmäßig: schreef."],["Ik ___ een oude vriend. (zien)","zag","zie","zagen","zien, zag."],["Wat ___ je gisteren? (doen)","deed","doe","deden","doen, deed."],["We ___ lang op de bus. (wachten)","wachtten","wachten","wachtte","Stamm wacht + ten: zwei t."],["Er ___ veel mensen. (zijn)","waren","was","is","mensen ist Mehrzahl."],["Ze ___ niet komen. (sie, Einzahl, kunnen)","kon","kan","konden","Einzahl: kon."],["Ik ___ een boek. (lezen)","las","leesde","lazen","lezen, las."],["Toen ___ het regenen. (beginnen, Einzahl)","begon","begin","begonnen","beginnen, begon."],["Welches Signalwort passt zur Vergangenheit?","vroeger","morgen","straks","vroeger = früher."],["Wij ___ Nederlands op school. (leren)","leerden","leerde","leerten","Mehrzahl, r: -den."],["Hij ___ niets. (zeggen)","zei","zegde","zeiden","Unregelmäßig: zei."],["Ik ___ de trein. (nemen)","nam","neemde","namen","nemen, nam."]]},
-bijzin:{v:"Auch hier hilft dir das Deutsche: Im Nebensatz steht das Verb am Ende. Zwei Fallen gibt es. 1. als heißt meistens wenn, nicht als. Für ein einmaliges früheres als nimmst du toen. 2. of heißt oder und ob. Stehen zwei Verben am Ende, darf das Hilfsverb vorn oder hinten stehen: omdat ik gewerkt heb oder omdat ik heb gewerkt. Beides ist richtig.",
+x:[["Gisteren ___ ik niet komen. (konnte)","kon","kan","konden","kunnen: ik kon."],["Ik ___ lang wachten. (musste)","moest","moet","moesten","moeten: ik moest."],["Zij ___ naar huis. (wollte)","wilde","wil","wilden","willen: zij wilde."],["Wij ___ gisteren thuis. (zijn)","waren","was","zijn","Mehrzahl: waren."],["Ik ___ honger. (hebben, Vergangenheit)","had","hadden","heb","Einzahl: had."],["Vroeger ___ hij voetbal. (spelen)","speelde","speelte","speelden","l: also -de."],["Zij ___ altijd met de fiets. (gaan, Mehrzahl)","gingen","ging","gaan","Mehrzahl: gingen."],["Mijn oma ___ heel goed. (koken)","kookte","kookde","kookten","k: also -te."],["Ik ___ het niet. (weten, wusste)","wist","weette","weet","Unregelmäßig: wist."],["Hij ___ een brief. (schrijven)","schreef","schrijfde","schreven","Unregelmäßig: schreef."],["Ik ___ een oude vriend. (zien)","zag","zie","zagen","zien, zag."],["Wat ___ je gisteren? (doen)","deed","doe","deden","doen, deed."],["We ___ lang op de bus. (wachten)","wachtten","wachten","wachtte","Stamm wacht + ten: zwei t."],["Er ___ veel mensen. (zijn)","waren","was","is","mensen ist Mehrzahl."],["Ze ___ niet komen. (sie, Einzahl, kunnen)","kon","kan","konden","Einzahl: kon."],["Ik ___ een boek. (lezen)","las","leesde","lazen","lezen, las."],["Welches Signalwort passt zur Vergangenheit?","vroeger","morgen","straks","vroeger = früher."],["Wij ___ Nederlands op school. (leren)","leerden","leerde","leerten","Mehrzahl, r: -den."],["Hij ___ niets. (zeggen)","zei","zegde","zeiden","Unregelmäßig: zei."],["Ik ___ de trein. (nemen)","nam","neemde","namen","nemen, nam."]]},
+bijzin:{v:"Auch hier hilft dir das Deutsche: Im Nebensatz steht das Verb am Ende. Trennbare Verben bleiben hier zusammen: omdat ik vroeg opsta. Zwei Fallen gibt es. 1. als heißt meistens wenn, nicht als. Für ein einmaliges früheres als nimmst du toen. 2. of heißt oder und ob. Stehen zwei Verben am Ende, darf das Hilfsverb vorn oder hinten stehen: omdat ik gewerkt heb oder omdat ik heb gewerkt. Beides ist richtig.",
 b:[["Ik denk dat hij gelijk heeft.","Ich denke, dass er recht hat."],["Weet je of de winkel open is?","Weißt du, ob der Laden offen ist?"],["Toen ik thuiskwam, was het donker.","Als ich nach Hause kam, war es dunkel."],["Hoewel het regent, ga ik fietsen.","Obwohl es regnet, fahre ich Rad."]],
 m:"want = denn: Verb bleibt auf Platz 2. omdat = weil: Verb ans Ende.",
-x:[["Ik denk dat hij gelijk ___. (hebben)","heeft","dat: Verb ans Ende."],["Weet je ___ de winkel open is?","of","als","dat","ob = of."],["___ ik thuiskwam, was het donker.","Toen","Als","Wanneer","Einmal in der Vergangenheit: toen."],["___ ik tijd heb, help ik je.","Als","Toen","Of","wenn = als."],["Ik blijf thuis, ___ ik ben ziek.","want","omdat","dat","Normale Stellung danach: want."],["Ik blijf thuis ___ ik ziek ben.","omdat","want","dus","Verb am Ende: omdat."],["Welcher Satz stimmt? (dass, kommt)","Ik hoop dat je komt.","Ik hoop dat komt je.","Ik hoop dat je komst.","Verb ans Ende."],["Welcher Satz stimmt? (ob, Zeit)","Ik vraag of hij tijd heeft.","Ik vraag of hij heeft tijd.","Ik vraag als hij tijd heeft.","of + Verb am Ende."],["Welcher Satz stimmt? (weil, Zug)","Ik ben laat omdat ik de trein gemist heb.","Ik ben laat omdat ik heb de trein gemist.","Ik ben laat want ik de trein gemist heb.","Die Verben stehen am Ende."],["___ het regent, ga ik fietsen. (obwohl)","Hoewel","Omdat","Toen","obwohl = hoewel."],["Ik bel je ___ ik vertrek. (bevor)","voordat","nadat","terwijl","bevor = voordat."],["Ik kook ___ jij de tafel dekt. (während)","terwijl","tijdens","voordat","während + Satz = terwijl."],["Als het mooi weer is, ___ we naar zee. (gaan)","gaan","Nach dem Nebensatz sofort das Verb."],["Het is laat, ___ ik ga naar huis. (also)","dus","want","omdat","also = dus."],["Hij zegt dat hij morgen ___. (komen)","komt","dat: Verb ans Ende."],["Ik weet niet waar hij ___. (wonen)","woont","Auch nach waar steht das Verb am Ende."],["Welcher Satz stimmt? (wo, Bahnhof)","Weet u waar het station is?","Weet u waar is het station?","Weet u waar het is station?","Indirekte Frage: Verb am Ende."],["Dat is de man ___ hier werkt. (der)","die","dat","wie","de man: die."],["Dat is het huis ___ ik mooi vind. (das)","dat","die","wat","het huis: dat."]]},
+x:[["Toen ___ het regenen. (beginnen, Einzahl)","begon","begin","begonnen","beginnen, begon."],["omdat ik vroeg ___ (opstaan)","opsta","sta op","staat op","Im Nebensatz bleibt es zusammen."],["Ik denk dat hij gelijk ___. (hebben)","heeft","dat: Verb ans Ende."],["Weet je ___ de winkel open is?","of","als","dat","ob = of."],["___ ik thuiskwam, was het donker.","Toen","Als","Wanneer","Einmal in der Vergangenheit: toen."],["___ ik tijd heb, help ik je.","Als","Toen","Of","wenn = als."],["Ik blijf thuis, ___ ik ben ziek.","want","omdat","dat","Normale Stellung danach: want."],["Ik blijf thuis ___ ik ziek ben.","omdat","want","dus","Verb am Ende: omdat."],["Welcher Satz stimmt? (dass, kommt)","Ik hoop dat je komt.","Ik hoop dat komt je.","Ik hoop dat je komst.","Verb ans Ende."],["Welcher Satz stimmt? (ob, Zeit)","Ik vraag of hij tijd heeft.","Ik vraag of hij heeft tijd.","Ik vraag als hij tijd heeft.","of + Verb am Ende."],["Welcher Satz stimmt? (weil, Zug)","Ik ben laat omdat ik de trein gemist heb.","Ik ben laat omdat ik heb de trein gemist.","Ik ben laat want ik de trein gemist heb.","Die Verben stehen am Ende."],["___ het regent, ga ik fietsen. (obwohl)","Hoewel","Omdat","Toen","obwohl = hoewel."],["Ik bel je ___ ik vertrek. (bevor)","voordat","nadat","terwijl","bevor = voordat."],["Ik kook ___ jij de tafel dekt. (während)","terwijl","tijdens","voordat","während + Satz = terwijl."],["Als het mooi weer is, ___ we naar zee. (gaan)","gaan","Nach dem Nebensatz sofort das Verb."],["Het is laat, ___ ik ga naar huis. (also)","dus","want","omdat","also = dus."],["Hij zegt dat hij morgen ___. (komen)","komt","dat: Verb ans Ende."],["Ik weet niet waar hij ___. (wonen)","woont","Auch nach waar steht das Verb am Ende."],["Welcher Satz stimmt? (wo, Bahnhof)","Weet u waar het station is?","Weet u waar is het station?","Weet u waar het is station?","Indirekte Frage: Verb am Ende."],["Dat is de man ___ hier werkt. (der)","die","dat","wie","de man: die."],["Dat is het huis ___ ik mooi vind. (das)","dat","die","wat","het huis: dat."]]},
 scheidbaar:{v:"Das kennst du aus dem Deutschen: aufstehen, ich stehe auf. Die Regeln sind gleich, nur die Vorsilben heißen anders: op (auf), aan (an), uit (aus), mee (mit), terug (zurück), af (ab). Verben mit be-, ge-, ver-, ont-, her- trennst du nie. Sprich das Wort laut: Ist der erste Teil betont, wird getrennt.",
 b:[["Ga je mee?","Kommst du mit?"],["Ik bel je morgen terug.","Ich rufe dich morgen zurück."],["Heb je het licht uitgedaan?","Hast du das Licht ausgemacht?"],["Ik probeer vroeg op te staan.","Ich versuche, früh aufzustehen."]],
 m:"Betont heißt trennbar. Und ge steht immer zwischen den beiden Teilen: op-ge-staan.",
-x:[["Ga je ___? (meegaan)","mee","met","aan","mitkommen = meegaan."],["Ik bel je morgen ___. (terugbellen)","terug","Der erste Teil steht am Ende."],["Doe het licht ___! (ausmachen)","uit","aan","op","uitdoen = ausmachen."],["Perfekt von opruimen: ik heb ___","opgeruimd","geopruimd","opgeruimt","ge in die Mitte, m: d."],["Perfekt von terugkomen: hij is ___","teruggekomen","geterugkomen","terugkomen","ge in die Mitte."],["Perfekt von uitnodigen: ik heb haar ___","uitgenodigd","geuitnodigd","uitgenodigt","ge in die Mitte, g: d."],["Perfekt von meenemen: ik heb het ___","meegenomen","gemeenomen","meegenemen","nemen, genomen."],["Ik ___ mijn kamer op. (opruimen)","ruim","Stamm ohne op: ruim."],["Hij ___ zijn jas aan. (aantrekken)","trekt","Stamm trek + t."],["Ik probeer vroeg ___ staan.","op te","te op","te","te steht zwischen op und staan."],["Welcher Satz stimmt? (einladen)","Wij nodigen je uit.","Wij uitnodigen je.","Wij nodigen uit je.","Getrennt, uit am Ende."],["Welcher Satz stimmt? (mitnehmen, wollen)","Ik wil een jas meenemen.","Ik wil een jas nemen mee.","Ik wil mee een jas nemen.","Mit Modalverb zusammen am Ende."],["Welches Verb ist nicht trennbar?","betalen","opstaan","meedoen","be- wird nie getrennt."],["Welches Verb ist trennbar?","invullen","vergeten","ontmoeten","in ist betont, also trennbar."],["Vul dit formulier ___. (invullen)","in","aan","op","ausfüllen = invullen."],["Wanneer kom je ___? (zurück)","terug","Trennbar: terugkomen."],["omdat ik vroeg ___ (opstaan)","opsta","sta op","staat op","Im Nebensatz bleibt es zusammen."],["Perfekt von aankomen: de trein is ___","aangekomen","geaankomen","aankomen","ge in die Mitte."]]},
+x:[["Ga je ___? (meegaan)","mee","met","aan","mitkommen = meegaan."],["Ik bel je morgen ___. (terugbellen)","terug","Der erste Teil steht am Ende."],["Doe het licht ___! (ausmachen)","uit","aan","op","uitdoen = ausmachen."],["Perfekt von opruimen: ik heb ___","opgeruimd","geopruimd","opgeruimt","ge in die Mitte, m: d."],["Perfekt von terugkomen: hij is ___","teruggekomen","geterugkomen","terugkomen","ge in die Mitte."],["Perfekt von uitnodigen: ik heb haar ___","uitgenodigd","geuitnodigd","uitgenodigt","ge in die Mitte, g: d."],["Perfekt von meenemen: ik heb het ___","meegenomen","gemeenomen","meegenemen","nemen, genomen."],["Ik ___ mijn kamer op. (opruimen)","ruim","Stamm ohne op: ruim."],["Hij ___ zijn jas aan. (aantrekken)","trekt","Stamm trek + t."],["Ik probeer vroeg ___ staan.","op te","te op","te","te steht zwischen op und staan."],["Welcher Satz stimmt? (einladen)","Wij nodigen je uit.","Wij uitnodigen je.","Wij nodigen uit je.","Getrennt, uit am Ende."],["Welcher Satz stimmt? (mitnehmen, wollen)","Ik wil een jas meenemen.","Ik wil een jas nemen mee.","Ik wil mee een jas nemen.","Mit Modalverb zusammen am Ende."],["Welches Verb ist nicht trennbar?","betalen","opstaan","meedoen","be- wird nie getrennt."],["Welches Verb ist trennbar?","invullen","vergeten","ontmoeten","in ist betont, also trennbar."],["Vul dit formulier ___. (invullen)","in","aan","op","ausfüllen = invullen."],["Wanneer kom je ___? (zurück)","terug","Trennbar: terugkomen."],["Perfekt von aankomen: de trein is ___","aangekomen","geaankomen","aankomen","ge in die Mitte."]]},
 er:{v:"er hat kein einzelnes deutsches Gegenstück. Übersetze es je nach Satz mit es, da, dort oder davon. Am wichtigsten sind für dich zwei Fälle: Er is und Er zijn für es gibt, und er bei Mengen (Ik heb er drie, ich habe davon drei). Mit Präposition verschmilzt es wie darauf, damit, darüber: erop (darauf), ermee (damit), erover (darüber), ervan (davon), ernaar (danach, darauf bei uitkijken naar). Betont sagst du daar: Daar woon ik. Unbetont er: Ik woon er.",
 b:[["Er staat een auto voor de deur.","Da steht ein Auto vor der Tür."],["Er wordt hier veel gefietst.","Hier wird viel Rad gefahren."],["Ik heb er niets mee te maken.","Ich habe nichts damit zu tun."],["Wat vind je ervan?","Was hältst du davon?"]],
 m:"es gibt: Er is ... (eins), Er zijn ... (mehrere). Bei einer Zahl ohne Nomen gehört er dazu.",
@@ -1482,6 +1482,77 @@ m:"naar hat zwei a und einen Weg (Richtung). na ist kurz und meint die Zeit dana
 x:[["Ik fiets ___ mijn werk.","naar","na","bij","Richtung: naar."],["___ het eten drinken we koffie.","Na","Naar","Over","Zeitlich nach: na."],["Ik woon ___ mijn ouders. (bei)","bij","naar","aan","bei = bij."],["Mijn verjaardag is ___ mei.","in","op","om","Monate mit in."],["___ vrijdag heb ik vrij.","Op","Om","In","Wochentage mit op."],["Ik werk hier ___ 2024.","sinds","van","voor","seit = sinds."],["Het cadeau is ___ jou. (für)","voor","van","naar","für = voor."],["De bank staat ___ de school en de kerk.","tussen","naast","achter","zwischen = tussen."],["Het boek ligt ___ de tafel. (auf)","op","aan","over","auf = op."],["De tuin is ___ het huis. (hinter)","achter","na","voor","hinter = achter."],["14:40 Uhr ist","tien over half drie","tien voor half drie","twintig voor drie uur half","Zehn nach halb drei."],["8:15 Uhr ist","kwart over acht","kwart voor acht","half acht","Viertel nach = kwart over."],["10:30 Uhr ist","half elf","half tien","tien half","Wie im Deutschen: halb elf."],["6:45 Uhr ist","kwart voor zeven","kwart over zeven","kwart voor zes","Viertel vor sieben."],["9:25 Uhr ist","vijf voor half tien","vijf over half tien","vijf voor half negen","Fünf vor halb zehn."],["Ik ga naar de winkel ___ brood te kopen.","om","voor","dat","um zu = om ... te."],["Ik luister ___ muziek.","naar","aan","op","luisteren naar: feste Verbindung."],["Ik wacht ___ de trein.","op","naar","voor","wachten op: auf den Zug warten."]]}
 };
 for (const g of GRAMMATICA) { const e = GRAM2[g.id]; g.v = e.v; g.b = e.b; g.m = e.m; g.x = g.x.concat(e.x); }
+
+// Weitere Themen, dazu Reihenfolge und Buchkapitel. Regel: Ein Thema setzt nur voraus, was weiter oben steht.
+GRAMMATICA.push(
+{id:"gebiedend",t:"Auffordern, bitten, Rat geben",u:`<p>Die Aufforderung ist nur der <b>Stamm</b> des Verbs, für eine Person und für mehrere: <b>Kom</b> binnen! <b>Wacht</b> even!</p><p>Freundlicher wird es mit kleinen Wörtern: <b>even</b> (kurz), <b>maar</b> (ruhig, nur), <b>eens</b> (mal). Kom <b>maar</b> binnen. Kijk <b>eens</b>!</p><p>Zu Fremden höflich mit u und -t: <b>Komt u</b> binnen.</p><p>Verbot: Stamm + niet. Bitte <b>niet</b> roken auf Schildern: <b>Niet roken</b>.</p><p>Höfliche Bitte: <b>Zou je</b> me <b>kunnen</b> helpen? (Könntest du mir helfen?)</p><p>Rat: Je <b>kunt beter</b> gaan slapen. (Du gehst besser schlafen.) Je <b>zou</b> meer <b>moeten</b> slapen. (Du solltest mehr schlafen.)</p>`,
+v:"Im Deutschen gibt es drei Formen: Komm! Kommt! Kommen Sie! Im Niederländischen reicht für du und ihr dieselbe Form: Kom! Das kleine Wort zou entspricht würde und macht jede Bitte weicher: Zou u kunnen ... heißt Könnten Sie ... Für einen Rat hörst du ständig je kunt beter, wörtlich du kannst besser.",
+b:[["Neem maar een koekje.","Nimm ruhig einen Keks."],["Wacht even, ik kom zo.","Warte kurz, ich komme gleich."],["Gaat u zitten.","Setzen Sie sich."],["Je kunt beter de trein nemen.","Du nimmst besser den Zug."]],
+m:"Aufforderung = ik-Form ohne ik: ik kom, also Kom!",
+x:[["Komm herein! ___ binnen! (komen)","Kom","Der Stamm: ik kom, also Kom!"],["Warte kurz! ___ even! (wachten)","Wacht","Stamm wacht."],["Schau mal! ___ eens! (kijken)","Kijk","Stamm kijk."],["Nimm den Zug! ___ de trein! (nemen)","Neem","Stamm mit langem e: neem."],["Kommt herein! (zu mehreren) ___ binnen!","Kom","Komen","Komt jullie","Dieselbe Form wie für eine Person."],["Kommen Sie herein! (höflich)","Komt u binnen.","Kom u binnen.","Komen u binnen.","Mit u kommt ein t dazu."],["Setzen Sie sich! ___ u zitten.","Gaat","Ga","Gaan","Mit u: gaat."],["Lauf nicht! Ren ___!","niet","geen","nee","nicht = niet."],["Was steht auf einem Verbotsschild?","Niet roken","Geen roken","Rook geen","Auf Schildern: niet + Grundform."],["Welches Wort macht es freundlicher? Kom ___ binnen.","maar","niet","of","maar = ruhig, nur."],["Warte kurz: Wacht ___.","even","ooit","al","even = kurz."],["Könntest du mir helfen? ___ je me kunnen helpen?","Zou","Zal","Moet","Höfliche Bitte: zou."],["Könnten Sie das wiederholen? Zou u dat kunnen ___?","herhalen","herhaalt","herhaal","Am Ende steht die Grundform."],["Du nimmst besser den Bus: Je kunt ___ de bus nemen.","beter","goed","best","Rat: kunt beter."],["Du solltest mehr schlafen: Je ___ meer moeten slapen.","zou","zal","bent","sollte = zou moeten."],["Welcher Satz ist ein Rat?","Je kunt beter naar huis gaan.","Ik ga naar huis.","Ga je naar huis?","kunt beter gibt einen Rat."],["Lies den Text! ___ de tekst! (lezen)","Lees","z wird am Ende zu s."],["Schreib deinen Namen! ___ je naam! (schrijven)","Schrijf","v wird am Ende zu f."],["Ruf mich an! ___ me! (bellen)","Bel","Am Wortende kein doppeltes l."],["Welcher Satz stimmt? (Du solltest zum Arzt gehen.)","Je zou naar de dokter moeten gaan.","Je zou moet naar de dokter gaan.","Je naar de dokter zou moeten gaan.","zou auf Platz 2, moeten gaan am Ende."]]},
+{id:"object",t:"mich, dich, ihn: Pronomen als Objekt",u:`<table><tr><td>ich</td><td>mij / me</td><td>mich, mir</td></tr><tr><td>jij</td><td>jou / je</td><td>dich, dir</td></tr><tr><td>u</td><td>u</td><td>Sie, Ihnen</td></tr><tr><td>hij</td><td>hem</td><td>ihn, ihm</td></tr><tr><td>zij</td><td>haar</td><td>sie, ihr</td></tr><tr><td>het</td><td>het</td><td>es</td></tr><tr><td>wij</td><td>ons</td><td>uns</td></tr><tr><td>jullie</td><td>jullie</td><td>euch</td></tr><tr><td>zij (mehrere)</td><td>ze / hen / hun</td><td>sie, ihnen</td></tr></table><p>Die langen Formen (mij, jou) betonst du, die kurzen (me, je) sind im Alltag normal.</p><p>Für Dinge: de-Wörter ersetzt du durch <b>hem</b>, het-Wörter durch <b>het</b>, mehrere Dinge durch <b>ze</b>. De koffie? Ik drink <b>hem</b>. De koekjes? Ik eet <b>ze</b>.</p>`,
+v:"Du musst nicht zwischen mich und mir unterscheiden: Beides ist mij oder me. Das spart viel Arbeit. Bei mehreren Personen gibt es in der Schriftsprache hen und hun, im Alltag sagst du für beides einfach ze. Achtung bei jou und jouw: jou = dich, dir. jouw = dein.",
+b:[["Ik zie je morgen.","Ich sehe dich morgen."],["Kun je me helpen?","Kannst du mir helfen?"],["Waar is mijn jas? Ik zie hem niet.","Wo ist meine Jacke? Ich sehe sie nicht."],["Dit cadeau is voor jou.","Dieses Geschenk ist für dich."]],
+m:"mich und mir sind gleich. jouw mit w wie in Eigentum: dein. jou ohne w: dich.",
+x:[["Ich sehe dich: Ik zie ___.","je","jij","jouw","dich = je oder jou."],["Hilfst du mir? Help je ___?","me","ik","mijn","mir = me oder mij."],["Ich kenne ihn: Ik ken ___.","hem","hij","zijn","ihn = hem."],["Ich kenne sie (Anna): Ik ken ___.","haar","zij","hun","sie, eine Frau = haar."],["Er ruft uns an: Hij belt ___.","ons","wij","onze","uns = ons."],["Ich sehe euch morgen: Ik zie ___ morgen.","jullie","jij","u","euch = jullie."],["Ich kenne sie (mehrere): Ik ken ___.","ze","zij","haar","Im Alltag: ze."],["Ich danke Ihnen: Ik dank ___.","u","uw","jou","Ihnen = u, ohne w."],["Das ist für dich: Dat is voor ___.","jou","jouw","jij","Nach voor betont: jou."],["Das ist dein Fahrrad: Dat is ___ fiets.","jouw","jou","jij","Besitz: jouw."],["De koffie is lekker. Ik drink ___ graag.","hem","het","ze","de-Wort: hem."],["Het boek is mooi. Ik lees ___ nu.","het","hem","ze","het-Wort: het."],["De koekjes zijn lekker. Ik eet ___ op.","ze","hem","het","Mehrere Dinge: ze."],["De auto is oud. Ik verkoop ___.","hem","het","haar","de auto: hem."],["Kommst du mit mir? Ga je met ___ mee?","mij","ik","mijn","Nach met betont: mij."],["Ich gebe ihm das Buch: Ik geef ___ het boek.","hem","hij","zijn","ihm = hem."],["Ich gebe ihr das Buch: Ik geef ___ het boek.","haar","zij","ze","ihr = haar."],["Welche zwei bedeuten dasselbe?","mij und me","mij und mijn","me und mijn","me ist die kurze Form von mij."],["Er versteht mich nicht: Hij begrijpt ___ niet.","me","mijn","ik","mich = me."],["Liebst du sie (Eva)? Hou je van ___?","haar","zij","hun","Nach van: haar."]]},
+{id:"reflexief",t:"sich-Verben und elkaar",u:`<table><tr><td>ik was</td><td><b>me</b></td></tr><tr><td>jij wast</td><td><b>je</b></td></tr><tr><td>u wast</td><td><b>zich</b> / u</td></tr><tr><td>hij, zij wast</td><td><b>zich</b></td></tr><tr><td>wij wassen</td><td><b>ons</b></td></tr><tr><td>jullie wassen</td><td><b>je</b></td></tr><tr><td>zij wassen</td><td><b>zich</b></td></tr></table><p>Wichtige Verben: zich voelen (sich fühlen), zich vergissen (sich irren), zich herinneren (sich erinnern), zich haasten (sich beeilen), zich vervelen (sich langweilen), zich verheugen op (sich freuen auf).</p><p>Das Perfekt bildest du mit <b>hebben</b>: Ik heb me vergist.</p><p><b>elkaar</b> = einander, uns oder euch gegenseitig: We helpen <b>elkaar</b>. We zien <b>elkaar</b> morgen.</p>`,
+v:"Fast wie im Deutschen: ich wasche mich, er wäscht sich. Nicht jedes deutsche sich-Verb ist im Niederländischen auch eins. Ohne zich stehen zum Beispiel afspreken (sich verabreden), gaan zitten (sich setzen), veranderen (sich ändern) und trouwen (heiraten). Für uns im Sinn von einander nimmst du elkaar: Wir sehen uns = We zien elkaar.",
+b:[["Ik voel me niet goed.","Ich fühle mich nicht gut."],["Hij herinnert zich alles.","Er erinnert sich an alles."],["We moeten ons haasten.","Wir müssen uns beeilen."],["Ze kennen elkaar al lang.","Sie kennen sich schon lange."]],
+m:"Kannst du einander einsetzen? Dann elkaar. Sonst me, je, zich, ons.",
+x:[["Ik voel ___ goed.","me","zich","je","ich fühle mich: me."],["Hij wast ___.","zich","hem","zijn","er wäscht sich: zich."],["Jij vergist ___.","je","zich","jou","du irrst dich: je."],["Wij haasten ___.","ons","zich","onze","wir beeilen uns: ons."],["Zij (Einzahl) verveelt ___.","zich","haar","ze","sie langweilt sich: zich."],["Jullie herinneren ___ dat niet.","je","ons","zich","jullie ... je."],["De kinderen wassen ___.","zich","hun","ze","Mehrzahl zij: zich."],["Wir sehen uns morgen: We zien ___ morgen.","elkaar","ons","zich","einander: elkaar."],["Sie helfen sich gegenseitig: Ze helpen ___.","elkaar","zich","hun","einander: elkaar."],["Kennt ihr euch? Kennen jullie ___?","elkaar","je","jullie","einander: elkaar."],["Ich habe mich geirrt: Ik ___ me vergist.","heb","ben","word","Mit hebben."],["Wir müssen uns beeilen: We moeten ___ haasten.","ons","elkaar","zich","Kein einander: ons."],["Ich freue mich auf das Wochenende: Ik verheug me ___ het weekend.","op","aan","voor","sich freuen auf = zich verheugen op."],["Sich verabreden heißt","afspreken","zich afspreken","elkaar spreken","Ohne zich: afspreken."],["Sich setzen heißt","gaan zitten","zich zitten","zich gaan","Ohne zich: gaan zitten."],["Er setzt sich: Hij ___ zitten.","gaat","zich gaat","is","gaan zitten."],["Hoe voelt u ___?","zich","jou","haar","Mit u: zich (oder u)."],["Ik herinner ___ zijn naam niet.","me","zich","mijn","ich erinnere mich: me."],["Welcher Satz stimmt? (Er fühlt sich krank.)","Hij voelt zich ziek.","Hij voelt hem ziek.","Hij zich voelt ziek.","zich steht direkt hinter dem Verb."],["Heb je ___ gewassen?","je","zich","jouw","Hast du dich gewaschen: je."]]},
+{id:"toekomst",t:"Zukunft und was gerade passiert",u:`<p>Für die Zukunft gibt es drei Wege:</p><table><tr><td><b>Gegenwart</b> + Zeitwort</td><td>Morgen werk ik.</td><td>der Normalfall</td></tr><tr><td><b>gaan</b> + Grundform</td><td>Ik ga koken.</td><td>Plan, Absicht</td></tr><tr><td><b>zullen</b> + Grundform</td><td>Ik zal je helpen.</td><td>Versprechen</td></tr></table><p><b>zullen</b> mit <b>wel</b> drückt eine Vermutung aus: Hij <b>zal wel</b> ziek zijn. (Er wird wohl krank sein.)</p><p>Was gerade passiert: <b>zijn + aan het + Grundform</b>. Ik <b>ben aan het koken</b>. (Ich koche gerade.)</p>`,
+v:"Das deutsche werden + Verb (ich werde kochen) übersetzt du meistens mit gaan: ik ga koken. Vorsicht: worden ist nicht für die Zukunft da, es heißt werden im Sinn von etwas werden (Ik word piloot). Die Form mit aan het kennst du vielleicht aus der Umgangssprache: Ich bin am Kochen. Genau so wird sie gebaut, und im Niederländischen ist sie ganz normal.",
+b:[["Volgende week ga ik verhuizen.","Nächste Woche werde ich umziehen."],["Ik zal het niet vergeten.","Ich werde es nicht vergessen."],["Ze zal wel in de trein zitten.","Sie sitzt wohl im Zug."],["We zijn aan het eten.","Wir sind gerade beim Essen."]],
+m:"Plan: gaan. Versprechen: zullen. Gerade jetzt: aan het. Und worden nie für die Zukunft.",
+x:[["Ich werde morgen kochen (Plan): Ik ___ morgen koken.","ga","word","ben","Plan: gaan."],["Ich werde dir helfen (Versprechen): Ik ___ je helpen.","zal","word","ben","Versprechen: zullen."],["Er wird wohl krank sein: Hij zal ___ ziek zijn.","wel","al","nog","Vermutung: zal wel."],["Ich koche gerade: Ik ben ___ koken.","aan het","om te","aan de","zijn + aan het + Grundform."],["Wir essen gerade: We ___ aan het eten.","zijn","gaan","hebben","zijn + aan het."],["Was machst du gerade? Wat ben je ___?","aan het doen","te doen aan","doen aan het","aan het doen."],["Sie wird Ärztin: Ze ___ dokter.","wordt","gaat","zal","etwas werden = worden."],["Was werdet ihr machen? Wat ___ jullie doen?","gaan","worden","zijn","Plan: gaan."],["Volgende week ___ we verhuizen.","gaan","worden","hebben","Plan: gaan."],["Welcher Satz verspricht etwas?","Ik zal je morgen bellen.","Ik ben aan het bellen.","Ik bel vaak.","zullen verspricht."],["Welcher Satz passiert jetzt gerade?","Ze is aan het lezen.","Ze gaat lezen.","Ze zal wel lezen.","aan het = gerade."],["Welcher Satz ist eine Vermutung?","Ze zal wel thuis zijn.","Ze is thuis.","Ze gaat naar huis.","zal wel = wird wohl."],["Welcher Satz stimmt? (Ich werde Rad fahren.)","Ik ga fietsen.","Ik word fietsen.","Ik ga te fietsen.","gaan + Grundform, ohne te."],["Morgen ___ ik niet. (werken, Gegenwart)","werk","Mit morgen reicht die Gegenwart."],["Het ___ regenen. (es wird regnen, Plan oder Anzeichen)","gaat","wordt","is","gaan + Grundform."],["De kinderen ___ aan het spelen.","zijn","is","gaan","Mehrzahl: zijn."],["Welcher Satz stimmt? (Er arbeitet gerade.)","Hij is aan het werken.","Hij is het werken aan.","Hij heeft aan het werken.","is + aan het werken."],["Wir werden es nicht vergessen: We ___ het niet vergeten.","zullen","worden","zijn","Versprechen, Mehrzahl: zullen."],["Ich will Pilot werden: Ik wil piloot ___.","worden","gaan","zullen","etwas werden = worden."],["Wann fährst du? Wanneer ___ je vertrekken?","ga","gaat","word","Vor je kein t: ga."]]}
+);
+// Reihenfolge, angelehnt an das Kursbuch. Zahl = passendes Buchkapitel.
+const GRAM_FOLGE = {spelling:"1 und 2",zijn:"1 und 2",praesens:"1 und 2",volgorde:"2 und 3",dehet:"3 und 7",negatie:"8",meervoud:"5 und 15",adjectief:"5",modaal:"4 und 6",gebiedend:"5 und 18",vergelijken:"7",object:"7",voorzetsels:"2 und 8",perfectum:"9",imperfectum:"10",reflexief:"11",scheidbaar:"12",toekomst:"13, 14 und 17",bijzin:"16 und 18",er:"17"};
+{ const f = Object.keys(GRAM_FOLGE); GRAMMATICA.sort((a, b) => f.indexOf(a.id) - f.indexOf(b.id)); for (const g of GRAMMATICA) g.k = GRAM_FOLGE[g.id]; }
+
+// Lückentexte je Grammatikthema: [Titel, Text, Übersetzung]. Lücke: [richtig/auch richtig|Hinweis]. Nur Grammatik bis zu diesem Thema verwenden.
+const LUECKEN={
+spelling:[["Aan tafel","Het [brood|Brot, br…d, langes o] is lekker. De [kaas|Käse, k…s, langes a] is oud. Ik drink [melk|Milch, m…lk, kurzes e]. De [soep|Suppe, s…p, klingt wie deutsches u] is warm. De [fles|Flasche, fl…s, kurzes e] is leeg. De [thee|Tee, th…, langes e] is klaar.","Das Brot ist lecker. Der Käse ist alt. Ich trinke Milch. Die Suppe ist warm. Die Flasche ist leer. Der Tee ist fertig."],
+["Thuis","Het [huis|Haus, h…s] is klein. De [deur|Tür, d…r, klingt wie ö] is open. De [boom|Baum, b…m, langes o] is groot. Het is [koud|kalt, k…d, klingt wie au]. De [trein|Zug, tr…n, klingt wie äi] is laat. De [straat|Straße, str…t, langes a] is lang.","Das Haus ist klein. Die Tür ist offen. Der Baum ist groß. Es ist kalt. Der Zug ist spät. Die Straße ist lang."]],
+zijn:[["Dit ben ik","Hallo! Ik [ben|zijn] Jonas. Ik [heb|hebben] een zus. Zij [is|zijn] twintig. Mijn ouders [zijn|zijn] in Duitsland. Wij [hebben|hebben] een hond. Hij [heeft|hebben] altijd honger. [Heb|hebben] jij ook een hond?","Hallo! Ich bin Jonas. Ich habe eine Schwester. Sie ist zwanzig. Meine Eltern sind in Deutschland. Wir haben einen Hund. Er hat immer Hunger. Hast du auch einen Hund?"],
+["Eva en Tom","Eva is hier. [Haar|ihr (Eva)] man heet Tom. [Zijn|sein (Tom)] broer is dokter. Eva en Tom hebben een dochter. [Hun|ihre (von beiden)] dochter is vier. Ik ben Lisa. [Mijn|mein] man heet Mark. Hoe heet [jouw/je|dein] man? Mevrouw, is dat [uw|Ihre, höflich] tas?","Eva ist hier. Ihr Mann heißt Tom. Sein Bruder ist Arzt. Eva und Tom haben eine Tochter. Ihre Tochter ist vier. Ich bin Lisa. Mein Mann heißt Mark. Wie heißt dein Mann? Ist das Ihre Tasche?"]],
+praesens:[["Een gewone dag","Ik [woon|wonen] in Haarlem en ik [werk|werken] in Amsterdam. Mijn vrouw [werkt|werken] thuis. Wij [drinken|drinken] om zeven uur koffie. Mijn zoon [leest|lezen] een boek. Hij [gaat|gaan] om acht uur naar school. Wat [doe|doen] jij om acht uur?","Ich wohne in Haarlem und arbeite in Amsterdam. Meine Frau arbeitet zu Hause. Wir trinken um sieben Uhr Kaffee. Mein Sohn liest ein Buch. Er geht um acht Uhr zur Schule. Was machst du um acht Uhr?"],
+["Nederlands leren","Jij [komt|komen] uit Duitsland. [Spreek|spreken] je Nederlands? Ja, ik [spreek|spreken] een beetje Nederlands. Mijn vriendin [leert|leren] ook Nederlands. Zij [schrijft|schrijven] veel en [luistert|luisteren] naar de radio. Wij [praten|praten] elke dag.","Du kommst aus Deutschland. Sprichst du Niederländisch? Ja, ich spreche ein bisschen Niederländisch. Meine Freundin lernt auch Niederländisch. Sie schreibt viel und hört Radio. Wir reden jeden Tag."]],
+volgorde:[["Morgen","Morgen [ga ik|ik + gaan] naar de markt. Om tien uur [komt Eva|Eva + komen]. Daarna [drinken we|we + drinken] koffie. 's Middags [werkt zij|zij + werken] thuis. 's Avonds [kook ik|ik + koken]. Dan [kijken we|we + kijken] tv.","Morgen gehe ich zum Markt. Um zehn Uhr kommt Eva. Danach trinken wir Kaffee. Nachmittags arbeitet sie zu Hause. Abends koche ich. Dann sehen wir fern."],
+["Veel vragen","Hoe [heet je|je + heten]? Waar [woon je|je + wonen]? [Werk je|je + werken] in Amsterdam? Hoe laat [begint de les|de les + beginnen]? Wat [doen jullie|jullie + doen] vandaag? Waarom [leert Tom|Tom + leren] Nederlands?","Wie heißt du? Wo wohnst du? Arbeitest du in Amsterdam? Um wie viel Uhr beginnt der Unterricht? Was macht ihr heute? Warum lernt Tom Niederländisch?"]],
+dehet:[["Bij Eva","Ik zoek [het|de oder het] huis van Eva. [De|de oder het] deur is open. In [de|de oder het] keuken staat Tom. [Het|de oder het] brood ligt op [de|de oder het] tafel. Op [het|de oder het] bed slaapt een kat.","Ich suche das Haus von Eva. Die Tür ist offen. In der Küche steht Tom. Das Brot liegt auf dem Tisch. Auf dem Bett schläft eine Katze."],
+["In onze straat","[Dit|dieses hier] huis is te koop. [Deze|diese hier] straat is rustig. Zie je [die|den da drüben] boom? En [dat|das da drüben] raam? [Ons|unser] huis is klein, maar [onze|unser] tuin is groot.","Dieses Haus steht zum Verkauf. Diese Straße ist ruhig. Siehst du den Baum da? Und das Fenster da? Unser Haus ist klein, aber unser Garten ist groß."]],
+negatie:[["Nee, dank je","Ik heb [geen|niet oder geen] honger. Ik drink [geen|niet oder geen] koffie en ik rook [niet|niet oder geen]. Vandaag werk ik [niet|niet oder geen]. Ik ben [niet|niet oder geen] ziek, maar ik heb [geen|niet oder geen] tijd. De auto is [niet|niet oder geen] duur, maar ik heb [geen|niet oder geen] geld.","Ich habe keinen Hunger. Ich trinke keinen Kaffee und ich rauche nicht. Heute arbeite ich nicht. Ich bin nicht krank, aber ich habe keine Zeit. Das Auto ist nicht teuer, aber ich habe kein Geld."],
+["Tom is nieuw hier","Tom woont [niet meer|nicht mehr] in Berlijn. Hij heeft [nog geen|noch kein] huis in Nederland. Hij spreekt [nog niet|noch nicht] goed Nederlands. Hij heeft [geen|kein] auto. Hij gaat [niet|nicht] met de trein, hij gaat met de fiets.","Tom wohnt nicht mehr in Berlin. Er hat noch kein Haus in den Niederlanden. Er spricht noch nicht gut Niederländisch. Er hat kein Auto. Er fährt nicht mit dem Zug, er fährt mit dem Fahrrad."]],
+meervoud:[["Op de markt","Ik koop vijf [appels|appel], drie [bananen|banaan] en twee [broden|brood]. De [tomaten|tomaat] zijn vandaag lekker. Ik neem ook twaalf [eieren|ei] en twee [flessen|fles] melk.","Ich kaufe fünf Äpfel, drei Bananen und zwei Brote. Die Tomaten sind heute lecker. Ich nehme auch zwölf Eier und zwei Flaschen Milch."],
+["Onze straat","Wij hebben twee [kinderen|kind]. Zij hebben veel [boeken|boek] en twee [katten|kat]. De [kamers|kamer] zijn klein. In de straat staan tien [huizen|huis] en twintig [bomen|boom]. Dit [zijn|is oder zijn] mijn [broers|broer].","Wir haben zwei Kinder. Sie haben viele Bücher und zwei Katzen. Die Zimmer sind klein. In der Straße stehen zehn Häuser und zwanzig Bäume. Das sind meine Brüder."]],
+adjectief:[["Mijn huis","Ik heb een [klein|klein] huis. Het [kleine|klein] huis heeft een [grote|groot] tuin. In de tuin staat een [oude|oud] boom. Ik heb ook een [rode|rood] fiets. De fiets is [nieuw|nieuw].","Ich habe ein kleines Haus. Das kleine Haus hat einen großen Garten. Im Garten steht ein alter Baum. Ich habe auch ein rotes Fahrrad. Das Fahrrad ist neu."],
+["Koud weer","Het is een [koude|koud] dag. Eva draagt een [blauwe|blauw] jas en een [wit|wit] hemd (het). Haar [zwarte|zwart] schoenen zijn [mooi|mooi]. Tom heeft een [dikke|dik] trui en een [lange|lang] broek.","Es ist ein kalter Tag. Eva trägt eine blaue Jacke und ein weißes Hemd. Ihre schwarzen Schuhe sind schön. Tom hat einen dicken Pullover und eine lange Hose."]],
+modaal:[["Naar de film","Ik [kan|kunnen] vandaag niet komen. Ik [moet|moeten] werken. Mijn vrouw [wil|willen] naar de film. Wij [willen|willen] samen gaan. [Kunnen|kunnen] jullie morgen? Dan [zal|zullen] ik kaartjes kopen. [Zullen|zullen] we om acht uur gaan?","Ich kann heute nicht kommen. Ich muss arbeiten. Meine Frau will ins Kino. Wir wollen zusammen gehen. Könnt ihr morgen? Dann werde ich Karten kaufen. Wollen wir um acht Uhr gehen?"],
+["In het museum","Je [mag|mogen] hier niet roken. De kinderen [mogen|mogen] hier niet spelen. U [moet|moeten] een kaartje kopen. Tom [kan|kunnen] zijn kaartje niet vinden. Eva [wil|willen] een foto maken, maar dat [mag|mogen] hier niet.","Du darfst hier nicht rauchen. Die Kinder dürfen hier nicht spielen. Sie müssen eine Karte kaufen. Tom kann seine Karte nicht finden. Eva will ein Foto machen, aber das darf man hier nicht."]],
+gebiedend:[["Pannenkoeken","[Neem|nemen] een grote kom. [Doe|doen] de melk en de eieren in de kom. [Wacht|wachten] vijf minuten. [Bak|bakken] de pannenkoeken. [Eet|eten] ze warm. [Vergeet|vergeten] de suiker niet!","Nimm eine große Schüssel. Gib die Milch und die Eier in die Schüssel. Warte fünf Minuten. Backe die Pfannkuchen. Iss sie warm. Vergiss den Zucker nicht!"],
+["Je bent ziek","Je kunt [beter|besser] naar huis gaan. Je [zou|solltest: … moeten] veel moeten slapen. [Ga|gaan] naar bed. [Bel|bellen] morgen de dokter. [Kom|komen] niet naar het werk. [Zou|Könntest: … kunnen] je morgen kunnen bellen?","Du gehst besser nach Hause. Du solltest viel schlafen. Geh ins Bett. Ruf morgen den Arzt an. Komm nicht zur Arbeit. Könntest du morgen anrufen?"]],
+vergelijken:[["Snel of goedkoop?","Tom is [groter|groot] dan Eva. Eva is [ouder|oud] dan Tom. De trein is [sneller|snel] dan de bus, maar de bus is [goedkoper|goedkoop]. De fiets is het [goedkoopst|goedkoop]. Het vliegtuig is het [snelst|snel].","Tom ist größer als Eva. Eva ist älter als Tom. Der Zug ist schneller als der Bus, aber der Bus ist billiger. Das Fahrrad ist am billigsten. Das Flugzeug ist am schnellsten."],
+["Een nieuwe jas","Deze jas is [duurder|duur] dan die jas. De blauwe jas is net zo duur [als|als oder dan] de rode jas. De groene jas is [beter|goed], maar ik vind de zwarte jas het [mooist|mooi]. Eva koopt [meer|veel] kleren [dan|als oder dan] Tom.","Diese Jacke ist teurer als die da. Die blaue Jacke ist genauso teuer wie die rote. Die grüne ist besser, aber ich finde die schwarze am schönsten. Eva kauft mehr Kleidung als Tom."]],
+object:[["Eva is jarig","Ik ken [haar|sie (Eva)] al lang. Ik geef [haar|ihr (Eva)] een boek. Tom komt ook. Ik zie [hem|ihn] niet vaak. Tom en ik koken samen. Eva helpt [ons|uns]. Eva zegt: Dit is lekker! Ik wil [jullie|euch] bedanken.","Eva hat Geburtstag. Ich kenne sie schon lange. Ich gebe ihr ein Buch. Tom kommt auch. Ich sehe ihn nicht oft. Tom und ich kochen zusammen. Eva hilft uns. Eva sagt: Das ist lecker! Ich will euch danken."],
+["Waar is het?","Waar is mijn jas? Ik zie [hem|sie (de jas)] niet. En het boek? Ik lees [het|es (het boek)] nu. En de sleutels? Ik heb [ze|sie (de sleutels)] hier. De koffie is warm. Drink [hem|ihn (de koffie)] maar. Kun je [me/mij|mir] even helpen?","Wo ist meine Jacke? Ich sehe sie nicht. Und das Buch? Ich lese es gerade. Und die Schlüssel? Ich habe sie hier. Der Kaffee ist warm. Trink ihn ruhig. Kannst du mir kurz helfen?"]],
+voorzetsels:[["Naar het werk","Ik woon [in|in] Haarlem. [Om|um (Uhrzeit)] zeven uur ga ik [naar|zu, nach] het werk. Ik ga [met|mit] de trein. [Op|am (Wochentag)] maandag werk ik [tot|bis] vijf uur. [Na|nach (zeitlich)] het werk ga ik naar huis.","Ich wohne in Haarlem. Um sieben Uhr gehe ich zur Arbeit. Ich fahre mit dem Zug. Am Montag arbeite ich bis fünf Uhr. Nach der Arbeit gehe ich nach Hause."],
+["Mijn kamer","De lamp hangt [boven|über] de tafel. De kat ligt [onder|unter] het bed. De stoel staat [naast|neben] de kast. De foto hangt [aan|an] de muur. Het boek ligt [op|auf] de tafel. De tafel staat [tussen|zwischen] het bed en de deur.","Die Lampe hängt über dem Tisch. Die Katze liegt unter dem Bett. Der Stuhl steht neben dem Schrank. Das Foto hängt an der Wand. Das Buch liegt auf dem Tisch. Der Tisch steht zwischen dem Bett und der Tür."]],
+perfectum:[["Gisteren","Gisteren heb ik [gewerkt|werken]. Daarna heb ik [gekookt|koken]. Eva [is|hebben oder zijn] om zes uur gekomen. We hebben samen [gegeten|eten] en wijn [gedronken|drinken]. Om tien uur is zij naar huis [gegaan|gaan]. Ik heb goed [geslapen|slapen].","Gestern habe ich gearbeitet. Danach habe ich gekocht. Eva ist um sechs Uhr gekommen. Wir haben zusammen gegessen und Wein getrunken. Um zehn Uhr ist sie nach Hause gegangen. Ich habe gut geschlafen."],
+["Een dag in Utrecht","We [zijn|hebben oder zijn] naar Utrecht gegaan. Tom [heeft|hebben oder zijn] veel foto's [gemaakt|maken]. Ik heb een boek [gekocht|kopen]. In de stad hebben we Lisa [gezien|zien]. We hebben lang [gepraat|praten].","Wir sind nach Utrecht gefahren. Tom hat viele Fotos gemacht. Ich habe ein Buch gekauft. In der Stadt haben wir Lisa gesehen. Wir haben lange geredet."]],
+imperfectum:[["Vroeger","Vroeger [woonde|wonen] ik in Duitsland. Ik [was|zijn] klein en wij [hadden|hebben] een grote tuin. Mijn oma [kookte|koken] elke dag. Mijn vader [werkte|werken] veel. Wij [speelden|spelen] altijd buiten. 's Avonds [ging|gaan] ik vroeg naar bed.","Früher wohnte ich in Deutschland. Ich war klein und wir hatten einen großen Garten. Meine Oma kochte jeden Tag. Mein Vater arbeitete viel. Wir spielten immer draußen. Abends ging ich früh ins Bett."],
+["Naar Leiden","Gisteren [wilde/wou|willen] ik naar Leiden. Ik [moest|moeten] lang op de trein wachten. Het [was|zijn] koud. Ik [kon|kunnen] mijn jas niet vinden. De trein [kwam|komen] om tien uur. In Leiden [zag|zien] ik Eva.","Gestern wollte ich nach Leiden. Ich musste lange auf den Zug warten. Es war kalt. Ich konnte meine Jacke nicht finden. Der Zug kam um zehn Uhr. In Leiden sah ich Eva."]],
+reflexief:[["Haast","Ik was [me/mij|mich] en drink snel koffie. Ik moet [me/mij|mich] haasten. Tom voelt [zich|sich] niet goed, hij blijft in bed. Maar ik heb [me/mij|mich] vergist: het is zondag! Wij verheugen [ons|uns] op een rustige dag. Verveel jij [je|dich] op zondag?","Ich wasche mich und trinke schnell Kaffee. Ich muss mich beeilen. Tom fühlt sich nicht gut, er bleibt im Bett. Aber ich habe mich geirrt: Es ist Sonntag! Wir freuen uns auf einen ruhigen Tag. Langweilst du dich am Sonntag?"],
+["Goede vrienden","Eva en Tom kennen [elkaar|sich, einander] al tien jaar. Ze helpen [elkaar|sich, einander] altijd. Eva herinnert [zich|sich] de eerste dag goed. Tom vergiste [zich|sich] in haar naam. Nu zien ze [elkaar|sich, einander] elke dag. Hoe voelen jullie [je|euch] hier?","Eva und Tom kennen sich schon zehn Jahre. Sie helfen einander immer. Eva erinnert sich gut an den ersten Tag. Tom irrte sich bei ihrem Namen. Jetzt sehen sie sich jeden Tag. Wie fühlt ihr euch hier?"]],
+scheidbaar:[["De ochtend","Ik [sta|opstaan, erster Teil] om zes uur [op|opstaan, zweiter Teil]. Om acht uur [belt|opbellen, erster Teil] Tom mij [op|opbellen, zweiter Teil]. De trein [komt|aankomen, erster Teil] om negen uur [aan|aankomen, zweiter Teil]. Tom wil vandaag [meekomen|meekomen].","Ich stehe um sechs Uhr auf. Um acht Uhr ruft Tom mich an. Der Zug kommt um neun Uhr an. Tom will heute mitkommen."],
+["Een uitnodiging","Gisteren ben ik laat [opgestaan|opstaan, Perfekt]. Toen heb ik Eva [opgebeld|opbellen, Perfekt]. Zij [nodigt|uitnodigen, erster Teil] mij vanavond [uit|uitnodigen, zweiter Teil]. Ik moet in Utrecht [overstappen|overstappen]. Het is koud. [Doe|aandoen, erster Teil] je jas [aan|aandoen, zweiter Teil]!","Gestern bin ich spät aufgestanden. Dann habe ich Eva angerufen. Sie lädt mich heute Abend ein. Ich muss in Utrecht umsteigen. Es ist kalt. Zieh deine Jacke an!"]],
+toekomst:[["Een nieuw huis","Volgende week [ga|gaan] ik verhuizen. Mijn vrienden [gaan|gaan] mij helpen. Tom zegt: Ik [zal|zullen] op tijd komen. Eva is er niet, zij [zal|zullen] wel moe zijn. In april [word|dreißig werden] ik dertig. Dan [gaan|gaan] we een feest geven.","Nächste Woche ziehe ich um. Meine Freunde werden mir helfen. Tom sagt: Ich werde pünktlich kommen. Eva ist nicht da, sie wird wohl müde sein. Im April werde ich dreißig. Dann werden wir ein Fest geben."],
+["Zes uur thuis","Ik ben [aan het koken|koken, gerade]. De kinderen zijn [aan het spelen|spelen, gerade]. Oma is [aan het lezen|lezen, gerade]. Wat ben jij [aan het doen|doen, gerade]? Kijk, het [gaat|gaan] regenen.","Ich koche gerade. Die Kinder spielen gerade. Oma liest gerade. Was machst du gerade? Schau, es wird regnen."]],
+bijzin:[["Waarom Nederlands?","Ik leer Nederlands, omdat ik in Haarlem [woon|wonen]. Ik denk dat het niet moeilijk [is|zijn]. Als ik tijd [heb|hebben], lees ik de krant. Toen ik klein [was|zijn], sprak ik alleen Duits. Ik weet niet [of|ob] Tom ook komt. Hij komt niet vaak, [want|denn] hij werkt veel.","Ich lerne Niederländisch, weil ich in Haarlem wohne. Ich denke, dass es nicht schwer ist. Wenn ich Zeit habe, lese ich die Zeitung. Als ich klein war, sprach ich nur Deutsch. Ich weiß nicht, ob Tom auch kommt. Er kommt nicht oft, denn er arbeitet viel."],
+["Een dag thuis","Ik blijf thuis, omdat ik [ziek ben|ziek + zijn]. Eva zegt dat ze [morgen komt|morgen + komen]. Dat is de vrouw [die|die oder dat] naast mij woont. Dit is het boek [dat|die oder dat] ik lees. [Hoewel|obwohl] het regent, gaat Tom met de fiets.","Ich bleibe zu Hause, weil ich krank bin. Eva sagt, dass sie morgen kommt. Das ist die Frau, die neben mir wohnt. Das ist das Buch, das ich lese. Obwohl es regnet, fährt Tom mit dem Fahrrad."]],
+er:[["In mijn straat","[Er is|es gibt, Einzahl] een bakker in mijn straat. [Er zijn|es gibt, Mehrzahl] ook twee supermarkten. Ken je Haarlem? Ja, ik woon [er|dort] al jaren. Hoeveel broers heb je? Ik heb [er|davon] twee. De bus komt zo. Ik wacht [erop|darauf].","Es gibt eine Bäckerei in meiner Straße. Es gibt auch zwei Supermärkte. Kennst du Haarlem? Ja, ich wohne dort schon seit Jahren. Wie viele Brüder hast du? Ich habe zwei. Der Bus kommt gleich. Ich warte darauf."],
+["Het pakje","Er [ligt|liggen] een pakje op tafel. Wat zit [erin|darin]? Er [zitten|zitten] twee boeken in. Ik heb [er|davon] al één gelezen. Morgen vertel ik [erover|darüber]. [Er zijn|es gibt, Mehrzahl] nog meer boeken van deze schrijver.","Auf dem Tisch liegt ein Päckchen. Was ist darin? Es sind zwei Bücher darin. Eins davon habe ich schon gelesen. Morgen erzähle ich davon. Es gibt noch mehr Bücher von diesem Autor."]]
+};
 
 // {Wort|Übersetzung} wird antippbar. Fragen: [Frage, richtig, falsch, falsch]
 const TEKSTEN = [
@@ -1672,7 +1743,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=()=>iso(new Date()),add=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return iso(x)},diff=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const blank=()=>({v:1,start:today(),w:{},s:{},g:{},tests:[],j:[],own:[],days:{},rd:{},dg:{},ex:[],tm:{}});
+const blank=()=>({v:1,start:today(),w:{},s:{},g:{},tests:[],j:[],own:[],days:{},rd:{},dg:{},lt:{},ex:[],tm:{}});
 let S=blank(),stored=true,V={tab:"heute"};
 try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){stored=false}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));stored=true}catch(e){stored=false}};
@@ -1688,8 +1759,8 @@ const st=w=>S.w[w.nl],due=()=>W.filter(w=>st(w)&&st(w).d<=today()),isOwn=w=>w.t=
 const left=()=>Math.max(0,diff(today(),GOAL));
 // 15 neue pro Tag, rund 100 pro Woche. Pause bei Stau, an Flugtagen und in den letzten zwei Wochen vor dem Ziel.
 const NEU=15,STAU=90,pause=()=>day().short?"heute nur wiederholen":left()>0&&left()<=14?"Endspurt, nur noch wiederholen":due().length>STAU?"erst den Stau abbauen, dann neue":"";
-const newLeft=()=>pause()?0:Math.max(0,NEU-W.filter(w=>st(w)?.n===today()).length);
-function grade(w,ok,known){const o=st(w)||{b:0,n:today()};o.b=known?4:ok?Math.min(5,o.b+1):0;o.d=add(today(),ok?IV[o.b]:0);o.t=Date.now();S.w[w.nl]=o;save()}
+const newLeft=()=>pause()?0:Math.max(0,NEU-W.filter(w=>st(w)?.n===today()&&!st(w).k).length);
+function grade(w,ok,known){const o=st(w)||{b:0,n:today()};o.b=known?4:ok?Math.min(5,o.b+1):0;o.d=add(today(),known?14+(Math.random()*28|0):ok?IV[o.b]:0);if(known)o.k=1;o.t=Date.now();S.w[w.nl]=o;save()}
 function rec(k,ok){if(!k)return;const o=S.s[k]??={r:[]};o.r.push(ok?1:0);o.r=o.r.slice(-20);o.t=Date.now();save()}
 const areas=()=>[...Object.keys(byT).map(t=>["w:"+t,t]),["a:dehet","de oder het bei Vokabeln"],["h:luister","Hören: Sätze verstehen"],["h:dictee","Hören: Diktat"],...GRAMMATICA.map(g=>["g:"+g.id,g.t])];
 const pct=k=>{const r=S.s[k]?.r;return r?.length?r.reduce((a,b)=>a+b,0)/r.length:null};
@@ -1732,7 +1803,7 @@ function qArea(k,n){if(k==="h:luister")return shuf(HOREN).slice(0,n).map(qHear);
  return shuf(byT[k.slice(2)]||[]).slice(0,n).map(w=>qWord(w))}
 
 // Tagesplan
-const PLAN={lang:[["w","Wörter wiederholen und neue lernen",20,"cards"],["g","Grammatik: nächstes Thema",10,"nextg"],["l","Einen Text lesen, dann laut vorlesen",10,"nextt"],["h","Hörtraining",5,"hear"],["s","Drei Sätze ins Tagebuch schreiben",10,"diary"],["t","Schwächen üben",5,"weak"]],kurz:[["w","Wörter wiederholen",10,"cards"],["l","Einen Text laut lesen",5,"nextt"]]};
+const PLAN={lang:[["w","Wörter wiederholen und neue lernen",20,"cards"],["g","Grammatik: nächstes Thema mit Lückentext",10,"nextg"],["l","Einen Text lesen, dann laut vorlesen",10,"nextt"],["h","Hörtraining",5,"hear"],["s","Drei Sätze ins Tagebuch schreiben",10,"diary"],["t","Schwächen üben",5,"weak"]],kurz:[["w","Wörter wiederholen",10,"cards"],["l","Einen Text laut lesen",5,"nextt"]]};
 const day=(d=today())=>S.days[d]||{k:[],short:false},news=()=>NIEUWS.find(n=>n.id===NIEUWS_DAG[new Date().getDay()]),plan=o=>o.short?PLAN.kurz:PLAN.lang.map(p=>p[0]==="l"&&news()?["l",news().kort,10,"news"]:p[0]==="s"&&[2,4,6].includes(new Date().getDay())?["s","Einen Alltagsdialog laut sprechen",10,"nextd"]:p),full=(o,d=today())=>plan(o).every(p=>o.k.includes(p[0])||p[0]==="h"&&d<="2026-12-28");
 function done(k){const o=day();if(!o.k.includes(k))o.k.push(k);o.t=Date.now();S.days[today()]=o;save()}
 function streak(){let n=0,d=today();if(!full(day()))d=add(d,-1);while(S.days[d]&&full(S.days[d],d)){n++;d=add(d,-1)}return n}
@@ -1766,20 +1837,20 @@ heute(){const o=day(),pl=plan(o),p=progress(),e=expected(),l=left(),s=streak(),w
  <h2>Tipps für mehr Praxis</h2><div class="two">${TIPPS.map(([t,x])=>`<section><h3>${t}</h3>${x.map(([a,b])=>`<p><b>${a}.</b> ${b}</p>`).join("")}</section>`).join("")}</div>
  <h2>Laptop und Handy abgleichen</h2><p>Dein Stand liegt nur auf diesem Gerät. Kopiere ihn hier und füge ihn auf dem anderen Gerät ein. Beide Stände werden zusammengeführt. Mach das auch als Sicherung, etwa einmal pro Woche.</p>
  <div class="row"><button data-a="copy">Stand kopieren</button><span id="cm" class="m" role="status"></span></div><label for="imp">Stand vom anderen Gerät</label><textarea id="imp" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button data-a="import">Zusammenführen</button><span id="im" class="m" role="status"></span></div>
- ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 29.12.2026, 10:29</p></main>`},
+ ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 29.12.2026, 10:36</p></main>`},
 woorden(){if(V.cards)return cards();if(V.topic)return topic();
  return top_("Wörter",`${due().length} fällig, ${pause()||newLeft()+" neue für heute"}`)+`<main><div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
  <h2>Themen</h2>${Object.keys(byT).map(t=>{const n=byT[t].filter(w=>st(w)?.b>=3).length;return `<button class="li" data-a="topic" data-v="${esc(t)}"><span>${esc(t)}<small>${n} von ${byT[t].length} sitzen</small></span><span style="width:90px">${bar(n/byT[t].length)}</span></button>`}).join("")}
  <h2>Eigene Wörter aus deinem Lehrbuch</h2><p>Eine Zeile pro Wort: <b>de sleutel = der Schlüssel</b></p><p class="m">Am iPhone kannst du Text direkt aus einem Foto kopieren: Finger auf den Text halten, dann „Kopieren“.</p>${ownBox("Wörter")}
  ${S.own.filter(o=>!o.del).slice(-50).reverse().map(o=>`<div class="li"><span>${esc(o.nl)}<small>${esc(o.de)}</small></span><button data-a="delown" data-v="${esc(o.id)}">Löschen</button></div>`).join("")}</main>`},
-gram(){if(V.id){const g=GRAMMATICA.find(g=>g.id===V.id),r=S.g[g.id];return top_(g.t)+`<main>${rule(g)}<p class="m">${g.x.length} Übungen insgesamt, pro Runde 10 gemischt. Falsche kommen wieder.</p><div class="row"><button class="p" data-a="gq" data-v="${g.id}">10 Übungen starten</button><button data-a="nav" data-v="gram">Alle Themen</button></div>${r?`<p class="m">Bestes Ergebnis: ${Math.round(r.best*100)} Prozent. Ab 70 Prozent gilt das Thema als geschafft.</p>`:""}</main>`}
- return top_("Grammatik","16 Themen von A1 bis A2, am besten der Reihe nach")+`<main>${GRAMMATICA.map((g,i)=>`<button class="li" data-a="gram" data-v="${g.id}"><span>${i+1}. ${g.t}</span><span class="m">${S.g[g.id]?Math.round(S.g[g.id].best*100)+" %":"neu"}</span></button>`).join("")}</main>`},
+gram(){if(V.gap)return gapV();if(V.id){const g=GRAMMATICA.find(g=>g.id===V.id),r=S.g[g.id];return top_(g.t)+`<main>${rule(g)}<p class="m">${g.x.length} Übungen insgesamt, pro Runde 10 gemischt. Falsche kommen wieder.</p><div class="row"><button class="p" data-a="gq" data-v="${g.id}">10 Übungen starten</button><button data-a="gap" data-v="${g.id}">Lückentext</button><button data-a="nav" data-v="gram">Alle Themen</button></div>${r?`<p class="m">Bestes Ergebnis: ${Math.round(r.best*100)} Prozent. Ab 70 Prozent gilt das Thema als geschafft.</p>`:""}</main>`}
+ return top_("Grammatik",`${GRAMMATICA.length} Themen von A1 bis A2. Jedes baut auf den vorigen auf, also am besten der Reihe nach.`)+`<main>${GRAMMATICA.map((g,i)=>`<button class="li" data-a="gram" data-v="${g.id}"><span>${i+1}. ${g.t}<small>Passt zu Kapitel ${g.k} in deinem Buch</small></span><span class="m">${S.g[g.id]?Math.round(S.g[g.id].best*100)+" %":"neu"}</span></button>`).join("")}</main>`},
 lezen(){if(V.id){const t=TEKSTEN.find(t=>t.id===V.id);return top_(t.t,`${t.k}, Niveau ${t.n}. Tippe auf unterstrichene Wörter.`)+`<main><div class="txt" lang="nl">${t.x.split("\n\n").map(p=>`<p>${p.replace(/\{([^|]+)\|([^}]+)\}/g,(_,a,b)=>`<span class="g" role="button" tabindex="0" data-a="gloss" data-g="${b}">${a}</span>`)}</p>`).join("")}</div><div class="row"><button data-a="saytext">Vorlesen</button><button class="p" data-a="tq" data-v="${t.id}">Fragen beantworten</button><button data-a="nav" data-v="lezen">Zurück</button></div></main>`}
  if(V.diary)return diary();if(V.news)return newsV();if(V.dia)return diaV();
  const L=k=>TEKSTEN.filter(t=>t.k===k).map(t=>`<button class="li" data-a="text" data-v="${t.id}"><span lang="nl">${t.t}<small>Niveau ${t.n}</small></span><span class="m">${S.rd[t.id]?"gelesen":"neu"}</span></button>`).join("");
  return top_("Praxis","Hören, sprechen, lesen und schreiben")+`<main><h2>Hören</h2><p>Die App spricht, du verstehst. Mit Kopfhörern geht es am besten.</p><div class="row"><button class="p" data-a="area" data-v="h:luister">Sätze verstehen</button><button data-a="area" data-v="h:dictee">Diktat</button></div><p>Sprechtempo:</p><div class="row seg">${[[.65,"Langsam"],[.8,"Mittel"],[.95,"Normal"]].map(([v,n])=>`<button data-a="speed" data-v="${v}" aria-pressed="${spd()===v}">${n}</button>`).join("")}</div><p>Stimme für Hörtraining und Dialoge:</p><div class="row seg"><button data-a="voice" data-v="app" aria-pressed="${appV()&&set()==="app"}">Klare Frauenstimme (Belgien)</button><button data-a="voice" data-v="pim" aria-pressed="${set()==="pim"}">Klare Männerstimme (Niederlande)</button>${uniq().map(v=>`<button data-a="voice" data-v="${esc(v.voiceURI)}" aria-pressed="${!appV()&&v===voice}">Gerät: ${esc(v.name)}${/BE/i.test(v.lang)?" (Belgien)":""}</button>`).join("")}</div><h2>Sprechen: Alltagsdialoge</h2>${DIALOGEN.map(d=>`<button class="li" data-a="dia" data-v="${d.id}"><span>${d.t}<small>${d.r}</small></span><span class="m">${S.dg[d.id]?Math.round(S.dg[d.id].best*100)+" %":"neu"}</span></button>`).join("")}<h2>Geschichten</h2>${L("Text")}<h2>Nachrichten in leichter Sprache</h2>${NIEUWS.map(n=>`<button class="li" data-a="news" data-v="${n.id}"><span lang="nl">${n.t}<small lang="de">${n.d}</small></span><span class="m">online</span></button>`).join("")}<h2>Kurze Texte über die Niederlande</h2>${L("Journal")}<h2>Dein Tagebuch</h2><p>Mit Beispielen, die du auf dich abändern kannst.</p><button class="p" data-a="diary">Tagebuch öffnen</button></main>`},
 test(){if(V.write)return writeV();if(V.xr)return examRes();if(V.res){const by={};for(const r of V.res){const o=by[r.k]??=[0,0];o[1]++;o[0]+=r.ok}const nm=Object.fromEntries(areas()),ok=V.res.filter(r=>r.ok).length,bad=V.res.filter(r=>!r.ok);
- return top_(`${ok} von ${V.res.length} richtig`,V.res.length&&ok/V.res.length>=.8?"Stark. Weiter so.":"Jetzt weißt du, was du als Nächstes übst.")+`<main>${bad.length?`<h2>Das war falsch</h2>${bad.map(r=>`<div class="li"><span><b>${esc(r.q)}</b><small>Richtig: ${esc(r.a)}. Deine Antwort: ${esc(r.g||"keine")}</small></span><button data-a="area" data-v="${esc(r.k)}" aria-label="${esc(nm[r.k]||"")} üben">Üben</button></div>`).join("")}`:"<p>Alles richtig.</p>"}<div class="row"><button class="p" data-a="nav" data-v="heute">Zum Tagesplan</button><button data-a="nav" data-v="test">Alle Bereiche</button></div></main>`}
+ return top_(`${ok} von ${V.res.length} richtig`,V.res.length&&ok/V.res.length>=.8?"Stark. Weiter so.":"Jetzt weißt du, was du als Nächstes übst.")+`<main>${bad.length?`<h2>Das war falsch</h2>${bad.map(r=>`<div class="li"><span><b>${esc(r.q)}</b><small>Richtig: ${esc(r.a)}. Deine Antwort: ${esc(r.g||"keine")}</small></span><button data-a="area" data-v="${esc(r.k)}" aria-label="${esc(nm[r.k]||"")} üben">Üben</button></div>`).join("")}`:"<p>Alles richtig.</p>"}<div class="row">${V.gid?`<button class="p" data-a="gap" data-v="${V.gid}">Weiter mit dem Lückentext</button><button data-a="nav" data-v="heute">Zum Tagesplan</button>`:`<button class="p" data-a="nav" data-v="heute">Zum Tagesplan</button>`}<button data-a="nav" data-v="test">Alle Bereiche</button></div></main>`}
  const a=areas().filter(([k])=>S.s[k]).sort((x,y)=>pct(x[0])-pct(y[0]));
  const e=expected(),q=progress(),mon=add(today(),-((new Date().getDay()+6)%7)),wk=[...Array(8)].map((_,i)=>add(mon,-7*(7-i))).filter(d=>add(d,6)>=S.start),inw=(d,x)=>x>=d&&x<=add(d,6),lab=d=>`${d.slice(8)}.${d.slice(5,7)}.`,
  nw=d=>W.filter(w=>st(w)&&inw(d,st(w).n)).length,mi=d=>Math.round(Object.entries(S.tm).filter(([k])=>inw(d,k)).reduce((a,[,v])=>a+Object.values(v).reduce((x,y)=>x+y,0),0)/60),hm=m=>m<60?`${m} Min`:`${m/60|0} Std ${m%60} Min`,rw=(l,b,v)=>`<div class="row" style="flex-wrap:nowrap"><span style="width:62px;flex:none">${l}</span><span style="flex:1">${b}</span><b style="width:104px;flex:none;text-align:right">${v}</b></div>`;
@@ -1794,7 +1865,7 @@ test(){if(V.write)return writeV();if(V.xr)return examRes();if(V.res){const by={}
 };
 function cards(){const c=V.cards,w=c.q[0];if(!w)return top_("Karten geschafft",`${c.n} Karten in dieser Runde`)+`<main><div class="row"><button class="p" data-a="nav" data-v="heute">Zum Tagesplan</button><button data-a="cards">Noch eine Runde</button></div></main>`;
  const nw=!st(w),f=c.rev?w.de:w.nl,b=c.rev?w.nl:w.de;
- return top_(nw?"Neues Wort":"Wiederholen",`${c.q.length} übrig, Thema ${esc(w.t)}`)+`<main><button class="card" style="width:100%" data-a="flip">${esc(f)}${V.flip?`<small style="font-size:.8em">${esc(b)}</small>`:"<small style='font-size:16px'>Tippen zum Umdrehen</small>"}</button><div class="row">${V.flip?`<button data-a="rate" data-v="0">Nicht gewusst</button><button class="p" data-a="rate" data-v="1">Gewusst</button>${nw?'<button data-a="rate" data-v="2">Kenne ich längst</button>':""}`:""}${V.flip||!c.rev?`<button data-a="say" data-v="${esc(w.nl)}">Anhören</button>`:""}</div><p class="m kb">Tastatur: Enter deckt auf und bestätigt, Pfeiltasten wechseln die Antwort.</p><p class="row"><button data-a="rev">${c.rev?"Deutsch zuerst":"Niederländisch zuerst"}: wechseln</button><button data-a="nav" data-v="woorden">Beenden</button></p></main>`}
+ return top_(nw?"Neues Wort":"Wiederholen",`${c.q.length} übrig, Thema ${esc(w.t)}`)+`<main><button class="card" style="width:100%" data-a="flip">${esc(f)}${V.flip?`<small style="font-size:.8em">${esc(b)}</small>`:"<small style='font-size:16px'>Tippen zum Umdrehen</small>"}</button><div class="row">${V.flip?`<button data-a="rate" data-v="0">Nicht gewusst</button><button class="p" data-a="rate" data-v="1">Gewusst</button>${nw?'<button data-a="rate" data-v="2">Kenne ich längst</button>':""}`:""}${V.flip||!c.rev?`<button data-a="say" data-v="${esc(w.nl)}">Anhören</button>`:""}</div>${nw?'<p class="m">„Kenne ich längst“ überspringt das Wort für ein paar Wochen. Es zählt nicht zu deinen 15 neuen am Tag.</p>':""}<p class="m kb">Tastatur: Enter deckt auf und bestätigt, Pfeiltasten wechseln die Antwort.</p><p class="row"><button data-a="rev">${c.rev?"Deutsch zuerst":"Niederländisch zuerst"}: wechseln</button><button data-a="nav" data-v="woorden">Beenden</button></p></main>`}
 function topic(){const t=V.topic;return top_(esc(t))+`<main><div class="row"><button class="p" data-a="tcards" data-v="${esc(t)}">Karten</button><button data-a="ttype" data-v="${esc(t)}">Tippen</button><button data-a="area" data-v="w:${esc(t)}">Quiz</button><button data-a="nav" data-v="woorden">Zurück</button></div>${(byT[t]||[]).map(w=>`<div class="li"><span lang="nl"><b>${esc(w.nl)}</b><small lang="de">${esc(w.de)}</small></span><button data-a="say" data-v="${esc(w.nl)}" aria-label="${esc(w.nl)} anhören">Anhören</button></div>`).join("")}</main>`}
 const ownBox=l=>`<label for="own">${l}</label><textarea id="own" autocapitalize="off">${esc(S.ownDraft||"")}</textarea><div class="row"><button data-a="addown">Hinzufügen</button><span id="om" class="m" role="status">${esc(V.msg||"")}</span></div>`;
 function newsV(){const n=NIEUWS.find(n=>n.id===V.news);return top_(n.t,n.d)+`<main><div class="row">${n.l.map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">${a} öffnen</a>`).join("")}</div><p class="m">Dafür brauchst du Internet. Beim Öffnen verlässt du die App, der Anbieter sieht dann deinen Aufruf.</p><h2>So machst du es</h2><p><b>1.</b> Einmal ohne Pause durchgehen. Worum geht es ungefähr?</p><p><b>2.</b> Eine Meldung wiederholen und drei neue Wörter notieren.</p><p><b>3.</b> Die Meldung laut in zwei Sätzen erzählen: „Het gaat over ...“</p>${ownBox("Drei neue Wörter, zum Beispiel: de regering = die Regierung")}<div class="row"><button class="p" data-a="newsdone">Erledigt</button><button data-a="nextt">Kein Internet? Text aus der App</button><button data-a="nav" data-v="lezen">Zurück</button></div></main>`}
@@ -1805,6 +1876,13 @@ const XN={l:"Lesen",h:"Hören",g:"Wörter und Grammatik",s:"Schreiben (selbst be
 function examRes(){const x=V.xr,p=Object.keys(XN).filter(k=>x[k]!=null),lo=[...p].sort((a,b)=>x[a]-x[b])[0];return top_("Dein A2-Probetest",p.every(k=>x[k]>=.7)?"Alle Teile über 70 Prozent. Du bist gut unterwegs.":`Am meisten bringt dir jetzt: ${XN[lo]}`)+`<main>${p.map(k=>`<p>${XN[k]}: <b>${Math.round(x[k]*100)} Prozent</b></p>${bar(x[k],x[k]<.7?"low":"")}`).join("")}${x.h==null?"<p>Hören wurde übersprungen, weil dieses Gerät keine niederländische Stimme hat.</p>":""}${V.res.some(r=>!r.ok)?`<h2>Das war falsch</h2>${V.res.filter(r=>!r.ok).map(r=>`<div class="li"><span><b>${esc(r.q)}</b><small>Richtig: ${esc(r.a)}. Deine Antwort: ${esc(r.g||"keine")}</small></span></div>`).join("")}`:""}<p class="m">Das ist eine Übung und keine offizielle Prüfung. Zeig deinen Text am besten deiner Lehrerin.</p><button class="p" data-a="nav" data-v="heute">Zum Tagesplan</button></main>`}
 function diary(){const i=V.ex??S.j.filter(x=>!x.del).length%DAGBOEK.length,d=DAGBOEK[i];V.ex=i;return top_("Tagebuch","Drei bis fünf einfache Sätze genügen")+`<main><div class="box"><b lang="nl">Beispiel: ${d[0]}</b><p lang="nl">${d[1]}</p><div class="row"><button data-a="say" data-v="${esc(d[1])}">Anhören</button><button data-a="nextex">Anderes Beispiel</button></div></div><label for="jt">${d[2]}</label><textarea id="jt" lang="nl" placeholder="Vandaag ...">${esc(S.draft||"")}</textarea><div class="row"><button class="p" data-a="savej">Speichern</button><button data-a="nav" data-v="lezen">Zurück</button></div>
  <p class="m">Die App prüft deine Sätze nicht. Lies sie laut oder zeig sie deiner Lehrerin.</p>${S.j.filter(x=>!x.del).reverse().map(x=>`<div class="li"><span><small>${new Date(x.t).toLocaleDateString("de-DE")}</small><span lang="nl" style="white-space:pre-wrap">${esc(x.x)}</span></span><button data-a="delj" data-v="${esc(x.id)}">Löschen</button></div>`).join("")}</main>`}
+// Lückentexte: [richtig/auch richtig|Hinweis]
+const gaps=t=>[...t.matchAll(/\[([^|\]]+)\|([^\]]+)\]/g)].map(m=>({a:m[1].split("/"),h:m[2]}));
+function gapV(){const p=V.gap,L=LUECKEN[p.id],[t,x,de]=L[p.i],G=gaps(x),g=GRAMMATICA.find(g=>g.id===p.id);let n=-1;const c=p.ans&&p.ok.filter(Boolean).length;
+ const body=x.split(/(\[[^\]]+\])/).map(s=>{if(s[0]!=="[")return esc(s);const q=G[++n];return p.ans?p.ok[n]?`<b class="good">${esc(q.a[0])}</b>`:`${p.ans[n]?`<span class="bad">${esc(p.ans[n])}</span>`:""}<b>${esc(q.a[0])}</b> <small lang="de">(${esc(q.h)})</small>`:`<input class="gi" size="${Math.max(5,q.a[0].length+2)}" aria-label="Lücke ${n+1}, ${esc(q.h)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next"> <small lang="de">(${esc(q.h)})</small>`}).join("");
+ return top_(esc(t),`Lückentext ${p.i+1} von ${L.length} zu: ${g.t}`)+`<main>${p.ans?`<p class="q" role="status">${c} von ${G.length} richtig</p>`:"<p>Fülle die Lücken aus. In Klammern steht, was hineingehört, meist in der Grundform.</p>"}<form id="f"><div class="gap" lang="nl">${body}</div>${p.ans?"":'<div class="row"><button class="p">Prüfen</button></div>'}</form>
+ ${p.ans?`<div class="box"><b>Übersetzung</b><p>${esc(de)}</p></div><div class="row"><button class="p" id="nx" data-a="gap" data-v="${p.id}">${p.i+1<L.length?"Nächster Lückentext":"Von vorn"}</button><button data-a="gapre">Diesen noch einmal</button></div>`:""}<details class="box"><summary>Regel ansehen</summary>${rule(g)}</details><p><button data-a="gram" data-v="${p.id}">Zurück zum Thema</button></p></main>`}
+function gapCheck(){const p=V.gap;if(p.ans)return;const G=gaps(LUECKEN[p.id][p.i][1]);p.ans=[...document.querySelectorAll(".gi")].map(e=>e.value.trim());p.ok=G.map((q,i)=>q.a.some(a=>norm(a)===norm(p.ans[i])));for(const o of p.ok)rec("g:"+p.id,o);const k=p.id+p.i,b=p.ok.filter(Boolean).length/G.length;S.lt[k]={best:Math.max(S.lt[k]?.best||0,b),t:Date.now()};done("g");draw();scrollTo(0,0)}
 function quizV(){const z=V.quiz,q=z.qs[z.i],a=z.ans;return top_(esc(z.t),`${q.again?"Noch einmal: ":""}Frage ${z.i+1} von ${z.qs.length}`)+`<main>${bar(z.i/z.qs.length)}<p class="m">${esc(z.test?"":q.sub||"")}${z.test&&q.w?esc(q.sub):""}</p>${q.txt?`<div class="box" lang="nl"><b>${esc(q.tt)}</b><p style="white-space:pre-line">${esc(q.txt)}</p></div>`:""}${q.hear?`${z.i===0?noVoice():""}<div class="row">${z.test?`<button data-a="replay" ${z.plays>=2?"disabled":""}>${z.plays>=2?"Zweimal gehört":"Noch einmal hören"}</button>`:`<button data-a="say" data-v="${esc(q.hear)}">Abspielen</button><button data-a="slow" data-v="${esc(q.hear)}">Sehr langsam</button>${q.o&&a==null&&z.show!==z.i?`<button data-a="showtxt">Text mitlesen</button>`:""}`}</div>${q.o&&!z.test&&z.show===z.i&&a==null?`<div class="box" lang="nl"><b>${esc(q.hear)}</b></div>`:""}`:""}<p class="q">${esc(q.q)}</p>
  ${q.o?`<div class="opts">${q.o.map((o,i)=>`<button data-a="ans" data-v="${i}" ${a!=null?"disabled":""} class="${a!=null&&o===q.a?"good":a!=null&&o===a?"bad":""}">${esc(o)}</button>`).join("")}</div>`:`<form id="f"><input id="ti" aria-label="Antwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${a!=null?"disabled":""} value="${esc(a||"")}"><div class="row">${a==null?'<button class="p">Prüfen</button>':""}</div></form>`}
  ${a!=null?`<div class="box" role="status"><b class="${z.ok?"":"no"}">${z.ok?"Richtig":"Richtig wäre: "+esc(q.a)}</b><p>${esc(q.e||"")}</p></div><div class="row"><button class="p" id="nx" data-a="next">Weiter</button>${q.say?`<button data-a="say" data-v="${esc(q.say)}">Anhören</button>`:""}</div>`:""}${q.gid&&!z.test?`<details class="box"><summary>Regel ansehen</summary>${rule(GRAMMATICA.find(g=>g.id===q.gid))}</details>`:""}<p><button data-a="quit">Abbrechen</button></p></main>`}
@@ -1818,24 +1896,24 @@ function next(){const z=V.quiz;if(++z.i<z.qs.length){z.ans=null;draw();return sc
  if(z.exam){V={tab:"test",write:{set:z.set,res:z.res}};draw();return scrollTo(0,0)}
  const s=z.res.reduce((a,r)=>a+r.ok,0)/z.res.length;if(z.gid){const o=S.g[z.gid]||{best:0};S.g[z.gid]={best:Math.max(o.best,s),t:Date.now()};done("g")}
  if(z.test)S.tests.push({id:Date.now(),d:today(),s});if(z.test||z.weak)done("t");if(z.type)done("w");if(z.hear)done("h");if(z.read){S.rd[z.read]=Date.now();done("l")}save();
- if(z.read)return go("lezen");V={tab:"test",res:z.res};draw();scrollTo(0,0)}
+ if(z.read)return go("lezen");V={tab:"test",res:z.res,gid:z.gid};draw();scrollTo(0,0)}
 function startCards(list){const q=list||[...shuf(due()).slice(0,day().short?45:STAU),...fresh().slice(0,newLeft())];V={tab:"woorden",cards:{q:q.length?q:shuf(W.filter(w=>st(w))).slice(0,15),n:0,rev:S.rev}};draw();scrollTo(0,0)}
 const merge=(A,B)=>{const nt=(a,b)=>{const o={...a};for(const k in b)if(!Object.hasOwn(o,k)||(b[k].t||0)>(o[k].t||0))o[k]=b[k];return o},ids=(a,b)=>{const m=new Map();for(const x of[...a,...b]){const y=m.get(x.id);if(!y||x.del)m.set(x.id,x)}return[...m.values()].sort((x,y)=>(x.t||x.id)-(y.t||y.id))};
  const best=(a,b)=>{const g=nt(a,b);for(const k in g)g[k]={...g[k],best:Math.max(a[k]?.best||0,b[k]?.best||0)};return g};
  const g=nt(A.g,B.g);for(const k in g)g[k]={...g[k],best:Math.max(A.g[k]?.best||0,B.g[k]?.best||0)};
  const days=nt(A.days,B.days);for(const k in days)days[k]={...days[k],k:[...new Set([...(A.days[k]?.k||[]),...(B.days[k]?.k||[])])]};
- return{...A,start:A.start<B.start?A.start:B.start,w:nt(A.w,B.w),s:nt(A.s,B.s),g,days,tests:ids(A.tests,B.tests),j:ids(A.j,B.j),own:ids(A.own,B.own),rd:{...A.rd,...B.rd},tm:(()=>{const t={...A.tm};for(const d in B.tm){t[d]={...t[d]};for(const k in B.tm[d])t[d][k]=Math.max(t[d][k]||0,B.tm[d][k])}return t})(),dg:best(A.dg,B.dg),ex:ids(A.ex,B.ex)}};
+ return{...A,start:A.start<B.start?A.start:B.start,w:nt(A.w,B.w),s:nt(A.s,B.s),g,days,tests:ids(A.tests,B.tests),j:ids(A.j,B.j),own:ids(A.own,B.own),rd:{...A.rd,...B.rd},tm:(()=>{const t={...A.tm};for(const d in B.tm){t[d]={...t[d]};for(const k in B.tm[d])t[d][k]=Math.max(t[d][k]||0,B.tm[d][k])}return t})(),dg:best(A.dg,B.dg),lt:best(A.lt,B.lt),ex:ids(A.ex,B.ex)}};
 // Fremde Daten nur in erwarteter Form übernehmen
 function clean(x){if(!x||x.v!==1)throw 0;const D=/^\d{4}-\d\d-\d\d$/,N=v=>Number.isFinite(+v)?+v:0,o=blank(),E=y=>Object.entries(y||{}).filter(([k])=>k!=="__proto__");if(D.test(x.start))o.start=x.start;
- for(const[k,v]of E(x.w))if(D.test(v.d))o.w[k]={b:Math.min(5,Math.max(0,N(v.b)|0)),d:v.d,n:D.test(v.n)?v.n:v.d,t:N(v.t)};
+ for(const[k,v]of E(x.w))if(D.test(v.d))o.w[k]={b:Math.min(5,Math.max(0,N(v.b)|0)),d:v.d,n:D.test(v.n)?v.n:v.d,t:N(v.t),...(v.k?{k:1}:{})};
  for(const[k,v]of E(x.s))if(Array.isArray(v.r))o.s[k]={r:v.r.slice(-20).map(i=>i?1:0),t:N(v.t)};for(const[k,v]of E(x.g))o.g[k]={best:Math.min(1,N(v.best)),t:N(v.t)};
  for(const[k,v]of E(x.days))if(D.test(k)&&Array.isArray(v.k))o.days[k]={k:v.k.map(String),short:!!v.short,t:N(v.t)};for(const[k,v]of E(x.rd))o.rd[k]=N(v);
- for(const[k,v]of E(x.tm))if(D.test(k))o.tm[k]=Object.fromEntries(E(v).map(([a,b])=>[a,Math.min(86400,Math.max(0,N(b)))]));for(const[k,v]of E(x.dg))o.dg[k]={best:Math.min(1,N(v.best)),t:N(v.t)};const F=v=>v==null?null:Math.min(1,N(v));o.ex=(x.ex||[]).filter(t=>D.test(t.d)).map(t=>({id:N(t.id),d:t.d,l:F(t.l),h:F(t.h),g:F(t.g),s:F(t.s)}));
+ for(const[k,v]of E(x.tm))if(D.test(k))o.tm[k]=Object.fromEntries(E(v).map(([a,b])=>[a,Math.min(86400,Math.max(0,N(b)))]));for(const[k,v]of E(x.dg))o.dg[k]={best:Math.min(1,N(v.best)),t:N(v.t)};for(const[k,v]of E(x.lt))o.lt[k]={best:Math.min(1,N(v.best)),t:N(v.t)};const F=v=>v==null?null:Math.min(1,N(v));o.ex=(x.ex||[]).filter(t=>D.test(t.d)).map(t=>({id:N(t.id),d:t.d,l:F(t.l),h:F(t.h),g:F(t.g),s:F(t.s)}));
  o.tests=(x.tests||[]).filter(t=>D.test(t.d)).map(t=>({id:N(t.id),d:t.d,s:Math.min(1,N(t.s))}));o.j=(x.j||[]).map(j=>({id:String(j.id),t:N(j.t),x:String(j.x),...(j.del?{del:1}:{})}));o.own=(x.own||[]).map(j=>({id:String(j.id),t:N(j.t),nl:String(j.nl),de:String(j.de),...(j.del?{del:1}:{})}));return o}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const A={reload:()=>location.reload(),nav:v=>go(v),len(v){const o=day();o.short=v==="1";o.t=Date.now();S.days[today()]=o;save();draw()},tick(v){const o=day();o.k=o.k.includes(v)?o.k.filter(x=>x!==v):[...o.k,v];o.t=Date.now();S.days[today()]=o;save();draw()},
- cards:()=>startCards(),tcards:t=>startCards(shuf(byT[t]).slice(0,25)),flip(){V.flip=!V.flip;draw()},rev(){S.rev=V.cards.rev=!V.cards.rev;V.flip=false;save();draw()},
- rate(v){const c=V.cards,w=c.q.shift(),ok=v!=="0";grade(w,ok,v==="2");rec("w:"+w.t,ok);if(!ok)c.q.splice(Math.min(4,c.q.length),0,w);c.n++;V.flip=false;if(!c.q.length)done("w");draw()},
+const A={gap(id){(S.seen??={})[id]=1;save();const L=LUECKEN[id],i=V.gap?.id===id?(V.gap.i+1)%L.length:L.map((_,i)=>i).sort((a,b)=>(S.lt[id+a]?.best??-1)-(S.lt[id+b]?.best??-1))[0];go("gram",{gap:{id,i}});$(".gi")?.focus({preventScroll:true})},gapre(){const{id,i}=V.gap;go("gram",{gap:{id,i}});$(".gi")?.focus({preventScroll:true})},reload:()=>location.reload(),nav:v=>go(v),len(v){const o=day();o.short=v==="1";o.t=Date.now();S.days[today()]=o;save();draw()},tick(v){const o=day();o.k=o.k.includes(v)?o.k.filter(x=>x!==v):[...o.k,v];o.t=Date.now();S.days[today()]=o;save();draw()},
+ cards:()=>startCards(),tcards:t=>{startCards(shuf(byT[t]).slice(0,25));V.cards.t=1},flip(){V.flip=!V.flip;draw()},rev(){S.rev=V.cards.rev=!V.cards.rev;V.flip=false;save();draw()},
+ rate(v){const c=V.cards,w=c.q.shift(),ok=v!=="0";const nw=!st(w);grade(w,ok,v==="2");if(v==="2"&&nw&&!c.t&&c.q.filter(x=>!st(x)).length<newLeft()){const f=fresh().find(x=>!c.q.includes(x));if(f)c.q.push(f)}rec("w:"+w.t,ok);if(!ok)c.q.splice(Math.min(4,c.q.length),0,w);c.n++;V.flip=false;if(!c.q.length)done("w");draw()},
  topic:t=>go("woorden",{topic:t}),type(){const d=due();quiz("Tippen",shuf(d.length>=5?d:W.filter(w=>st(w)).length>=5?W.filter(w=>st(w)):W.slice(0,60)).slice(0,15).map(w=>qWord(w,"type")),{type:1})},ttype:t=>quiz(t,shuf(byT[t]).slice(0,15).map(w=>qWord(w,"type")),{type:1}),
  area(k){const n=Object.fromEntries(areas())[k];if(!n)return go("test");if(!begun(k))return A.gram(k.slice(2));k[0]==="g"?quiz(n,qArea(k,10),{gid:k.slice(2),weak:1}):quiz(n,qArea(k,k[0]==="h"?8:12),k[0]==="h"?{hear:1}:{weak:1})},
  gram:id=>go("gram",{id}),gq(id){(S.seen??={})[id]=1;save();const g=GRAMMATICA.find(g=>g.id===id);quiz(g.t,gRound(g),{gid:id})},nextg(){const g=GRAMMATICA.find(g=>!(S.g[g.id]?.best>=.7))||[...GRAMMATICA].sort((a,b)=>(S.g[a.id].t||0)-(S.g[b.id].t||0))[0];go("gram",{id:g.id})},
@@ -1851,7 +1929,7 @@ const A={reload:()=>location.reload(),nav:v=>go(v),len(v){const o=day();o.short=
  xcheck(){const x=$("#xt").value.trim();if(!x)return $("#xt").focus();V.write.x=x;V.write.done=1;draw();scrollTo(0,0)},
  xend(){const w=V.write,sc=p=>{const a=w.res.filter(r=>r.p===p);return a.length?a.reduce((n,r)=>n+r.ok,0)/a.length:null},x={id:Date.now(),d:today(),l:sc("l"),h:sc("h"),g:sc("g"),s:document.querySelectorAll(".ck:checked").length/CHECK.length};S.ex.push(x);S.j.push({id:uid(),t:Date.now(),x:w.x});save();V={tab:"test",xr:x,res:w.res};draw();scrollTo(0,0)},
  diary:()=>go("lezen",{diary:1}),nextex(){V.ex=(V.ex+1)%DAGBOEK.length;draw()},savej(){const x=$("#jt").value.trim();if(!x)return $("#jt").focus();S.j.push({id:uid(),t:Date.now(),x});S.draft="";done("s");draw()},delj(v){const o=S.j.find(x=>x.id===v);o.del=1;o.x="";save();draw()},
- test(){const T=S.tests.length?GRAMMATICA.filter(g=>begun("g:"+g.id)):GRAMMATICA,g=shuf(T.flatMap(g=>shuf(g.x).slice(0,Math.ceil(16/T.length)).map(x=>qGram(g,x)))).slice(0,16),t=shuf(Object.keys(byT).filter(t=>!t.startsWith("Fliegen"))).slice(0,28-g.length).map(t=>qWord(shuf(byT[t])[0]));quiz("Test",shuf([...g,...t,...qArea("a:dehet",2)]),{test:1})},
+ test(){const T=S.tests.length?GRAMMATICA.filter(g=>begun("g:"+g.id)):GRAMMATICA,g=shuf(T.flatMap(g=>shuf(g.x).slice(0,Math.ceil(16/T.length)).map(x=>qGram(g,x)))).slice(0,S.tests.length?16:20),t=shuf(Object.keys(byT).filter(t=>!t.startsWith("Fliegen"))).slice(0,28-g.length).map(t=>qWord(shuf(byT[t])[0]));quiz("Test",shuf([...g,...t,...qArea("a:dehet",2)]),{test:1})},
  weak(){const w=weak().slice(0,3);w.length?quiz("Schwächen üben",shuf(w.flatMap(([k])=>qArea(k,5))),{weak:1}):S.tests.length?A.area("a:dehet"):A.test()},
  ans:i=>answer(V.quiz.qs[V.quiz.i].o[+i]),next,quit:()=>go(V.tab),say:v=>say(v,spd()),
  addown(){const L=$("#own").value.split("\n"),bad=[];let n=0;for(const l of L){if(!l.trim())continue;const m=l.split(/\s*(?:=|;|\||\t)\s*/);if(m.length<2||!m[0].trim()||!m[1].trim()){bad.push(l);continue}const nl=m[0].trim();if(W.some(w=>w.nl===nl)||S.own.some(o=>!o.del&&o.nl===nl))continue;S.own.push({id:uid(),t:Date.now(),nl,de:m[1].trim()});n++}S.ownDraft=bad.join("\n");build();save();V.msg=`${n} hinzugefügt.${bad.length?` ${bad.length} ohne „=“ stehen noch im Feld.`:""}`;draw()},
@@ -1860,26 +1938,26 @@ const A={reload:()=>location.reload(),nav:v=>go(v),len(v){const o=day();o.short=
  import(){try{S=merge(S,clean(JSON.parse($("#imp").value.trim())));build();save();draw();$("#im").textContent="Zusammengeführt."}catch(e){$("#im").textContent="Das ist kein gültiger Stand. Bitte alles kopieren, von { bis }."}}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a](b.dataset.v,b)});
-document.addEventListener("submit",e=>{e.preventDefault();const v=$("#ti").value.trim();if(v)answer(v)});
+document.addEventListener("submit",e=>{e.preventDefault();if(V.gap)return gapCheck();const v=$("#ti").value.trim();if(v)answer(v)});
 document.addEventListener("input",e=>{if(e.target.id==="jt"){S.draft=e.target.value;save()}if(e.target.id==="own"){S.ownDraft=e.target.value;save()}});
 // Tastatur: Enter bestätigt, Pfeile wechseln zwischen den Knöpfen, 1 bis 4 wählt direkt. kb merkt sich, ob getippt oder getouched wird.
 let kb=false;addEventListener("pointerdown",()=>{kb=false},true);addEventListener("keydown",()=>{kb=true},true);
 function aim(){if(!kb||V.quiz?.ans!=null)return;(V.quiz?$(".opts button"):V.cards?.q.length?(V.flip?$('[data-a=rate][data-v="1"]'):$(".card")):V.cards?$("main button.p"):null)?.focus({preventScroll:true})}
-document.addEventListener("keydown",e=>{const t=e.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&!t.disabled||e.metaKey||e.ctrlKey||e.altKey)return;
+document.addEventListener("keydown",e=>{const t=e.target;if(e.key==="Enter"&&t.matches(".gi")){e.preventDefault();if(e.repeat)return;const a=[...document.querySelectorAll(".gi")],n=a[a.indexOf(t)+1];return n?n.focus():gapCheck()}if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&!t.disabled||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.repeat&&(e.key==="Enter"||e.key===" "))return e.preventDefault();
  if(e.key==="Enter"&&t.matches(".g"))return t.click();
  const card=V.cards?.q.length,dir={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
  if(dir&&(V.quiz||V.cards||V.tab==="woorden")){const all=[...document.querySelectorAll(V.quiz&&V.quiz.ans==null&&$(".opts")?".opts button":card&&V.flip?"[data-a=rate]":"main button:not(:disabled)")];if(!all.length)return;e.preventDefault();const i=all.indexOf(document.activeElement);const n=all[i<0?(dir>0?0:all.length-1):(i+dir+all.length)%all.length];n.focus();return n.scrollIntoView({block:"nearest"})}
  const free=!t.closest("button,a,summary");
  if(card&&(e.key==="Enter"||e.key===" ")&&free){e.preventDefault();return V.flip?A.rate("1"):A.flip()}
- const n=+e.key;if(V.quiz?.ans==null&&V.quiz?.qs[V.quiz.i].o?.[n-1]!=null&&n)A.ans(n-1);else if(card&&V.flip&&(n===1||n===2))A.rate(String(n-1))});
+ const n=+e.key;if(V.quiz?.ans==null&&V.quiz?.qs[V.quiz.i].o?.[n-1]!=null&&n)A.ans(n-1);else if(card&&V.flip&&(n===1||n===2||n===3&&!st(V.cards.q[0])))A.rate(String(n-1))});
 // Lernzeit: nur zählen, solange die App sichtbar ist und in der letzten Minute benutzt wurde. Pro Gerät, damit der Abgleich nichts doppelt zählt.
 let act=0;for(const e of["pointerdown","keydown","scroll"])addEventListener(e,()=>{act=Date.now()},{passive:true,capture:true});
 setInterval(()=>{if(document.hidden||Date.now()-act>6e4)return;S.dev??=uid();const d=S.tm[today()]??={};d[S.dev]=(d[S.dev]||0)+10;save()},1e4);
 draw();
 // Updates: beim Öffnen und Zurückkehren suchen. Außerhalb einer Übung sofort neu laden, sonst nur anbieten.
 if(document.querySelector("link[rel=manifest]")&&navigator.serviceWorker&&(location.protocol==="https:"||location.hostname==="localhost")){
- navigator.serviceWorker.onmessage=e=>{if(!e.data?.neu)return;e.ports[0]?.postMessage(1);if(V.quiz||V.cards||V.dia||V.write||V.diary||$("#imp")?.value){$("#upd").hidden=false}else location.reload()};
+ navigator.serviceWorker.onmessage=e=>{if(!e.data?.neu)return;e.ports[0]?.postMessage(1);if(V.quiz||V.cards||V.gap||V.dia||V.write||V.diary||$("#imp")?.value){$("#upd").hidden=false}else location.reload()};
  navigator.serviceWorker.register("sw.js").then(g=>addEventListener("visibilitychange",()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{})}
 }
 </script></body></html>
