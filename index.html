@@ -67322,10 +67322,14 @@ document.addEventListener("change",e=>{if(e.target.id==="of")A.ownfile()});
 try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 
 // Wörter
-let W=[],byT={},DB=null;
-function build(){DB=null;W=[];byT={};for(const t in WOORDEN)for(const l of WOORDEN[t].split("\n")){const[nl,de]=l.split("|");W.push({nl,de,t})}
- const seen=new Set(W.map(w=>w.nl));/* erst selbst Gesammeltes, dann eingelesene Gruppen (Feld g) in ihrer Reihenfolge */for(const o of[...S.own.filter(o=>!o.g),...S.own.filter(o=>o.g)])if(!o.del&&!seen.has(o.nl)){seen.add(o.nl);W.push({nl:o.nl,de:o.de,t:o.g||"Eigene Wörter",own:1})}
- for(const w of W)(byT[w.t]??=[]).push(w)}
+let W=[],byT={},DB=null,RG=null;
+// Wie häufig ist ein Wort? Platz in der Häufigkeitsliste (STIMMEN.k[1]), klein = häufig. Bei Wendungen zählt der Durchschnitt, Kurswörter außerhalb der Liste stehen in der Mitte.
+const bar0=s=>s.toLowerCase().replace(/^(de|het|een) /,""),rang=nl=>{if(!RG){RG=new Map();for(const x of STIMMEN.k[0])RG.set(bar0(x),1500);STIMMEN.k[1].forEach((x,i)=>{const b=bar0(x);if(!(RG.get(b)<i)||RG.get(b)===1500)RG.set(b,i)})}
+ const s=bar0(nl.split(",")[0]).replace(/[!?…]/g,"").trim();if(RG.has(s))return RG.get(s);const z=s.split(/ +/).filter(x=>x!=="zich"&&x!=="…");return z.reduce((n,x)=>n+(RG.get(x)??5000),0)/z.length};
+function build(){const GR=[];DB=null;W=[];byT={};for(const t in WOORDEN)for(const l of WOORDEN[t].split("\n")){const[nl,de]=l.split("|");W.push({nl,de,t})}
+ const seen=new Set(W.map(w=>w.nl));/* erst selbst Gesammeltes, dann eingelesene Gruppen (Feld g), häufige Wörter zuerst */for(const o of[...S.own.filter(o=>!o.g),...S.own.filter(o=>o.g).map(o=>[rang(o.nl),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])])if(!o.del&&!seen.has(o.nl)){seen.add(o.nl);W.push({nl:o.nl,de:o.de,t:o.g||"Eigene Wörter",own:1})}
+ for(const g of[...new Set(W.filter(w=>w.own&&w.t!=="Eigene Wörter").map(w=>w.t))].sort((a,b)=>a.localeCompare(b,"de",{numeric:true})))GR.push(g);
+ for(const w of W)if(!GR.includes(w.t))(byT[w.t]??=[]).push(w);for(const g of GR)byT[g]=W.filter(w=>w.t===g)}
 build();
 // Einmalig: Bis 29.12. stieg die Stufe auch durch mehrmaliges Üben am selben Tag. Diese Wörter behalten ihre Stufe,
 // kommen aber in den nächsten drei Tagen zur Kontrolle. Früher als „Kenne ich längst“ markierte bekommen das Kennzeichen k.
@@ -67491,7 +67495,7 @@ heute(){const o=day(),pl=plan(o),p=progress(),e=expected(),l=left(),s=streak(),w
  <h2>Tipps für mehr Praxis</h2><div class="two">${TIPPS.map(([t,x])=>`<section><h3>${t}</h3>${x.map(([a,b])=>`<p><b>${a}.</b> ${b}</p>`).join("")}</section>`).join("")}</div>
  <h2>Laptop und Handy abgleichen</h2>${syBox()}<h3>Von Hand</h3><p>Kopiere deinen Stand hier und füge ihn auf dem anderen Gerät ein. Beide Stände werden zusammengeführt. Mach das auch als Sicherung, etwa einmal pro Woche.</p>
  <div class="row"><button data-a="copy">Stand kopieren</button><span id="cm" class="m" role="status"></span></div><label for="imp">Stand vom anderen Gerät</label><textarea id="imp" style="min-height:70px" autocapitalize="off" spellcheck="false"></textarea><div class="row"><button data-a="import">Zusammenführen</button><span id="im" class="m" role="status"></span></div>
- ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 30.12.2026, 14:25</p></main>`},
+ ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 30.12.2026, 15:54</p></main>`},
 woorden(){if(V.cards)return cards();if(V.topic)return topic();
  return top_("Wörter",`${due().length} fällig, ${pause()||newLeft()+" neue für heute"}`)+`<main><div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
  ${due().length||newLeft()?"":(z=>z.q.length?`<p>Dein Pensum für heute ist geschafft. In der nächsten Runde: ${z.mix}.</p>`:"<p>Für heute sind alle Karten geschafft.</p>")(zusatz())}
