@@ -67484,7 +67484,7 @@ const packs=async()=>{if(!appV())return;const v=set();for(let p=0;p<STIMMEN.k.le
 const urls={},clip=(v,t)=>{const[p,i]=POS.get(t),o=PK[v+p];return urls[v+t]??=URL.createObjectURL(o.b.slice(o.at[i],o.at[i+1],"audio/mpeg"))},da=t=>{const p=POS.get(t);return p&&PK[set()+p[0]]?.b};
 const vtxt=()=>{if(!appV())return"";const v=set(),a=PK[v+0];return STIMMEN.k.every((_,p)=>PK[v+p]?.b)?"Alle Aufnahmen sind geladen und funktionieren offline.":a?.b&&location.protocol==="file:"?"Aufnahmen für Kurswörter und Sätze sind geladen. Die häufigen Wörterbuchwörter gibt es nur in der Online-Version.":a?.err&&!a.b?"Die Aufnahmen konnten nicht geladen werden. Öffne die App einmal mit Internet.":"Aufnahmen werden geladen. Lass die App kurz offen."},vst=()=>{const e=document.querySelector("#vst");if(e)e.textContent=vtxt()};
 let au=null,nr=0;
-const start=(t,v,rate)=>{au.onended=null;au.src=clip(v,t);au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=au.playbackRate=rate<.6?.7:1+(rate-.8)*.9;au.play().catch(()=>{})};
+const start=(t,v,rate)=>{au.onended=null;au.src=clip(v,t);au.preservesPitch=au.webkitPreservesPitch=true;au.defaultPlaybackRate=au.playbackRate=rate<.6?.5:1+(rate-.8)*.9;au.play().catch(()=>{})};
 // Ist das Paket noch unterwegs, kurz darauf warten. Die Stille am Anfang hält das Audio-Element auf dem iPhone freigegeben.
 const play=(t,rate,wait,dev)=>{au??=new Audio();const n=++nr,v=set(),still=()=>{au.defaultPlaybackRate=au.playbackRate=1;au.src=STILLE;au.play().catch(()=>{})};if(da(t)){if(wait<=1000)return start(t,v,rate);still();au.onended=()=>start(t,v,rate);return}
  still();au.onended=null;Promise.race([pack(v,POS.get(t)[0]).then(()=>1),new Promise(r=>setTimeout(r,6000))]).catch(()=>0).then(ok=>{if(n===nr)ok?start(t,v,rate):dev()})};
@@ -67633,7 +67633,7 @@ heute(){const o=day(),pl=plan(o),p=progress(),l=left(),s=streak(),wk=weak()[0],d
  ${S.tests.length?"":`<div class="box"><b>Mach zuerst den Einstufungstest</b><p>30 Fragen, etwa 8 Minuten. Er prüft auch Themen, die du noch nicht kennst. Das ist gewollt: So siehst du deinen Startpunkt. Spätere Tests fragen nur Grammatik ab, die schon dran war.</p><button class="p" data-a="test">Test starten</button></div>`}
  ${examDue()?`<div class="box"><b>Zeit für den A2-Probetest</b><p>Einmal im Monat: Lesen, Hören, Wörter, Grammatik und Schreiben. Plane etwa 40 Minuten ein.</p><button class="p" data-a="exam">Probetest starten</button></div>`:""}
  ${SY&&/Anmeldung ab|Kennwort passt/.test(syMsg)?`<div class="box"><b>Der Abgleich zwischen deinen Geräten klappt nicht</b><p>${esc(syMsg)}</p><button data-a="syhin">Zum Abgleich</button></div>`:""}
- ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 01.01.2027, 14:22</p></main>`},
+ ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 01.01.2027, 15:10</p></main>`},
 woorden(){if(V.cards)return cards();if(V.topic)return topic();
  return top_("Wörter",`${due().length} fällig, ${pause()||newLeft()+" neue für heute"}`)+`<main><div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
  ${due().length||newLeft()?"":(z=>z.q.length?`<p>Dein Pensum für heute ist geschafft. In der nächsten Runde: ${z.mix}.</p>`:"<p>Für heute sind alle Karten geschafft.</p>")(zusatz())}
