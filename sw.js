@@ -1,4 +1,4 @@
-const C="nl-9ef35798",F=["./","manifest.webmanifest","icon.png"];
+const C="nl-b2d5ac1f",F=["./","manifest.webmanifest","icon.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
  const alt=(await caches.keys()).filter(x=>x!==C&&x.startsWith("nl-"));await Promise.all(alt.map(x=>caches.delete(x)));await self.clients.claim();if(!alt.length)return;
