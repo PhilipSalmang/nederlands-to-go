@@ -2320,6 +2320,188 @@ LESSEN.uv=UV.flatMap(g=>{const A=g.v.filter(v=>!v.s),B=A.slice(0,2);return[
 [`${g.t}: Perfekt`,`${g.h} Das Perfekt bildest du mit hebben oder zijn: ik heb gedaan (ich habe getan), ik ben gegaan (ich bin gegangen).`,B.map(v=>[`Ik ${v.a.split(" ")[0]} ${v.g}.`,`Perfekt von ${v.i} (${v.d})`]),()=>A.flatMap(v=>[[`ik ${v.a==="heb of ben"?"heb":v.a} ___ (${v.i}, ${v.d})`,v.g,`${v.ton}.`],...(A.length<8?[[`${v.g} kommt von ___ (${v.d})`,v.i,...A.filter(x=>x!==v).slice(0,2).map(x=>x.i),`${v.ton}.`]]:[])])],
 [`${g.t}: Vergangenheit`,`${g.h} In der Vergangenheit gibt es nur zwei Formen: eine für ik, jij, hij und eine für wij, jullie, zij.`,B.map(v=>[`Ik ${v.p}, wij ${v.pp}.`,`Vergangenheit von ${v.i} (${v.d})`]),()=>A.flatMap(v=>{const e=f=>/ aan$/.test(f)?[f.slice(0,-4)," aan"]:[f,""],[a,x]=e(v.p),[b,y]=e(v.pp);return[[`ik ___${x} (${v.i}, ${v.d})`,a,`${v.i}: ik ${v.p}, wij ${v.pp}.`],[`wij ___${y} (${v.i}, ${v.d})`,b,`${v.i}: ik ${v.p}, wij ${v.pp}.`]]})]]});
 
+// Doppeldeutige deutsche Übersetzungen: Was ist bei diesem Wort gemeint? Schlüssel = niederländisches Wort.
+// Erscheint nur, wenn ein anderes Wort dieselbe Übersetzung hat (build() in app.html). Der Hinweis darf die Lösung nicht verraten.
+// Ohne Eintrag zeigt die App von selbst „nicht …“ mit dem anderen Wort.
+const HINWEIS=Object.fromEntries(`eens|„mal“ wie in „Schau mal“ oder „irgendwann einmal“, nicht gezählt
+een keer|ein Mal, gezählt (1×)
+tot straks|bis nachher, etwas später am selben Tag
+tot zo|bis in ein paar Minuten
+goedendag|förmlich, zu jeder Tageszeit
+bedankt|kurz, für du und Sie
+aangenaam|beim Vorstellen
+prettig|ein Gefühl oder eine Lage ist angenehm
+fijn|etwas tut gut oder freut dich
+gaan|allgemein, auch: irgendwohin fahren
+lopen|zu Fuß
+rijden|selbst fahren, Auto oder Rad
+moeten|Pflicht
+hoeven|nur mit Verneinung: etwas nicht müssen
+worden|Veränderung oder Passiv: „müde werden“
+zullen|Zukunft oder Vorschlag: „Ich werde anrufen“
+praten|sich unterhalten
+spreken|eine Sprache oder mit jemandem, etwas förmlicher
+nemen|allgemein, auch Bus oder Kaffee
+pakken|mit der Hand greifen
+begrijpen|den Sinn verstehen
+verstaan|mit den Ohren verstehen
+betalen|allgemein
+afrekenen|am Ende die Rechnung begleichen
+hoe|Fragewort
+zoals|Vergleich oder Beispiel
+welke|nur die Form vor de-Wörtern und Mehrzahl
+welk, welke|beide Formen
+al|zeitlich: „schon fertig“
+wel|Betonung, Gegenteil von „nicht“
+jawel|Widerspruch: „Doch!“
+toch|trotz allem, oder Nachfrage: „oder?“
+altijd|jedes Mal, zu jeder Zeit
+steeds|immer wieder oder immer mehr
+heel|neutral, der Normalfall
+erg|stark, auch: schlimm
+hartstikke|umgangssprachlich
+ontzettend|sehr stark: „furchtbar viel“
+naar|Richtung, Ort: „nach Amsterdam“
+na|Zeit: „nach dem Essen“
+te|vor der Grundform oder „zu viel“
+voor|Ort, Zeitpunkt oder „für“
+geleden|so lange her: „vor einer Woche“
+over|Thema oder quer darüber
+boven|höher als etwas, oben
+via|auf dem Weg über
+door|hindurch oder „von“ im Passiv
+de vrouw|allgemein, auch Ehefrau
+de mevrouw|höflich, auch als Anrede
+de leraar|an der Schule
+de docent|an Hochschule oder im Kurs
+het uur|60 Minuten
+de les|Unterrichtsstunde
+straks|nachher, in ein paar Stunden
+zo|in wenigen Minuten, auch: „so“
+zo meteen|jeden Moment, sehr bald
+meteen|im Alltag am häufigsten
+direct|ohne Umweg, sofort danach
+onmiddellijk|förmlich, mit Nachdruck
+laatste|das Letzte in einer Reihe
+afgelopen|gerade vergangen: „letzte Woche“
+vorig|eins davor: „letzte Woche“, „voriges Jahr“
+laatst|neulich
+iedereen|alle Menschen, steht allein
+elke|vor de-Wörtern
+elk|vor het-Wörtern, Alltag
+ieder|vor het-Wörtern, etwas förmlicher
+allebei|steht allein, nach dem Verb
+goed|Gegenteil von schlecht
+ruim|viel Platz, oder „gut eine Stunde“
+terwijl|leitet einen Nebensatz ein
+vroeger|damals, in alter Zeit
+eerder|zu einem früheren Zeitpunkt
+pas|nicht früher: „erst morgen“
+nog maar|nicht mehr als: „erst zwei Tage“
+het nagerecht|förmlich, Speisekarte
+het toetje|Alltag
+het ijs|allgemein, auch gefroren auf dem See
+smaken|Das Essen schmeckt gut
+proeven|Ich koste davon
+trakteren|jemandem etwas spendieren
+uitnodigen|zu einem Fest oder Besuch bitten
+besteden|Geld oder Zeit aufwenden
+de rij|Menschen, die anstehen
+de beurt|wer dran ist
+de sla|die Blätter, das Gemüse
+mooi|sieht gut aus
+leuk|macht Spaß, gefällt
+aardig|eine Person ist freundlich
+makkelijk|nicht schwer, Alltag
+eenvoudig|schlicht, unkompliziert
+gewoon|normal, nichts Besonderes
+snel|hohes Tempo
+gauw|in kurzer Zeit, bald
+druk|viel los oder viel zu tun
+vol|nichts passt mehr hinein
+bezig|gerade mit etwas zugange
+dicht|zu, Alltag: „Die Tür ist zu“
+gesloten|offiziell, wie auf dem Schild am Laden
+vast|nicht lose, oder „sicherlich“
+bepaald|ein ganz bestimmter
+best|„recht gut“, eher positiv
+nogal|„ziemlich“, oft leicht negativ
+alleen maar|nichts anderes als
+alleen|ohne andere, oder „nur“
+slechts|förmlich, geschrieben
+dichtdoen|etwas zumachen, Alltag
+sluiten|förmlicher, auch Läden
+de kop|Tierkopf oder Becher
+het hoofd|beim Menschen
+het kopje|kleines Gefäß mit Henkel
+het lichaam|neutral
+pijn doen|neutral
+zeer doen|Alltag, auch zu Kindern
+meegaan|von hier aus mit weggehen
+meekomen|hierher mitkommen
+de bestuurder|wer gerade am Steuer sitzt
+ontslag nemen|den eigenen Job aufgeben
+opzeggen|einen Vertrag oder ein Abo beenden
+het overleg|sich kurz abstimmen
+de vergadering|Sitzung mit Tagesordnung
+de taak|was zu deinen Pflichten gehört
+de opdracht|etwas, das dir jemand aufträgt, auch Übung
+uitstellen|auf später aufschieben
+verzetten|auf einen anderen Termin legen
+bestaan|es gibt etwas
+lijken|einen Eindruck machen
+ontmoeten|jemandem begegnen, oft zum ersten Mal
+de straat|mit Häusern, in der Stadt
+de weg|Strecke, Landstraße oder Route
+het plein|offene Fläche in der Stadt
+de plek|Stelle, Alltag
+de plaats|Ort, Sitzplatz oder Ortschaft
+ver|große Entfernung
+het verkeerslicht|offizielles Wort
+veilig|ohne Gefahr
+zeker|ohne Zweifel
+kort|nicht lang
+even|für einen Moment
+houden van|Menschen oder Dinge, allgemein
+laten zien|jemandem etwas vorführen
+wijzen|mit dem Finger
+zetten|etwas aufrecht hinstellen
+het examen|Abschluss- oder Führerscheinprüfung
+tot|vor Zeit oder Ort
+opnemen|den Telefonhörer, oder Ton aufnehmen
+opstijgen|das Flugzeug
+slim|nur: intelligent
+knap|auch: gut aussehend
+raar|komisch, merkwürdig
+vreemd|auch: unbekannt
+de bestemming|wohin die Reise geht
+het doel|was man erreichen will, auch Tor
+het gangpad|zwischen Sitzreihen, im Flugzeug
+de gang|im Haus, oder Teil eines Menüs
+de versnelling|beim Auto oder Fahrrad
+de hal|Eingangsbereich
+jullie|mehrere Personen, die du duzt
+hun|Besitz („ihr Haus“) oder „ihnen“
+hen|Personen als Objekt, nach Präposition
+zij, ze|als Subjekt
+het type|Modell oder Typ
+het soort|Sorte
+de manier|wie man etwas macht
+dan|Zeit, oder Vergleich: „größer als“
+toen|Vergangenheit: „als ich klein war“
+nodig hebben|etwas haben müssen: „Ich brauche Hilfe“
+het appartement|in einem größeren Haus, auf einer Etage
+de woning|allgemein, förmlich
+dat|Verbindungswort oder „das“
+ik vind dat|ganzer Satzanfang
+daar|Ort: „Er wohnt dort“
+die|zeigt auf eine Person oder Sache
+groot|Dinge, Häuser, Städte
+beste|Anrede im Brief
+liever|Vorliebe: „Ich trinke lieber Tee“`.split("\n").map(l=>l.split("|")));
+// Gleiche Übersetzung, aber nicht austauschbar: Beim Tippen zählt nur das gemeinte Wort.
+const STRENG=new Set(["ontslag nemen","opzeggen","meegaan","meekomen","het plein","de plek","de bestemming","het doel","uitstellen","verzetten","veilig","zeker"]);
+
 // Erzeugt mit woordenboek_bouw.py aus WikDict (https://www.wikdict.com, Wiktionary, CC BY-SA 4.0). Formen: simplemma (MIT).
 // WB: Wort|Artikel|Übersetzung; Übersetzung. VORM: Grundform|gebeugte Formen
 const WB=`Duitsland||Deutschland
@@ -67509,9 +67691,14 @@ const bar0=s=>s.toLowerCase().replace(/^(de|het|een) /,""),rang=nl=>{if(!RG){RG=
 // Fragewörter zeigen ein Fragezeichen. Nur Anzeige (nf) und Übersetzung: nl bleibt Schlüssel für Lernstand und Aufnahme.
 const FRAGE=new Set(["wie","wat","waar","wanneer","waarom","hoe","hoeveel","welk","welke","welk, welke","waar … vandaan","waarvandaan","waarheen","waarnaartoe","wat voor","hoezo","hoelang","hoe lang","hoe laat","hoe vaak","waarmee","met wie spreek ik"]),
  fz=w=>{w.nf=w.nl;if(FRAGE.has(w.nl.toLowerCase().replace(/\s*\?$/,""))){w.fr=1;if(!/\?$/.test(w.nl))w.nf+="?";if(!/[?)]$/.test(w.de))w.de+="?"}};
+// Doppeldeutig: vw = Wörter mit gleicher deutscher Übersetzung, h = was hier gemeint ist (HINWEIS in hinweise.js, sonst „nicht …“)
+const teile=s=>new Set(s.replace(/\([^)]*\)/g," ").split(/[,;/]/).map(x=>x.replace(/[?!….]/g,"").replace(/^\s*(der|die|das|ein|eine) /,"").trim()).filter(Boolean)),
+ doppelt=()=>{const m=new Map(),nn=w=>w.nl.toLowerCase().replace(/[.!?]/g,"");for(const w of W)for(const x of teile(w.de))m.has(x)?m.get(x).push(w):m.set(x,[w]);
+  for(const w of W){const g=new Set();/* nicht aufzählbar: die Wörter verweisen aufeinander, sonst scheitert JSON */Object.defineProperty(w,"vw",{value:[...teile(w.de)].flatMap(x=>m.get(x)).filter(x=>nn(x)!==nn(w)&&!g.has(nn(x))&&g.add(nn(x))),configurable:true});w.h=!w.vw.length?"":Object.hasOwn(HINWEIS,w.nl)?HINWEIS[w.nl]:/\(/.test(w.de)?"":"nicht "+w.vw.slice(0,3).map(x=>`„${x.nl}“`).join(" oder ")}},
+ gem=w=>w.h?` Gemeint: ${w.h}.`:"",vwT=w=>w.vw.slice(0,3).map(x=>`${x.nf} = ${x.de}${Object.hasOwn(HINWEIS,x.nl)?` (${x.h})`:""}`);
 function build(){const GR=[];DB=null;W=[];byT={};for(const t in WOORDEN)for(const l of WOORDEN[t].split("\n")){const[nl,de]=l.split("|");W.push({nl,de,t})}
  const seen=new Set(W.map(w=>w.nl));/* erst selbst Gesammeltes, dann eingelesene Gruppen (Feld g), häufige Wörter zuerst */for(const o of[...S.own.filter(o=>!o.g),...S.own.filter(o=>o.g).map(o=>[rang(o.nl),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])])if(!o.del&&!seen.has(o.nl)){seen.add(o.nl);W.push({nl:o.nl,de:o.de,t:o.g||"Eigene Wörter",own:1})}
- W.forEach(fz);
+ W.forEach(fz);doppelt();
  for(const g of[...new Set(W.filter(w=>w.own&&w.t!=="Eigene Wörter").map(w=>w.t))].sort((a,b)=>a.localeCompare(b,"de",{numeric:true})))GR.push(g);
  for(const w of W)if(!GR.includes(w.t))(byT[w.t]??=[]).push(w);for(const g of GR)byT[g]=W.filter(w=>w.t===g)}
 build();
@@ -67646,11 +67833,11 @@ const words=s=>s.replace(/\{([^|]+)\|([^}]+)\}|((?:['’]s )?[A-Za-zÀ-ÿ]+(?:['
 // Fragen bauen
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘`´]/g,"'").replace(/\([^)]*\)/g,"").replace(/[.,!?;:]/g,"").replace(/\s+/g," ").trim();
 const art=w=>/^(de|het) /.test(w.nl);
-function qWord(w,mode){const pool=shuf(W.filter(x=>x.de!==w.de&&x.nl!==w.nl&&x.t===w.t)).concat(shuf(W.filter(x=>x.de!==w.de&&x.nl!==w.nl&&x.t!==w.t))).sort((a,b)=>w.fr?(b.fr||0)-(a.fr||0):0).slice(0,3);/* Fragewörter unter sich, sonst verrät das Fragezeichen die Lösung */
+function qWord(w,mode){const ok=x=>x.de!==w.de&&x.nl!==w.nl&&!w.vw.includes(x),pool=shuf(W.filter(x=>ok(x)&&x.t===w.t)).concat(shuf(W.filter(x=>ok(x)&&x.t!==w.t))).sort((a,b)=>w.fr?(b.fr||0)-(a.fr||0):0).slice(0,3);/* Fragewörter unter sich, sonst verrät das Fragezeichen die Lösung */
  if(mode==="art")return{k:"a:dehet",q:"___ "+w.nl.replace(/^(de|het) /,""),sub:w.de,a:w.nl.split(" ")[0],o:["de","het"],e:w.nl,say:w.nl};
- if(mode==="type")return{k:"w:"+w.t,w,q:w.de,sub:"Auf Niederländisch"+(art(w)?", mit de oder het":""),a:w.nl,alt:W.filter(x=>x.de===w.de).map(x=>x.nl),e:w.nf+" = "+w.de,say:w.nl};
- return Math.random()<.5?{k:"w:"+w.t,w,q:w.nf,sub:"Was bedeutet das?",a:w.de,o:shuf([w.de,...new Set(pool.map(x=>x.de))]),e:w.nf+" = "+w.de,say:w.nl}
- :{k:"w:"+w.t,w,q:w.de,sub:"Wie heißt das auf Niederländisch?",a:w.nf,o:shuf([w.nf,...pool.map(x=>x.nf)]),e:w.nf+" = "+w.de,say:w.nl}}
+ if(mode==="type")return{k:"w:"+w.t,w,q:w.de,sub:"Auf Niederländisch"+(art(w)?", mit de oder het":"")+(w.h?"."+gem(w):""),a:w.nl,alt:W.filter(x=>x.de===w.de&&(x===w||!STRENG.has(w.nl))).map(x=>x.nl),e:w.nf+" = "+w.de+(w.h?"."+gem(w):""),say:w.nl};
+ return Math.random()<.5?{k:"w:"+w.t,w,q:w.nf,sub:"Was bedeutet das?",a:w.de,o:shuf([w.de,...new Set(pool.map(x=>x.de))]),e:w.nf+" = "+w.de+(w.h?"."+gem(w):""),say:w.nl}
+ :{k:"w:"+w.t,w,q:w.de,sub:"Wie heißt das auf Niederländisch?"+gem(w),a:w.nf,o:shuf([w.nf,...pool.map(x=>x.nf)]),e:w.nf+" = "+w.de+(w.h?"."+gem(w):""),say:w.nl}}
 const qGram=(g,x)=>({k:"g:"+g.id,gid:g.id,q:x[0],sub:g.t,a:x[1],o:x.length>3?shuf(x.slice(1,-1)):null,e:x[x.length-1]});
 const DICTEE=HOREN.filter(x=>!/\d/.test(x[1])&&!/twintig|twee|drie|één/.test(x[0])&&x[0].length<48);
 // Hörsätze kommen erst, wenn alle Grammatikthemen darin schon dran waren (Thema von heute zählt mit)
@@ -67733,7 +67920,7 @@ heute(){const o=day(),pl=plan(o),p=progress(),l=left(),s=streak(),sw=full(o)?sch
  ${S.tests.length?"":`<div class="box"><b>Mach zuerst den Einstufungstest</b><p>30 Fragen, etwa 8 Minuten. Er prüft auch Themen, die du noch nicht kennst. Das ist gewollt: So siehst du deinen Startpunkt. Spätere Tests fragen nur Grammatik ab, die schon dran war.</p><button class="p" data-a="test">Test starten</button></div>`}
  ${examDue()?`<div class="box"><b>Zeit für den A2-Probetest</b><p>Einmal im Monat, in den letzten zwei Wochen jede Woche: Lesen, Hören, Wörter, Grammatik und Schreiben. Plane etwa 40 Minuten ein.</p><button class="p" data-a="exam">Probetest starten</button></div>`:""}
  ${SY&&/Anmeldung ab|Kennwort passt/.test(syMsg)?`<div class="box"><b>Der Abgleich zwischen deinen Geräten klappt nicht</b><p>${esc(syMsg)}</p><button data-a="syhin">Zum Abgleich</button></div>`:""}
- ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 02.01.2027, 10:29</p></main>`},
+ ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 02.01.2027, 10:51</p></main>`},
 woorden(){if(V.cards)return cards();if(V.topic)return topic();
  return top_("Wörter",`${due().length} fällig, ${pause()||newLeft()+" neue für heute"}`)+`<main>${neuT()?`<p>${neuT()}</p>`:""}<div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
  ${due().length||newLeft()?"":(z=>z.q.length?`<p>Dein Pensum für heute ist geschafft. In der nächsten Runde: ${z.mix}.${z.g}</p>`:"<p>Für heute sind alle Karten geschafft.</p>")(zusatz())}
@@ -67785,7 +67972,7 @@ test(){if(V.write)return writeV();if(V.xr)return examRes();if(V.res){const by={}
 };
 function cards(){const c=V.cards,w=c.q[0];if(!w){const z=due().length||newLeft()?null:zusatz(),p=pause();return top_(c.leer?"Für heute genug":"Karten geschafft",c.leer?"Alle Wörter, die du heute üben kannst, waren schon zweimal richtig":`${c.n} Karten in dieser Runde`)+`<main>${!z?"":z.q.length?`<p>In der nächsten Runde: ${z.mix}.${z.g}</p>`:"<p>Morgen kommen die nächsten Wiederholungen. Jetzt bringen dir Hören, Sprechen oder „Extra“ mehr.</p>"}${z&&!vorLeft()?`<p class="m">${p?`Keine neuen Wörter: ${p}.`:neuT()?esc(neuT()):"Mehr neue Wörter gibt es heute nicht, sonst stauen sich morgen die Wiederholungen."}</p>`:""}<div class="row">${fertigB(1)}${!z||z.q.length?`<button data-a="cards">Noch eine Runde</button>`:`<button data-a="nav" data-v="extra">Zu Extra</button>`}</div></main>`}
  const nw=!st(w),f=c.rev?w.de:w.nf,b=c.rev?w.nf:w.de;
- return top_(nw?"Neues Wort":"Wiederholen",`${c.q.length} übrig, Thema ${esc(tn(w.t))}${c.mix?`. In dieser Runde: ${c.mix}`:""}`)+`<main><button class="card" style="width:100%" data-a="flip">${esc(f)}${V.flip?`<small style="font-size:.8em">${esc(b)}</small>`:"<small style='font-size:16px'>Tippen zum Umdrehen</small>"}</button><div class="row">${V.flip?`<button data-a="rate" data-v="0">Nicht gewusst</button><button class="p" data-a="rate" data-v="1">Gewusst</button>${nw?'<button data-a="rate" data-v="2">Kenne ich längst</button>':""}`:""}${V.flip||!c.rev?`<button data-a="say" data-v="${esc(w.nl)}">Anhören</button>`:""}</div>${nw?'<p class="m">„Kenne ich längst“ überspringt das Wort für ein paar Wochen. Es zählt nicht zu deinen neuen Wörtern am Tag.</p>':""}<p class="m kb">Tastatur: Enter deckt auf und bestätigt, Pfeiltasten wechseln die Antwort.</p><p class="row"><button data-a="rev">${c.rev?"Deutsch zuerst":"Niederländisch zuerst"}: wechseln</button><button data-a="nav" data-v="woorden">Beenden</button></p></main>`}
+ return top_(nw?"Neues Wort":"Wiederholen",`${c.q.length} übrig, Thema ${esc(tn(w.t))}${c.mix?`. In dieser Runde: ${c.mix}`:""}`)+`<main><button class="card" style="width:100%" data-a="flip">${esc(f)}${w.h&&c.rev?`<small style="font-size:16px">Gemeint: ${esc(w.h)}</small>`:""}${V.flip?`<small style="font-size:.8em">${esc(b)}</small>${w.h&&!c.rev?`<small style="font-size:16px">Gemeint: ${esc(w.h)}</small>`:""}`:"<small style='font-size:16px'>Tippen zum Umdrehen</small>"}</button>${V.flip&&w.vw.length?`<p class="m">Nicht verwechseln mit: ${vwT(w).map(esc).join("; ")}</p>`:""}<div class="row">${V.flip?`<button data-a="rate" data-v="0">Nicht gewusst</button><button class="p" data-a="rate" data-v="1">Gewusst</button>${nw?'<button data-a="rate" data-v="2">Kenne ich längst</button>':""}`:""}${V.flip||!c.rev?`<button data-a="say" data-v="${esc(w.nl)}">Anhören</button>`:""}</div>${nw?'<p class="m">„Kenne ich längst“ überspringt das Wort für ein paar Wochen. Es zählt nicht zu deinen neuen Wörtern am Tag.</p>':""}<p class="m kb">Tastatur: Enter deckt auf und bestätigt, Pfeiltasten wechseln die Antwort.</p><p class="row"><button data-a="rev">${c.rev?"Deutsch zuerst":"Niederländisch zuerst"}: wechseln</button><button data-a="nav" data-v="woorden">Beenden</button></p></main>`}
 function topic(){const t=V.topic;return top_(esc(tn(t)),TK[t]?`Passt zu Kapitel ${TK[t]} in deinem Buch`:"")+`<main><div class="row"><button class="p" data-a="tcards" data-v="${esc(t)}">Karten</button><button data-a="ttype" data-v="${esc(t)}">Tippen</button><button data-a="area" data-v="w:${esc(t)}">Quiz</button><button data-a="nav" data-v="woorden">Zurück</button></div>${(byT[t]||[]).map(w=>`<div class="li"><span lang="nl"><b>${esc(w.nf)}</b><small lang="de">${esc(w.de)}</small></span><button data-a="say" data-v="${esc(w.nl)}" aria-label="${esc(w.nl)} anhören">Anhören</button></div>`).join("")}</main>`}
 const ownBox=l=>`<label for="own">${l}</label><textarea id="own" autocapitalize="off">${esc(S.ownDraft||"")}</textarea><div class="row"><button data-a="addown">Hinzufügen</button><span id="om" class="m" role="status">${esc(V.msg||"")}</span></div>`;
 function newsV(){const n=NIEUWS.find(n=>n.id===V.news);return top_(n.t,n.d)+`<main><div class="row">${n.l.map(([a,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">${a} öffnen</a>`).join("")}</div><p class="m">Dafür brauchst du Internet. Beim Öffnen verlässt du die App, der Anbieter sieht dann deinen Aufruf.</p>${n.ut?`<h2>Untertitel einschalten</h2><p><b>YouTube:</b> Video antippen, dann auf „CC“. Steht dort eine Auswahl, nimm „Niederländisch“, nicht „automatisch erzeugt“.</p><p><b>NPO Start:</b> im Video auf das Zahnrad, dann „Ondertiteling“ (Untertitel).</p>`:""}<h2>So machst du es</h2><p><b>1.</b> Einmal ohne Pause durchgehen${n.ut?", mit Untertiteln":""}. Worum geht es ungefähr?</p><p><b>2.</b> Eine Meldung wiederholen und drei neue Wörter notieren.</p><p><b>3.</b> Die Meldung laut in zwei Sätzen erzählen: „Het gaat over ...“</p>${dBox()}${ownBox("Eigene Wörter, zum Beispiel: de regering = die Regierung")}<div class="row"><button class="p" data-a="newsdone">Erledigt</button><button data-a="nextt">Kein Internet? Text aus der App</button><button data-a="nav" data-v="lezen">Zurück</button></div></main>`}
