@@ -67520,6 +67520,9 @@ const left=()=>Math.max(0,diff(today(),GOAL));
 // 15 neue pro Tag, rund 100 pro Woche. Pause bei Stau, an Flugtagen und in den letzten zwei Wochen vor dem Ziel.
 const NEU=15,STAU=90,pause=()=>day().short?"heute nur wiederholen":left()>0&&left()<=14?"Endspurt, nur noch wiederholen":due().length>STAU?"erst den Stau abbauen, dann neue":"";
 const newLeft=()=>pause()?0:Math.max(0,NEU-W.filter(w=>st(w)?.n===today()&&!st(w).k).length);
+// Haken bei „Wörter“: erst wenn nichts mehr fällig und nichts Neues offen ist. Bei Rückstau und an Flugtagen genügt die Menge einer Runde.
+const MAXW=()=>day().short?45:STAU,wdhHeute=()=>W.filter(w=>{const o=st(w);return o&&o.n<today()&&o.d>today()&&o.t&&iso(new Date(o.t))===today()}).length,
+ wFertig=()=>due().length?wdhHeute()>=MAXW():!newLeft()||!fresh().length;
 // Die Stufe steigt nur, wenn das Wort neu oder fällig ist. Mehrmals am selben Tag üben macht ein Wort nicht „sitzend“.
 // f = Tag des letzten Fehlers. S.zh zählt nur für heute und nur auf diesem Gerät, wie oft ein Wort richtig war.
 const heuteR=()=>S.zh?.d===today()?S.zh:(S.zh={d:today(),w:{}});
@@ -67722,7 +67725,7 @@ heute(){const o=day(),pl=plan(o),p=progress(),l=left(),s=streak(),sw=full(o)?sch
  ${S.tests.length?"":`<div class="box"><b>Mach zuerst den Einstufungstest</b><p>30 Fragen, etwa 8 Minuten. Er prüft auch Themen, die du noch nicht kennst. Das ist gewollt: So siehst du deinen Startpunkt. Spätere Tests fragen nur Grammatik ab, die schon dran war.</p><button class="p" data-a="test">Test starten</button></div>`}
  ${examDue()?`<div class="box"><b>Zeit für den A2-Probetest</b><p>Einmal im Monat, in den letzten zwei Wochen jede Woche: Lesen, Hören, Wörter, Grammatik und Schreiben. Plane etwa 40 Minuten ein.</p><button class="p" data-a="exam">Probetest starten</button></div>`:""}
  ${SY&&/Anmeldung ab|Kennwort passt/.test(syMsg)?`<div class="box"><b>Der Abgleich zwischen deinen Geräten klappt nicht</b><p>${esc(syMsg)}</p><button data-a="syhin">Zum Abgleich</button></div>`:""}
- ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 01.01.2027, 15:14</p></main>`},
+ ${stored?"":"<p><b>Achtung:</b> Dieser Browser speichert nichts. Kopiere deinen Stand vor dem Schließen.</p>"}<p class="m">Version 02.01.2027, 10:04</p></main>`},
 woorden(){if(V.cards)return cards();if(V.topic)return topic();
  return top_("Wörter",`${due().length} fällig, ${pause()||newLeft()+" neue für heute"}`)+`<main><div class="row"><button class="p" data-a="cards">Karten lernen</button><button data-a="type">Tippen</button><button data-a="area" data-v="a:dehet">de oder het</button></div>
  ${due().length||newLeft()?"":(z=>z.q.length?`<p>Dein Pensum für heute ist geschafft. In der nächsten Runde: ${z.mix}.</p>`:"<p>Für heute sind alle Karten geschafft.</p>")(zusatz())}
@@ -67864,7 +67867,7 @@ function answer(g){const z=V.quiz,q=z.qs[z.i];if(z.ans!=null)return;let ok=q.o?g
 function next(){const z=V.quiz;if(++z.i<z.qs.length){z.ans=null;draw();return scrollTo(0,0)}
  if(z.exam){V={tab:"test",write:{set:z.set,res:z.res}};draw();return scrollTo(0,0)}
  const s=z.res.reduce((a,r)=>a+r.ok,0)/z.res.length;if(z.gid){const o=S.g[z.gid]||{best:0};S.g[z.gid]={best:Math.max(o.best,s),t:Date.now()};doneG(1,z.gid)}
- if(z.test)S.tests.push({id:Date.now(),d:today(),s});if(z.test||z.weak)done("t");if(z.type)done("w");if(z.hear)done("h");if(z.read){S.rd[z.read]=Date.now();done("l")}save();
+ if(z.test)S.tests.push({id:Date.now(),d:today(),s});if(z.test||z.weak)done("t");if(z.qs.some(q=>q.w)&&wFertig())done("w");if(z.hear)done("h");if(z.read){S.rd[z.read]=Date.now();done("l")}save();
  V={tab:V.tab,res:z.res,gid:z.gid,les:z.les,rd:z.read};draw();scrollTo(0,0)}
 // Neue Wörter im Voraus: höchstens 15 pro Tag zusätzlich, sonst stauen sich die Wiederholungen
 const VOR=15,vorLeft=()=>pause()?0:Math.max(0,NEU+VOR-Math.max(NEU,W.filter(w=>st(w)?.n===today()&&!st(w).k).length));
@@ -67872,7 +67875,7 @@ const VOR=15,vorLeft=()=>pause()?0:Math.max(0,NEU+VOR-Math.max(NEU,W.filter(w=>s
 function zusatz(){const z=heuteR().w,frei=W.filter(w=>st(w)&&!(z[w.nl]>=2)),un=frei.filter(w=>!st(w).k&&(st(w).b<=1||st(w).f&&diff(st(w).f,today())<=7)),key=w=>(z[w.nl]||0)*10+(st(w).f?0:5)+st(w).b;
  const u=shuf(un).sort((a,b)=>key(a)-key(b)).slice(0,vorLeft()?6:12),v=fresh().slice(0,Math.min(vorLeft(),15-u.length)),s=frei.filter(w=>!u.includes(w)&&!un.includes(w)&&!z[w.nl]).sort((a,b)=>st(a).d<st(b).d?-1:1).slice(0,Math.max(u.length+v.length?2:0,15-u.length-v.length));
  return{q:[...shuf([...u,...s]),...v],mix:[[u.length,"unsichere"],[v.length,"neue im Voraus"],[s.length,"zum Auffrischen"]].filter(x=>x[0]).map(x=>x.join(" ")).join(", ")}}
-function startCards(list){let q=list||[...shuf(due()).slice(0,day().short?45:STAU),...fresh().slice(0,newLeft())],mix="";if(!q.length)({q,mix}=zusatz());V={tab:"woorden",cards:{q,mix,n:0,rev:S.rev,leer:!q.length}};draw();scrollTo(0,0)}
+function startCards(list){let q=list||[...shuf(due()).slice(0,MAXW()),...fresh().slice(0,newLeft())],mix="";if(!q.length)({q,mix}=zusatz());V={tab:"woorden",cards:{q,mix,n:0,rev:S.rev,leer:!q.length}};draw();scrollTo(0,0)}
 const merge=(A,B)=>{const nt=(a,b)=>{const o={...a};for(const k in b)if(!Object.hasOwn(o,k)||(b[k].t||0)>(o[k].t||0))o[k]=b[k];return o},ids=(a,b)=>{const m=new Map();for(const x of[...a,...b]){const y=m.get(x.id);if(!y||x.del)m.set(x.id,x);else if(x.g&&!y.g&&!y.del)m.set(x.id,{...y,g:x.g})/* ältere Fassungen kannten die Gruppe nicht */}return[...m.values()].sort((x,y)=>(x.t||x.id)-(y.t||y.id))};
  const best=(a,b)=>{const g=nt(a,b);for(const k in g)g[k]={...g[k],best:Math.max(a[k]?.best||0,b[k]?.best||0)};return g};
  const g=nt(A.g,B.g);for(const k in g)g[k]={...g[k],best:Math.max(A.g[k]?.best||0,B.g[k]?.best||0)};
@@ -67895,7 +67898,7 @@ const A={fo:k=>{V.fo=V.fo===k?"":k;draw()},lt:id=>{const u=V.les||V.quiz?.les;if
  lern(v,b){const[nl,de,x]=v.split("|");lern(nl,de,x||undefined);save();b.outerHTML='<small role="status">vorgemerkt</small>'},lernall(id){for(const[nl,de]of DIALOGEN.find(d=>d.id===id).v){const w=inW(nl);if(!w||!st(w))lern(nl,de)}save();draw()},
 gap(id,at){const L=LUECKEN[id],i=typeof at==="number"?at:V.gap?.id===id?(V.gap.i+1)%L.length:L.map((_,i)=>i).sort((a,b)=>(S.lt[id+a]?.best??-1)-(S.lt[id+b]?.best??-1))[0];(S.seen??={})[id]=1;save();go("gram",{gap:{id,i}});$(".gi")?.focus({preventScroll:true})},gapre(){const{id,i}=V.gap;go("gram",{gap:{id,i}});$(".gi")?.focus({preventScroll:true})},reload:()=>location.reload(),tab:t=>swap(t),nav:v=>go(v),len(v){const o=day();o.short=v==="1";o.t=Date.now();S.days[today()]=o;save();draw()},tick(v){const o=day();o.k=o.k.includes(v)?o.k.filter(x=>x!==v&&!(v==="g"&&/^g\d/.test(x))):[...o.k,v];o.t=Date.now();S.days[today()]=o;save();draw()},
  cards:()=>startCards(),tcards:t=>{startCards(shuf(byT[t]).slice(0,25));V.cards.t=1},flip(){V.flip=!V.flip;draw()},rev(){S.rev=V.cards.rev=!V.cards.rev;V.flip=false;save();draw()},
- rate(v){const c=V.cards,w=c.q.shift(),ok=v!=="0";const nw=!st(w);grade(w,ok,v==="2");if(v==="2"&&nw&&!c.t&&c.q.filter(x=>!st(x)).length<newLeft()){const f=fresh().find(x=>!c.q.some(y=>y.nl===x.nl));if(f)c.q.push(f)}rec("w:"+w.t,ok);if(!ok)c.q.splice(Math.min(4,c.q.length),0,w);c.n++;V.flip=false;if(!c.q.length)done("w");draw()},
+ rate(v){const c=V.cards,w=c.q.shift(),ok=v!=="0";const nw=!st(w);grade(w,ok,v==="2");if(v==="2"&&nw&&!c.t&&c.q.filter(x=>!st(x)).length<newLeft()){const f=fresh().find(x=>!c.q.some(y=>y.nl===x.nl));if(f)c.q.push(f)}rec("w:"+w.t,ok);if(!ok)c.q.splice(Math.min(4,c.q.length),0,w);c.n++;V.flip=false;if(wFertig())done("w");draw()},
  topic:t=>go("woorden",{topic:t}),type(){const d=due();quiz("Tippen",shuf(d.length>=5?d:W.filter(w=>st(w)).length>=5?W.filter(w=>st(w)):W.slice(0,60)).slice(0,15).map(w=>qWord(w,"type")),{type:1})},ttype:t=>quiz(tn(t),shuf(byT[t]).slice(0,15).map(w=>qWord(w,"type")),{type:1}),
  area(k){const n=Object.fromEntries(areas())[k];if(!n)return go("test");if(!begun(k))return A.gram(k.slice(2));k[0]==="g"?quiz(n,qArea(k,10),{gid:k.slice(2),weak:1}):quiz(n,qArea(k,k[0]==="h"?8:12),k[0]==="h"?{hear:1}:{weak:1})},
  gram:id=>go("gram",{id}),gq(id){(S.seen??={})[id]=1;save();const g=thema(id);quiz(g.t,gRound(g),{gid:id})},nextg(){go("gram",{id:tp().g})},
